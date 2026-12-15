@@ -5,6 +5,7 @@
 create table if not exists public.website_settings (
   id smallint primary key default 1 check (id = 1),
   brand_name text not null default 'Milk & Barley',
+  nav_tagline text not null default 'Fresh Never Overnight',
   logo_url text,
   hero_eyebrow text not null default 'A little moment of delight',
   hero_title text not null default E'Made fresh.\nMade to delight.',
