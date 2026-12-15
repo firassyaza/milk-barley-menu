@@ -41,8 +41,8 @@ The SQL grants the minimum required table permissions to `anon` and `authenticat
 
 In GitHub, open **Settings → Pages** and configure deployment from the `main` branch and `/(root)` (or the repository's existing Pages workflow). Once GitHub Pages is active, the expected paths are:
 
-- Customer: https://firassyaza.github.io/milk-barley-app/menu/
-- Admin: https://firassyaza.github.io/milk-barley-app/admin/
+- Customer: https://firassyaza.github.io/milk-barley-menu/menu/
+- Admin: https://firassyaza.github.io/milk-barley-menu/admin/
 
 ## 5. Test
 
