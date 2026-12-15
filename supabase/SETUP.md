@@ -1,0 +1,59 @@
+# Milk & Barley Menu — Supabase setup
+
+This repository contains two separate static pages:
+
+- Customer menu: `/menu/`
+- Admin dashboard: `/admin/`
+
+Both pages use the same Supabase project and the shared config in `menu/supabase-config.js`.
+
+## 1. Create the database tables and policies
+
+1. Open your Supabase project: https://supabase.com/dashboard/project/oxrmzkiwwatzuqlxdfqs
+2. Open **SQL Editor**.
+3. In this repository, open `supabase/schema.sql`.
+4. Copy the full SQL and run it in the SQL Editor.
+
+The script creates `menu_items`, `admin_users`, the `menu-images` Storage bucket, and the Row Level Security policies. Public visitors can read available products. Only users listed in `admin_users` can add, edit, hide, or delete products.
+
+## 2. Create the first admin login
+
+1. In Supabase, open **Authentication → Users**.
+2. Click **Add user** and create the staff admin email/password.
+3. Copy the exact email address used for that user.
+4. Open **SQL Editor** and run this statement after replacing the placeholder:
+
+```sql
+insert into public.admin_users (user_id)
+select id
+from auth.users
+where email = 'YOUR_ADMIN_EMAIL'
+on conflict (user_id) do nothing;
+```
+
+Do not add public self-sign-up to the admin page. Create and authorise admin accounts from the Supabase dashboard.
+
+## 3. Confirm Data API access
+
+The SQL grants the minimum required table permissions to `anon` and `authenticated`, with RLS enabled. Keep **Enable Data API** turned on. Do not automatically grant API access to every future table.
+
+## 4. Publish with GitHub Pages
+
+In GitHub, open **Settings → Pages** and configure deployment from the `main` branch and `/(root)` (or the repository's existing Pages workflow). Once GitHub Pages is active, the expected paths are:
+
+- Customer: https://firassyaza.github.io/milk-barley-app/menu/
+- Admin: https://firassyaza.github.io/milk-barley-app/admin/
+
+## 5. Test
+
+1. Open the admin URL and sign in with the authorised email/password.
+2. Add one test product with a small JPG/PNG/WebP image.
+3. Open the customer URL and refresh. The available product should appear.
+4. Test Hide and Show from the admin dashboard.
+
+## Security notes
+
+- The browser config contains only the Supabase **publishable** key. This key is designed for client-side use when RLS is enabled.
+- Never place a Supabase secret key or service_role key in a static HTML page, JavaScript file, or public GitHub repository.
+- The `menu-images` bucket is public for customer-facing product photos. Upload, update, and delete operations are restricted to authorised admins by Storage RLS policies.
+- A disabled product is hidden from the public customer page, but admins can still view it.
