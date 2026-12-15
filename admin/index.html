@@ -120,6 +120,8 @@
             <div class="field"><label for="settingFooterText">Footer text</label><input id="settingFooterText" type="text" maxlength="160"></div>
             <hr class="settings-divider">
             <h2 class="settings-section-title">Brand identity</h2>
+            <div class="field"><label for="settingBrandName">Brand name</label><input id="settingBrandName" type="text" maxlength="60"></div>
+            <div class="field"><label for="settingNavTagline">Header tagline</label><input id="settingNavTagline" type="text" maxlength="90"></div>
             <div class="field"><label for="settingLogoImage">Upload brand logo</label><input id="settingLogoImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="file-note">Transparent PNG or WebP recommended · Maximum 5 MB.</div></div>
             <div class="field"><label for="settingLogoWidth">Logo width</label><div class="range-row"><input id="settingLogoWidth" type="range" min="80" max="240" step="2"><span id="settingLogoWidthValue" class="range-value">138 px</span></div></div>
             <div class="field"><label for="settingFontFamily">Heading font</label><select id="settingFontFamily"><option value="Georgia, serif">Georgia — elegant serif</option><option value="Arial, sans-serif">Arial — clean sans serif</option><option value="Trebuchet MS, sans-serif">Trebuchet — modern</option><option value="Times New Roman, serif">Times New Roman — classic</option></select></div>
@@ -144,7 +146,7 @@
           <h2>Live preview</h2>
           <p class="sub">This is an approximate preview of the customer homepage.</p>
           <div id="sitePreview" class="site-preview">
-            <div class="preview-nav"><img id="previewLogo" class="preview-logo" alt="Brand logo"><span class="preview-nav-note">Fresh Never Overnight</span></div>
+            <div class="preview-nav"><img id="previewLogo" class="preview-logo" alt="Brand logo"><span id="previewNavTagline" class="preview-nav-note">Fresh Never Overnight</span></div>
             <div class="preview-hero">
               <div><div id="previewHeroEyebrow" class="preview-eyebrow"></div><div id="previewHeroTitle" class="preview-title"></div><p id="previewHeroDescription" class="preview-description"></p><span id="previewCta" class="preview-cta"></span></div>
               <div id="previewHeroArt" class="preview-art"><div id="previewHeroStamp" class="preview-stamp"></div></div>
@@ -271,7 +273,7 @@ let websiteSettings = null;
 let previewLogoObjectUrl = null;
 let previewHeroObjectUrl = null;
 const websiteDefaults = {
-  brand_name:"Milk & Barley",logo_url:null,
+  brand_name:"Milk & Barley",nav_tagline:"Fresh Never Overnight",logo_url:null,
   hero_eyebrow:"A little moment of delight",
   hero_title:"Made fresh.\nMade to delight.",
   hero_description:"Discover our selection of freshly prepared tarts and milk. Explore the menu and find your next favourite treat.",
@@ -294,6 +296,7 @@ function readWebsiteSettingsForm(){
     hero_description:$("settingHeroDescription").value.trim(),
     cta_label:$("settingCtaLabel").value.trim(),
     hero_stamp:$("settingHeroStamp").value.trim(),
+    brand_name:$("settingBrandName").value.trim(),nav_tagline:$("settingNavTagline").value.trim(),
     menu_eyebrow:$("settingMenuEyebrow").value.trim(),
     menu_title:$("settingMenuTitle").value.trim(),
     menu_subtitle:$("settingMenuSubtitle").value.trim(),
@@ -315,7 +318,7 @@ function fillWebsiteSettingsForm(settings){
   const values={
     settingHeroEyebrow:s.hero_eyebrow,settingHeroTitle:s.hero_title,
     settingHeroDescription:s.hero_description,settingCtaLabel:s.cta_label,
-    settingHeroStamp:s.hero_stamp,settingMenuEyebrow:s.menu_eyebrow,
+    settingHeroStamp:s.hero_stamp,settingBrandName:s.brand_name,settingNavTagline:s.nav_tagline,settingMenuEyebrow:s.menu_eyebrow,
     settingMenuTitle:s.menu_title,settingMenuSubtitle:s.menu_subtitle,
     settingFooterText:s.footer_text,settingColorBackground:s.color_background,
     settingColorSurface:s.color_surface,settingColorPrimary:s.color_primary,
@@ -342,6 +345,7 @@ function updateWebsitePreview(){
   preview.style.setProperty("--p-font",s.font_family);
   preview.style.setProperty("--p-button-radius",s.button_radius+"px");
   $("previewHeroEyebrow").textContent=s.hero_eyebrow;
+  $("previewNavTagline").textContent=s.nav_tagline;
   $("previewHeroTitle").textContent=s.hero_title;
   $("previewHeroDescription").textContent=s.hero_description;
   $("previewCta").textContent=s.cta_label;
