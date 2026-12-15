@@ -16,6 +16,43 @@
 .item-list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid #eee7dc;border-radius:13px}.thumb{height:55px;width:60px;flex:0 0 60px;border-radius:9px;background:#eee4d4;overflow:hidden;display:grid;place-items:center;color:#a38b6d;font-family:Georgia,serif}.thumb img{width:100%;height:100%;object-fit:cover}.item-info{flex:1;min-width:0}.item-info strong{display:block;color:var(--brown);font-family:Georgia,serif;font-size:16px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-info span{display:block;color:#8b7968;font-size:10px;margin-top:4px}.actions{display:flex;gap:5px;flex-wrap:wrap}.text-btn{border:1px solid var(--line);background:transparent;color:var(--brown);border-radius:8px;padding:7px 9px;font-size:10px;cursor:pointer}.text-btn.delete{color:#a34b3e;border-color:#e8cbc4}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.nav{padding:8px 14px;min-height:68px}.logo{width:100px}.nav-label{font-size:8px}.wrap{padding:28px 15px 55px}.panel,.login-card{padding:18px}.top h1{font-size:35px}.item{align-items:flex-start}.actions{flex-direction:column}.form-row{grid-template-columns:1fr}}
+
+/* Website visual editor */
+.admin-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:-5px 0 24px}
+.admin-tab{border:1px solid var(--line);background:var(--white);color:var(--brown);border-radius:999px;padding:10px 16px;font-size:11px;font-weight:800;cursor:pointer}
+.admin-tab.active{background:var(--brown);border-color:var(--brown);color:#fff}
+.settings-layout{display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(300px,.95fr);gap:20px;align-items:start}
+.settings-section-title{font-family:Georgia,serif;color:var(--brown);font-size:23px;font-weight:400;margin:4px 0 14px}
+.settings-divider{border:0;border-top:1px solid var(--line);margin:23px 0}
+.colour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.colour-field{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:9px 10px;border-radius:12px;background:#fff}
+.colour-field label{font-size:11px;color:var(--brown);font-weight:700;flex:1}
+.colour-field input[type=color]{width:42px;height:32px;padding:2px;border:0;background:transparent;cursor:pointer}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row input{flex:1}
+.range-value{font-size:11px;color:var(--brown);min-width:42px;text-align:right;font-weight:800}
+.file-note{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}
+.settings-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.site-preview{--p-bg:#f1f1eb;--p-surface:#fffefa;--p-primary:#502003;--p-text:#2e1b12;--p-muted:#806d5e;--p-secondary:#e0d5c1;--p-accent:#e8cd88;--p-radius:22px;--p-button-radius:999px;background:var(--p-bg);border:1px solid var(--line);border-radius:18px;padding:15px;overflow:hidden}
+.preview-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 3px 13px;border-bottom:1px solid rgba(80,32,3,.12)}
+.preview-logo{max-width:145px;max-height:58px;object-fit:contain;width:138px}
+.preview-nav-note{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--p-muted);text-align:right}
+.preview-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:10px;align-items:center;padding:24px 3px 20px}
+.preview-eyebrow{font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--p-accent);font-weight:800}
+.preview-title{font-family:var(--p-font,Georgia,serif);font-size:clamp(22px,3vw,34px);font-weight:400;line-height:1.02;color:var(--p-primary);white-space:pre-line;margin:8px 0}
+.preview-description{font-size:9px;line-height:1.6;color:var(--p-muted);margin:0 0 10px}
+.preview-cta{display:inline-block;background:var(--p-primary);color:#fff;padding:8px 12px;border-radius:var(--p-button-radius);font-size:8px;font-weight:800}
+.preview-art{min-height:115px;border-radius:22px;background:linear-gradient(135deg,var(--p-secondary),var(--p-surface));background-position:center;background-size:cover;display:grid;place-items:center;overflow:hidden}
+.preview-stamp{width:76px;height:76px;border:1px solid rgba(80,32,3,.35);border-radius:50%;display:grid;place-content:center;text-align:center;white-space:pre-line;font-size:8px;line-height:1.4;letter-spacing:.1em;color:var(--p-primary);font-family:var(--p-font,Georgia,serif)}
+.preview-menu{background:var(--p-surface);border-radius:22px;padding:13px;margin-top:5px}
+.preview-menu h3{font-family:var(--p-font,Georgia,serif);font-size:22px;font-weight:400;color:var(--p-primary);margin:5px 0}
+.preview-menu p{font-size:9px;color:var(--p-muted);margin:0}
+.preview-swatches{display:flex;gap:5px;margin-top:12px}
+.preview-swatches span{height:16px;flex:1;border-radius:4px}
+.settings-help{font-size:10px;color:var(--muted);line-height:1.6;margin-top:8px}
+@media(max-width:900px){.settings-layout{grid-template-columns:1fr}.preview-title{font-size:30px}}
+@media(max-width:560px){.admin-tabs{gap:6px}.admin-tab{padding:9px 12px}.colour-grid{grid-template-columns:1fr 1fr}.preview-hero{grid-template-columns:1fr}.preview-art{min-height:100px}.preview-title{font-size:30px}}
+
 </style>
 </head>
 <body>
@@ -36,7 +73,9 @@
     <p class="note">Admin accounts are created and authorised by the project owner. There is no public sign-up on this page.</p>
   </section>
   <section id="adminView" class="hidden">
-    <div class="top"><div><div class="eyebrow">Milk & Barley · Staff workspace</div><h1>Manage Menu</h1><div class="sub">Changes are saved to the shared database and appear on the customer menu after refresh.</div></div><button id="reloadBtn" class="btn light" type="button">Refresh list</button></div>
+    <div class="top"><div><div class="eyebrow">Milk & Barley · Staff workspace</div><h1>Manage Menu</h1><div class="sub">Manage products or customise your customer website.</div></div><button id="reloadBtn" class="btn light" type="button">Refresh list</button></div>
+    <div class="admin-tabs"><button id="menuTab" class="admin-tab active" type="button">Menu Management</button><button id="websiteTab" class="admin-tab" type="button">Website Settings</button></div>
+    <div id="menuManagementView" class="admin-section">
     <div class="layout">
       <section class="panel">
         <h2 id="formTitle">Add a menu item</h2>
@@ -59,6 +98,63 @@
         <h2>Current menu items</h2><p id="itemCount" class="sub">Loading...</p><div id="itemList" class="item-list"></div>
       </section>
     </div>
+    </div>
+
+    <section id="websiteSettingsView" class="hidden">
+      <div class="top"><div><div class="eyebrow">Brand identity · Homepage</div><h1>Website Editor</h1><div class="sub">Edit your homepage and brand styling. Preview your changes, then publish them to the customer website.</div></div></div>
+      <div class="settings-layout">
+        <section class="panel">
+          <form id="websiteSettingsForm">
+            <h2 class="settings-section-title">Homepage content</h2>
+            <div class="field"><label for="settingHeroEyebrow">Small heading / eyebrow</label><input id="settingHeroEyebrow" maxlength="90" type="text"></div>
+            <div class="field"><label for="settingHeroTitle">Main headline</label><textarea id="settingHeroTitle" maxlength="180" rows="3" placeholder="Made fresh.&#10;Made to delight."></textarea><div class="file-note">Use a new line to split the headline across two lines.</div></div>
+            <div class="field"><label for="settingHeroDescription">Description</label><textarea id="settingHeroDescription" maxlength="400" rows="3"></textarea></div>
+            <div class="field"><label for="settingCtaLabel">Button text</label><input id="settingCtaLabel" maxlength="40" type="text"></div>
+            <div class="field"><label for="settingHeroImage">Homepage hero image</label><input id="settingHeroImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="file-note">JPG, PNG or WebP · Maximum 5 MB. This image appears in the large homepage visual.</div></div>
+            <div class="field"><label for="settingHeroStamp">Text on hero artwork</label><textarea id="settingHeroStamp" rows="3" maxlength="100"></textarea></div>
+            <hr class="settings-divider">
+            <h2 class="settings-section-title">Menu section</h2>
+            <div class="field"><label for="settingMenuEyebrow">Small heading</label><input id="settingMenuEyebrow" type="text" maxlength="90"></div>
+            <div class="field"><label for="settingMenuTitle">Menu title</label><input id="settingMenuTitle" type="text" maxlength="80"></div>
+            <div class="field"><label for="settingMenuSubtitle">Menu description</label><input id="settingMenuSubtitle" type="text" maxlength="180"></div>
+            <div class="field"><label for="settingFooterText">Footer text</label><input id="settingFooterText" type="text" maxlength="160"></div>
+            <hr class="settings-divider">
+            <h2 class="settings-section-title">Brand identity</h2>
+            <div class="field"><label for="settingLogoImage">Upload brand logo</label><input id="settingLogoImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="file-note">Transparent PNG or WebP recommended · Maximum 5 MB.</div></div>
+            <div class="field"><label for="settingLogoWidth">Logo width</label><div class="range-row"><input id="settingLogoWidth" type="range" min="80" max="240" step="2"><span id="settingLogoWidthValue" class="range-value">138 px</span></div></div>
+            <div class="field"><label for="settingFontFamily">Heading font</label><select id="settingFontFamily"><option value="Georgia, serif">Georgia — elegant serif</option><option value="Arial, sans-serif">Arial — clean sans serif</option><option value="Trebuchet MS, sans-serif">Trebuchet — modern</option><option value="Times New Roman, serif">Times New Roman — classic</option></select></div>
+            <div class="field"><label for="settingButtonRadius">Button roundness</label><div class="range-row"><input id="settingButtonRadius" type="range" min="0" max="999" step="1"><span id="settingButtonRadiusValue" class="range-value">999</span></div></div>
+            <hr class="settings-divider">
+            <h2 class="settings-section-title">Brand colours</h2>
+            <div class="colour-grid">
+              <div class="colour-field"><label for="settingColorBackground">Page background</label><input id="settingColorBackground" type="color"></div>
+              <div class="colour-field"><label for="settingColorSurface">Card background</label><input id="settingColorSurface" type="color"></div>
+              <div class="colour-field"><label for="settingColorPrimary">Primary / button</label><input id="settingColorPrimary" type="color"></div>
+              <div class="colour-field"><label for="settingColorSecondary">Barley</label><input id="settingColorSecondary" type="color"></div>
+              <div class="colour-field"><label for="settingColorAccent">Gold / accent</label><input id="settingColorAccent" type="color"></div>
+              <div class="colour-field"><label for="settingColorText">Main text</label><input id="settingColorText" type="color"></div>
+              <div class="colour-field"><label for="settingColorMuted">Secondary text</label><input id="settingColorMuted" type="color"></div>
+            </div>
+            <div class="settings-actions"><button id="saveWebsiteSettingsBtn" class="btn" type="submit">Save & publish</button><button id="resetWebsitePreviewBtn" class="btn light" type="button">Reset preview</button></div>
+            <div id="settingsMessage" class="message" aria-live="polite"></div>
+            <p class="settings-help">Saved settings are shared with every customer. Changes appear after the customer page is refreshed.</p>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Live preview</h2>
+          <p class="sub">This is an approximate preview of the customer homepage.</p>
+          <div id="sitePreview" class="site-preview">
+            <div class="preview-nav"><img id="previewLogo" class="preview-logo" alt="Brand logo"><span class="preview-nav-note">Fresh Never Overnight</span></div>
+            <div class="preview-hero">
+              <div><div id="previewHeroEyebrow" class="preview-eyebrow"></div><div id="previewHeroTitle" class="preview-title"></div><p id="previewHeroDescription" class="preview-description"></p><span id="previewCta" class="preview-cta"></span></div>
+              <div id="previewHeroArt" class="preview-art"><div id="previewHeroStamp" class="preview-stamp"></div></div>
+            </div>
+            <div class="preview-menu"><div id="previewMenuEyebrow" class="preview-eyebrow"></div><h3 id="previewMenuTitle"></h3><p id="previewMenuSubtitle"></p><div class="preview-swatches"><span id="previewSwatch1"></span><span id="previewSwatch2"></span><span id="previewSwatch3"></span><span id="previewSwatch4"></span></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
   </section>
 </main>
 <script type="module">
@@ -92,6 +188,7 @@ async function acceptSession(session){
   showAdmin(true);
   loginMessage("");
   await loadItems();
+  await loadWebsiteSettings();
 }
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();loginMessage("Signing in...",false);
@@ -169,6 +266,181 @@ async function deleteItem(id){
   if(error){message(error.message,true);return;}
   await loadItems();if($("itemId").value===id)clearForm();message("Menu item deleted.",false);
 }
+
+let websiteSettings = null;
+let previewLogoObjectUrl = null;
+let previewHeroObjectUrl = null;
+const websiteDefaults = {
+  brand_name:"Milk & Barley",logo_url:null,
+  hero_eyebrow:"A little moment of delight",
+  hero_title:"Made fresh.\nMade to delight.",
+  hero_description:"Discover our selection of freshly prepared tarts and milk. Explore the menu and find your next favourite treat.",
+  hero_image_url:null,hero_stamp:"FRESH\nNEVER\nOVERNIGHT",
+  menu_eyebrow:"Explore our selection",menu_title:"Our Menu",
+  menu_subtitle:"A fresh little something for every day.",
+  footer_text:"FRESH NEVER OVERNIGHT · MADE WITH CARE",cta_label:"Explore Menu",
+  color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
+  color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
+  color_muted:"#806d5e",font_family:"Georgia, serif",logo_width:138,button_radius:999
+};
+function settingsMessage(text,isError){
+  $("settingsMessage").textContent=text||"";
+  $("settingsMessage").style.color=isError?"#a34b3e":"#502003";
+}
+function readWebsiteSettingsForm(){
+  return {
+    hero_eyebrow:$("settingHeroEyebrow").value.trim(),
+    hero_title:$("settingHeroTitle").value.trim(),
+    hero_description:$("settingHeroDescription").value.trim(),
+    cta_label:$("settingCtaLabel").value.trim(),
+    hero_stamp:$("settingHeroStamp").value.trim(),
+    menu_eyebrow:$("settingMenuEyebrow").value.trim(),
+    menu_title:$("settingMenuTitle").value.trim(),
+    menu_subtitle:$("settingMenuSubtitle").value.trim(),
+    footer_text:$("settingFooterText").value.trim(),
+    color_background:$("settingColorBackground").value,
+    color_surface:$("settingColorSurface").value,
+    color_primary:$("settingColorPrimary").value,
+    color_secondary:$("settingColorSecondary").value,
+    color_accent:$("settingColorAccent").value,
+    color_text:$("settingColorText").value,
+    color_muted:$("settingColorMuted").value,
+    font_family:$("settingFontFamily").value,
+    logo_width:Number($("settingLogoWidth").value),
+    button_radius:Number($("settingButtonRadius").value)
+  };
+}
+function fillWebsiteSettingsForm(settings){
+  const s={...websiteDefaults,...(settings||{})};
+  const values={
+    settingHeroEyebrow:s.hero_eyebrow,settingHeroTitle:s.hero_title,
+    settingHeroDescription:s.hero_description,settingCtaLabel:s.cta_label,
+    settingHeroStamp:s.hero_stamp,settingMenuEyebrow:s.menu_eyebrow,
+    settingMenuTitle:s.menu_title,settingMenuSubtitle:s.menu_subtitle,
+    settingFooterText:s.footer_text,settingColorBackground:s.color_background,
+    settingColorSurface:s.color_surface,settingColorPrimary:s.color_primary,
+    settingColorSecondary:s.color_secondary,settingColorAccent:s.color_accent,
+    settingColorText:s.color_text,settingColorMuted:s.color_muted,
+    settingFontFamily:s.font_family,settingLogoWidth:s.logo_width,
+    settingButtonRadius:s.button_radius
+  };
+  Object.entries(values).forEach(([id,value])=>{$(id).value=value;});
+  $("settingHeroImage").value="";
+  $("settingLogoImage").value="";
+  updateWebsitePreview();
+}
+function updateWebsitePreview(){
+  const s={...websiteDefaults,...(websiteSettings||{}),...readWebsiteSettingsForm()};
+  const preview=$("sitePreview");
+  preview.style.setProperty("--p-bg",s.color_background);
+  preview.style.setProperty("--p-surface",s.color_surface);
+  preview.style.setProperty("--p-primary",s.color_primary);
+  preview.style.setProperty("--p-text",s.color_text);
+  preview.style.setProperty("--p-muted",s.color_muted);
+  preview.style.setProperty("--p-secondary",s.color_secondary);
+  preview.style.setProperty("--p-accent",s.color_accent);
+  preview.style.setProperty("--p-font",s.font_family);
+  preview.style.setProperty("--p-button-radius",s.button_radius+"px");
+  $("previewHeroEyebrow").textContent=s.hero_eyebrow;
+  $("previewHeroTitle").textContent=s.hero_title;
+  $("previewHeroDescription").textContent=s.hero_description;
+  $("previewCta").textContent=s.cta_label;
+  $("previewHeroStamp").textContent=s.hero_stamp;
+  $("previewMenuEyebrow").textContent=s.menu_eyebrow;
+  $("previewMenuTitle").textContent=s.menu_title;
+  $("previewMenuSubtitle").textContent=s.menu_subtitle;
+  $("previewSwatch1").style.background=s.color_background;
+  $("previewSwatch2").style.background=s.color_primary;
+  $("previewSwatch3").style.background=s.color_secondary;
+  $("previewSwatch4").style.background=s.color_accent;
+  if(previewLogoObjectUrl){URL.revokeObjectURL(previewLogoObjectUrl);previewLogoObjectUrl=null;}
+  if(previewHeroObjectUrl){URL.revokeObjectURL(previewHeroObjectUrl);previewHeroObjectUrl=null;}
+  const logoFile=$("settingLogoImage").files[0];
+  const heroFile=$("settingHeroImage").files[0];
+  if(logoFile)previewLogoObjectUrl=URL.createObjectURL(logoFile);
+  if(heroFile)previewHeroObjectUrl=URL.createObjectURL(heroFile);
+  const currentLogo=document.querySelector(".logo").src;
+  $("previewLogo").src=logoFile?previewLogoObjectUrl:(websiteSettings?.logo_url||currentLogo);
+  $("previewLogo").style.width=Number(s.logo_width)+"px";
+  const heroUrl=heroFile?previewHeroObjectUrl:(websiteSettings?.hero_image_url||"");
+  $("previewHeroArt").style.backgroundImage=heroUrl
+    ? 'linear-gradient(135deg,rgba(80,32,3,.08),rgba(80,32,3,.12)),url("'+heroUrl.replace(/"/g,"%22")+'")'
+    : "linear-gradient(135deg,"+s.color_secondary+","+s.color_surface+")";
+  $("settingLogoWidthValue").textContent=s.logo_width+" px";
+  $("settingButtonRadiusValue").textContent=s.button_radius;
+}
+async function loadWebsiteSettings(){
+  settingsMessage("Loading website settings...",false);
+  const {data,error}=await supabase.from("website_settings").select("*").eq("id",1).maybeSingle();
+  if(error){
+    websiteSettings=null;
+    fillWebsiteSettingsForm(websiteDefaults);
+    settingsMessage("Run supabase/website_settings.sql in Supabase SQL Editor before publishing. "+error.message,true);
+    return;
+  }
+  websiteSettings=data||null;
+  fillWebsiteSettingsForm(websiteSettings||websiteDefaults);
+  settingsMessage(data?"Published website settings loaded.":"Run the Website Editor SQL migration to enable publishing.",!data);
+}
+async function uploadBrandAsset(file,kind){
+  if(!file)return null;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Choose a JPG, PNG or WebP image.");
+  if(file.size>5*1024*1024)throw new Error("Image must be smaller than 5 MB.");
+  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+  const path=kind+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
+  const {error}=await supabase.storage.from("menu-images").upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw error;
+  return supabase.storage.from("menu-images").getPublicUrl(path).data.publicUrl;
+}
+async function saveWebsiteSettings(event){
+  event.preventDefault();
+  if(!websiteSettings||!websiteSettings.id){
+    settingsMessage("The Website Editor database migration has not been run. Run supabase/website_settings.sql first.",true);
+    return;
+  }
+  const button=$("saveWebsiteSettingsBtn");
+  button.disabled=true;
+  settingsMessage("Uploading images and publishing settings...",false);
+  try{
+    const logoFile=$("settingLogoImage").files[0];
+    const heroFile=$("settingHeroImage").files[0];
+    const logo_url=logoFile?await uploadBrandAsset(logoFile,"brand-logo"):(websiteSettings.logo_url||null);
+    const hero_image_url=heroFile?await uploadBrandAsset(heroFile,"homepage-hero"):(websiteSettings.hero_image_url||null);
+    const payload={...readWebsiteSettingsForm(),logo_url,hero_image_url};
+    const {error}=await supabase.from("website_settings").update(payload).eq("id",1);
+    if(error)throw error;
+    const {data,error:reloadError}=await supabase.from("website_settings").select("*").eq("id",1).single();
+    if(reloadError)throw reloadError;
+    websiteSettings=data;
+    fillWebsiteSettingsForm(websiteSettings);
+    settingsMessage("Published! Refresh the customer website to see your changes.",false);
+  }catch(error){
+    settingsMessage(error.message||"Could not publish website settings.",true);
+  }finally{
+    button.disabled=false;
+  }
+}
+function showAdminSection(section){
+  const website=section==="website";
+  $("menuManagementView").classList.toggle("hidden",website);
+  $("websiteSettingsView").classList.toggle("hidden",!website);
+  $("menuTab").classList.toggle("active",!website);
+  $("websiteTab").classList.toggle("active",website);
+  if(website&&!websiteSettings)loadWebsiteSettings();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("menuTab").addEventListener("click",()=>showAdminSection("menu"));
+$("websiteTab").addEventListener("click",()=>showAdminSection("website"));
+$("websiteSettingsForm").addEventListener("submit",saveWebsiteSettings);
+$("websiteSettingsForm").querySelectorAll("input,textarea,select").forEach(field=>{
+  field.addEventListener("input",updateWebsitePreview);
+  field.addEventListener("change",updateWebsitePreview);
+});
+$("resetWebsitePreviewBtn").addEventListener("click",()=>{
+  fillWebsiteSettingsForm(websiteSettings||websiteDefaults);
+  settingsMessage("Preview reset to last published settings.",false);
+});
+
 $("reloadBtn").addEventListener("click",loadItems);
 const {data:{session}}=await supabase.auth.getSession();
 if(session)await acceptSession(session);
