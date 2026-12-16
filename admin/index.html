@@ -75,6 +75,9 @@
 @media(max-width:560px){.uploaded-slide-row{align-items:flex-start}.uploaded-slide-thumb{width:78px;flex-basis:78px}.selected-slides-preview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .admin-best-tag{display:inline-block;margin-left:6px;background:#502003;color:#fff;border-radius:999px;padding:3px 6px;font:700 8px Arial,sans-serif;letter-spacing:.08em;vertical-align:middle}.admin-musttry-tag{display:inline-block;margin-left:6px;background:#e8cd88;color:#502003;border-radius:999px;padding:3px 6px;font:700 8px Arial,sans-serif;letter-spacing:.08em;vertical-align:middle}
+
+.footer-banner-admin-preview{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#faf8f4;min-height:28px}
+.footer-banner-admin-preview img{display:block;width:100%;max-height:180px;object-fit:contain;border-radius:8px}
 </style>
 </head>
 <body>
@@ -147,7 +150,16 @@
             <div class="field"><label for="settingMenuEyebrow">Small heading</label><input id="settingMenuEyebrow" type="text" maxlength="90"></div>
             <div class="field"><label for="settingMenuTitle">Menu title</label><input id="settingMenuTitle" type="text" maxlength="80"></div>
             <div class="field"><label for="settingMenuSubtitle">Menu description</label><input id="settingMenuSubtitle" type="text" maxlength="180"></div>
-            <div class="field"><label for="settingFooterText">Footer text</label><input id="settingFooterText" type="text" maxlength="160"></div>
+            <div class="field"><label for="settingFooterText">Footer tagline</label><input id="settingFooterText" type="text" maxlength="160"></div>
+            <hr class="settings-divider">
+            <h2 class="settings-section-title">Footer design</h2>
+            <p class="sub">Create a wide footer banner like the reference design. It appears above the brand, store locator and social links at the bottom of the customer website.</p>
+            <div class="field">
+              <label for="settingFooterBanner">Upload footer banner image</label>
+              <input id="settingFooterBanner" type="file" accept="image/jpeg,image/png,image/webp">
+              <div class="file-note">JPG, PNG or WebP · Maximum 5 MB. Recommended size: 1600 × 500 px (wide landscape). The full image will be shown without cropping.</div>
+            </div>
+            <div id="footerBannerPreview" class="footer-banner-admin-preview" aria-live="polite"><span class="file-note">No footer banner uploaded yet.</span></div>
             <hr class="settings-divider">
             <h2 class="settings-section-title">Category display names</h2>
             <p class="sub">Change the names customers see on category buttons and section headings. This does not change the products' saved categories, so you can rename seasonal sections without moving products.</p>
@@ -413,7 +425,7 @@ const websiteDefaults = {
     "Cheese Crunch":"Cheese Crunch",
     "Milk Menu":"Milk Menu"
   },
-  footer_text:"FRESH NEVER OVERNIGHT · MADE WITH CARE",cta_label:"Explore Menu",
+  footer_text:"FRESH NEVER OVERNIGHT · MADE WITH CARE",footer_banner_url:null,cta_label:"Explore Menu",
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
   color_muted:"#806d5e",font_family:"Georgia, serif",logo_width:138,button_radius:999
@@ -449,6 +461,21 @@ function readWebsiteSettingsForm(){
     button_radius:Number($("settingButtonRadius").value)
   };
 }
+function renderFooterBannerPreview(url){
+  const target=$("footerBannerPreview");
+  target.innerHTML="";
+  if(!url){
+    const note=document.createElement("span");
+    note.className="file-note";
+    note.textContent="No footer banner uploaded yet.";
+    target.append(note);
+    return;
+  }
+  const img=document.createElement("img");
+  img.src=url;
+  img.alt="Current footer banner";
+  target.append(img);
+}
 function fillWebsiteSettingsForm(settings){
   const s={...websiteDefaults,...(settings||{})};
   const values={
@@ -471,6 +498,8 @@ function fillWebsiteSettingsForm(settings){
   $("settingHeroImages").value="";
   renderSelectedSlidePreviews();
   $("settingLogoImage").value="";
+  $("settingFooterBanner").value="";
+  renderFooterBannerPreview(s.footer_banner_url);
   updateWebsitePreview();
 }
 function updateWebsitePreview(){
@@ -542,7 +571,9 @@ async function saveWebsiteSettings(event){
   try{
     const logoFile=$("settingLogoImage").files[0];
     const logo_url=logoFile?await uploadBrandAsset(logoFile,"brand-logo"):(websiteSettings.logo_url||null);
-    const payload={...readWebsiteSettingsForm(),logo_url};
+    const footerBannerFile=$("settingFooterBanner").files[0];
+    const footer_banner_url=footerBannerFile?await uploadBrandAsset(footerBannerFile,"footer-banner"):(websiteSettings.footer_banner_url||null);
+    const payload={...readWebsiteSettingsForm(),logo_url,footer_banner_url};
     const {error}=await supabase.from("website_settings").update(payload).eq("id",1);
     if(error)throw error;
     const {data,error:reloadError}=await supabase.from("website_settings").select("*").eq("id",1).single();
@@ -678,6 +709,12 @@ $("menuTab").addEventListener("click",()=>showAdminSection("menu"));
 $("websiteTab").addEventListener("click",()=>showAdminSection("website"));
 $("websiteSettingsForm").addEventListener("submit",saveWebsiteSettings);
 $("settingHeroImages").addEventListener("change",renderSelectedSlidePreviews);
+$("settingFooterBanner").addEventListener("change",()=>{
+  const file=$("settingFooterBanner").files[0];
+  if(!file){renderFooterBannerPreview(websiteSettings?.footer_banner_url||null);return;}
+  const previewUrl=URL.createObjectURL(file);
+  renderFooterBannerPreview(previewUrl);
+});
 $("uploadSlidesBtn").addEventListener("click",uploadSelectedHomepageSlides);
 $("websiteSettingsForm").querySelectorAll("input,textarea,select").forEach(field=>{
   field.addEventListener("input",updateWebsitePreview);
