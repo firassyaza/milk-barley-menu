@@ -148,8 +148,6 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
     </a>
   </div>
 </div></header>
-  <div id="navTagline" class="nav-note">Fresh Never Overnight</div>
-</div></header>
 <section class="hero" id="homepageHero">
   <div id="heroCopy"><div id="heroEyebrow" class="eyebrow">A little moment of delight</div><h1 id="heroTitle">Made fresh.<br>Made to delight.</h1><p id="heroDescription">Discover our selection of freshly prepared tarts and milk. Explore the menu and find your next favourite treat.</p><a id="heroCta" class="hero-cta" href="#menuSection">Explore Menu</a></div>
   <div class="hero-art" id="heroArt"><div id="heroSlider" class="hero-slider hidden" aria-label="Homepage banners">
@@ -222,7 +220,6 @@ async function loadWebsiteSettings(){
   root.style.setProperty("--logo-width",Number(s.logo_width||138)+"px");
   root.style.setProperty("--button-radius",Number(s.button_radius??999)+"px");
   if(s.logo_url) $("customerLogo").src=s.logo_url;
-  $("navTagline").textContent=s.nav_tagline;
   $("heroEyebrow").textContent=s.hero_eyebrow;
   $("heroTitle").textContent=s.hero_title;
   $("heroTitle").style.whiteSpace="pre-line";
