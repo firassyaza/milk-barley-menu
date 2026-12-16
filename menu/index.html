@@ -253,6 +253,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
 let allItems = [];
+let websiteSettings = null;
 let activeCategory = "All";
 let homepageSlides = [];
 let currentHeroSlide = 0;
@@ -282,7 +283,8 @@ async function loadWebsiteSettings(){
   const {data,error}=await supabase.from("website_settings").select("*").eq("id",1).maybeSingle();
   if(error){console.info("Using default Milk & Barley website styling until Website Editor settings are installed.",error.message);return;}
   if(!data)return;
-  const s={...websiteDefaults,...data};
+  websiteSettings={...websiteDefaults,...data};
+  const s=websiteSettings;
   const root=document.documentElement;
   root.style.setProperty("--cream",s.color_background);
   root.style.setProperty("--white",s.color_surface);
