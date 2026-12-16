@@ -340,7 +340,7 @@ function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 }
 function money(value) { return "RM " + Number(value || 0).toFixed(2); }
-const MENU_CATEGORIES = ["Christmas Menu","Classic Tart Menu","Signature Tart Menu","Premium Menu","Mochi Menu","Cheese Crunch","Milk Menu"];
+const MENU_CATEGORIES = ["Christmas Menu","Signature Tart Menu","Premium Menu","Mochi Menu","Cheese Crunch","Milk Menu"];
 function isMilkMenuItem(item) {
   return String(item.category || "").trim().toLowerCase() === "milk menu";
 }
