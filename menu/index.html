@@ -86,6 +86,16 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
 @media(max-width:560px){.hero-slide-arrow{width:32px;height:32px;font-size:12px}.hero-slide-prev{left:9px}.hero-slide-next{right:9px}.hero-slide-dots{bottom:9px}.hero-banner-image{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.hero-banner-image{transition:none}}
 
+
+.bestseller-section{max-width:1180px;margin:0 auto;padding:8px 28px 38px}
+.bestseller-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.bestseller-heading h2{margin:7px 0;font-size:36px}
+.bestseller-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product-image{position:relative}
+.product-bestseller-badge{position:absolute;top:12px;left:12px;z-index:2;background:var(--brown);color:#fff;border-radius:999px;padding:7px 10px;font-size:9px;line-height:1;font-weight:800;letter-spacing:.12em;box-shadow:0 3px 12px rgba(0,0,0,.12)}
+@media(max-width:800px){.bestseller-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bestseller-section{padding:4px 18px 25px}.bestseller-heading h2{font-size:30px}.bestseller-grid{gap:11px}}
+
 </style>
 </head>
 <body>
@@ -101,6 +111,12 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
     <button id="heroNext" class="hero-slide-arrow hero-slide-next" type="button" aria-label="Next banner">&#10095;</button>
     <div id="heroSlideDots" class="hero-slide-dots" aria-label="Choose banner"></div>
   </div><div id="heroStamp" class="hero-stamp">FRESH<br>NEVER<br>OVERNIGHT</div></div>
+</section>
+<section id="bestsellerSection" class="bestseller-section hidden" aria-label="Bestsellers">
+  <div class="bestseller-heading">
+    <div><div class="eyebrow">Customer favourites</div><h2>Bestsellers</h2><p class="subnote">Our most-loved picks from Milk & Barley.</p></div>
+  </div>
+  <div id="bestsellerGrid" class="bestseller-grid"></div>
 </section>
 <main id="menuSection">
   <div class="menu-head"><div><div id="menuEyebrow" class="eyebrow">Explore our selection</div><h2 id="menuTitle">Our Menu</h2><div id="menuSubtitle" class="subnote">A fresh little something for every day.</div></div>
@@ -262,6 +278,19 @@ function renderCategories() {
     renderItems();
   }));
 }
+function productCard(item, showBestsellerBadge=false) {
+  return '<article class="card"><div class="product-image">' +
+    (showBestsellerBadge ? '<span class="product-bestseller-badge">BESTSELLER</span>' : '') +
+    (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
+    '</div><div class="product-copy"><div class="product-meta"><span>' + escapeHtml(item.category) + '</span><span>Milk & Barley</span></div>' +
+    '<h3 class="product-name">' + escapeHtml(item.name) + '</h3><p class="product-desc">' + escapeHtml(item.description || "") +
+    '</p><div class="product-price">' + money(item.price) + '</div></div></article>';
+}
+function renderBestsellers() {
+  const featured = allItems.filter(item => item.is_bestseller);
+  $("bestsellerSection").classList.toggle("hidden", featured.length===0);
+  $("bestsellerGrid").innerHTML = featured.map(item => productCard(item,true)).join("");
+}
 function renderItems() {
   const query = $("searchInput").value.trim().toLowerCase();
   const shown = allItems.filter(item => (activeCategory === "All" || item.category === activeCategory) &&
@@ -270,18 +299,12 @@ function renderItems() {
     $("productGrid").innerHTML = '<div class="state" style="grid-column:1/-1">No menu items to display yet. Please check again soon.</div>';
     return;
   }
-  $("productGrid").innerHTML = shown.map(item =>
-    '<article class="card"><div class="product-image">' +
-      (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
-    '</div><div class="product-copy"><div class="product-meta"><span>' + escapeHtml(item.category) + '</span><span>Milk & Barley</span></div>' +
-      '<h3 class="product-name">' + escapeHtml(item.name) + '</h3><p class="product-desc">' + escapeHtml(item.description || "") +
-      '</p><div class="product-price">' + money(item.price) + '</div></div></article>'
-  ).join("");
+  $("productGrid").innerHTML = shown.map(item => productCard(item,false)).join("");
 }
 async function loadMenu() {
   $("productGrid").innerHTML = '<div class="state" style="grid-column:1/-1">Loading our menu...</div>';
   const { data, error } = await supabase.from("menu_items")
-    .select("id,name,category,price,description,image_url,available,sort_order,created_at")
+    .select("*")
     .eq("available", true).order("sort_order", {ascending:true}).order("created_at", {ascending:false});
   if (error) {
     $("productGrid").innerHTML = '<div class="state" style="grid-column:1/-1">We could not load the menu right now.<br>Please refresh in a moment.</div>';
@@ -290,6 +313,7 @@ async function loadMenu() {
   }
   allItems = data || [];
   renderCategories();
+  renderBestsellers();
   renderItems();
 }
 $("searchInput").addEventListener("input", renderItems);
