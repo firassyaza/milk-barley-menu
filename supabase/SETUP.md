@@ -75,7 +75,17 @@ Only products marked Bestseller and available to customers are featured.
 
 Must-try selection is separate from the Bestseller flag. A product can be marked as either or both.
 
-## 8. Test
+## 8. Edit customer-facing category names (seasonal titles)
+
+1. Open Supabase SQL Editor.
+2. Copy and run all SQL from `supabase/category_titles.sql` in this repository.
+3. Open Admin → Website Settings → **Category display names**.
+4. Change a display name such as **Christmas Menu** to **Chinese New Year Menu**.
+5. Click **Save & publish**. The customer category button, category heading and product category label will update, while products stay assigned to their original saved category.
+
+You can change the names back after the festive campaign. The six original category keys remain unchanged.
+
+## 9. Test
 
 1. Open the admin URL and sign in with the authorised email/password.
 2. Add one test product with a small JPG/PNG/WebP image.
