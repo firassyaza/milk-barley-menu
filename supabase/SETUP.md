@@ -98,3 +98,12 @@ You can change the names back after the festive campaign. The six original categ
 - Never place a Supabase secret key or service_role key in a static HTML page, JavaScript file, or public GitHub repository.
 - The `menu-images` bucket is public for customer-facing product photos. Upload, update, and delete operations are restricted to authorised admins by Storage RLS policies.
 - A disabled product is hidden from the public customer page, but admins can still view it.
+
+## 10. Add a designed customer website footer
+
+1. Open Supabase SQL Editor and run the SQL in `supabase/footer_design.sql` once.
+2. Open Admin → Website Settings → **Footer Design**.
+3. Upload a wide JPG, PNG or WebP image (recommended 1600 × 500 px, maximum 5 MB).
+4. Click **Save & Publish**. The image appears above the footer brand, store locator and social links.
+
+The footer links to the official Milk & Barley store locator and official social-links page. The site currently lists outlet-specific email addresses rather than one confirmed general customer email, so the footer uses the official contact/social-links page instead of displaying an unverified email address.
