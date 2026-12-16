@@ -64,7 +64,18 @@ Each slide accepts JPG, PNG or WebP up to 5 MB. Only admins can upload or remove
 
 Only products marked Bestseller and available to customers are featured.
 
-## 7. Test
+## 7. Enable Must-try Products slider
+
+1. Open Supabase SQL Editor.
+2. Copy all SQL from `supabase/must_try_products.sql` in this repository.
+3. Run it once. It adds a separate Must-try flag to menu products.
+4. Open Admin → Menu Management and edit a product.
+5. Tick **Add to Must-try Products slider** and save. The available product will appear in the homepage Must-try Products slider.
+6. Select several products to make the slider scroll horizontally. Customers can use the arrows or swipe on touch screens.
+
+Must-try selection is separate from the Bestseller flag. A product can be marked as either or both.
+
+## 8. Test
 
 1. Open the admin URL and sign in with the authorised email/password.
 2. Add one test product with a small JPG/PNG/WebP image.
