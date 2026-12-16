@@ -542,7 +542,10 @@ function renderItems() {
     return;
   }
 
-  $("productGrid").innerHTML = shown.map(item => productCard(item,false)).join("");
+  // Show the selected category title above its products as well.
+  $("productGrid").innerHTML =
+    '<h3 class="all-menu-group-heading">' + escapeHtml(activeCategory) + '</h3>' +
+    shown.map(item => productCard(item,false)).join("");
 }
 async function loadMenu() {
   $("productGrid").innerHTML = '<div class="state" style="grid-column:1/-1">Loading our menu...</div>';
