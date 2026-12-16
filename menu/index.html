@@ -311,6 +311,49 @@ function productCard(item, showBestsellerBadge=false) {
     '<h3 class="product-name">' + escapeHtml(item.name) + '</h3><p class="product-desc">' + escapeHtml(item.description || "") +
     '</p><div class="product-price">' + money(item.price) + '</div></div></article>';
 }
+let mustTryAutoTimer = null;
+let mustTryAutoPaused = false;
+let mustTryResumeTimer = null;
+
+function stopMustTryAutoSlide() {
+  if (mustTryAutoTimer) {
+    clearInterval(mustTryAutoTimer);
+    mustTryAutoTimer = null;
+  }
+}
+function pauseMustTryAutoSlide() {
+  mustTryAutoPaused = true;
+  if (mustTryResumeTimer) clearTimeout(mustTryResumeTimer);
+}
+function resumeMustTryAutoSlide(delay = 1800) {
+  if (mustTryResumeTimer) clearTimeout(mustTryResumeTimer);
+  mustTryResumeTimer = setTimeout(() => {
+    mustTryAutoPaused = false;
+  }, delay);
+}
+function startMustTryAutoSlide(track) {
+  stopMustTryAutoSlide();
+  const hasOverflow = track.scrollWidth > track.clientWidth + 4;
+  if (!hasOverflow) return;
+  mustTryAutoTimer = setInterval(() => {
+    if (mustTryAutoPaused) return;
+    const cards = [...track.querySelectorAll(".musttry-card")];
+    if (cards.length < 2) return;
+    const currentScroll = track.scrollLeft;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (currentScroll >= maxScroll - 4) {
+      track.scrollTo({left:0,behavior:"smooth"});
+      return;
+    }
+    const currentCard = cards.reduce((best, card) =>
+      Math.abs(card.offsetLeft - currentScroll) < Math.abs(best.offsetLeft - currentScroll) ? card : best
+    , cards[0]);
+    const nextCard = currentCard.nextElementSibling;
+    const nextPosition = nextCard ? nextCard.offsetLeft : maxScroll;
+    track.scrollTo({left:Math.min(nextPosition,maxScroll),behavior:"smooth"});
+  }, 3800);
+}
+
 function renderMustTryProducts() {
   const featured = allItems.filter(item => item.is_must_try);
   const section = $("mustTrySection");
@@ -320,7 +363,7 @@ function renderMustTryProducts() {
     '<article class="musttry-card">' +
       '<div class="musttry-image-wrap">' +
         (item.image_url
-          ? '<img class="musttry-image" loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">'
+          ? '<img class="musttry-image" loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' 
           : '<div class="musttry-placeholder">M&B</div>') +
       '</div>' +
       '<h3 class="musttry-name">' + escapeHtml(item.name) + '</h3>' +
@@ -335,10 +378,29 @@ function renderMustTryProducts() {
     const hasOverflow = maxScroll > 4;
     prev.classList.toggle("hidden", !hasOverflow);
     next.classList.toggle("hidden", !hasOverflow);
+    if (hasOverflow) {
+      if (!mustTryAutoTimer) startMustTryAutoSlide(track);
+    } else {
+      stopMustTryAutoSlide();
+    }
   };
-  prev.onclick = () => track.scrollBy({left:-Math.max(220,track.clientWidth*.82),behavior:"smooth"});
-  next.onclick = () => track.scrollBy({left:Math.max(220,track.clientWidth*.82),behavior:"smooth"});
+  prev.onclick = () => {
+    pauseMustTryAutoSlide();
+    track.scrollBy({left:-Math.max(220,track.clientWidth*.82),behavior:"smooth"});
+    resumeMustTryAutoSlide(5000);
+  };
+  next.onclick = () => {
+    pauseMustTryAutoSlide();
+    track.scrollBy({left:Math.max(220,track.clientWidth*.82),behavior:"smooth"});
+    resumeMustTryAutoSlide(5000);
+  };
   track.onscroll = updateArrows;
+  track.onpointerenter = pauseMustTryAutoSlide;
+  track.onpointerleave = () => resumeMustTryAutoSlide(1200);
+  track.onfocusin = pauseMustTryAutoSlide;
+  track.onfocusout = () => resumeMustTryAutoSlide(1200);
+  track.ontouchstart = pauseMustTryAutoSlide;
+  track.ontouchend = () => resumeMustTryAutoSlide(5000);
   if (typeof ResizeObserver !== "undefined") {
     if (window.mustTryResizeObserver) window.mustTryResizeObserver.disconnect();
     window.mustTryResizeObserver = new ResizeObserver(updateArrows);
