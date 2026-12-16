@@ -89,7 +89,7 @@
           <input type="hidden" id="currentImage">
           <div class="field"><label for="itemName">Menu name *</label><input id="itemName" required maxlength="90" placeholder="e.g. 18-Layer Croissant Egg Tart"></div>
           <div class="form-row">
-            <div class="field"><label for="itemCategory">Category *</label><input id="itemCategory" required maxlength="60" list="categoryOptions" placeholder="e.g. Signature Tarts"><datalist id="categoryOptions"><option value="Signature Tarts"><option value="Fresh Milk"><option value="Seasonal Specials"></datalist></div>
+            <div class="field"><label for="itemCategory">Category *</label><select id="itemCategory" required><option value="" disabled selected>Select a category</option><option value="Christmas Menu">Christmas Menu</option><option value="Signature Tart Menu">Signature Tart Menu</option><option value="Premium Menu">Premium Menu</option><option value="Mochi Menu">Mochi Menu</option><option value="Cheese Crunch">Cheese Crunch</option><option value="Milk Menu">Milk Menu</option></select></div>
             <div class="field"><label for="itemPrice">Price (RM) *</label><input id="itemPrice" type="number" min="0" step="0.01" required placeholder="9.30"></div>
           </div>
           <div class="field"><label for="itemDescription">Description</label><textarea id="itemDescription" maxlength="250" placeholder="Briefly describe this product..."></textarea></div>
@@ -212,8 +212,13 @@ async function loadItems(){
   if(error){message("Could not load menu items: "+error.message,true);return;}
   items=data||[];
   $("itemCount").textContent=items.length+" item(s)";
-  const cats=[...new Set(items.map(x=>x.category).filter(Boolean))];
-  $("categoryOptions").innerHTML=cats.map(c=>'<option value="'+esc(c)+'">').join("")+'<option value="Signature Tarts"><option value="Fresh Milk"><option value="Seasonal Specials">';
+  // Keep any legacy/custom categories selectable, while prioritising the PDF categories.
+  const fixedCategories=["Christmas Menu","Signature Tart Menu","Premium Menu","Mochi Menu","Cheese Crunch","Milk Menu"];
+  const extraCategories=[...new Set(items.map(x=>x.category).filter(Boolean))]
+    .filter(category=>!fixedCategories.includes(category)).sort((a,b)=>a.localeCompare(b));
+  $("itemCategory").innerHTML='<option value="" disabled>Select a category</option>'
+    + fixedCategories.map(category=>'<option value="'+esc(category)+'">'+esc(category)+'</option>').join("")
+    + extraCategories.map(category=>'<option value="'+esc(category)+'">'+esc(category)+'</option>').join("");
   renderItems();message("",false);
 }
 function renderItems(){
