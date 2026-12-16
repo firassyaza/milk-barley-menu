@@ -73,6 +73,19 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
 .hero.image-only .hero-banner-image{display:block!important;width:100%;height:auto!important;max-height:none!important;object-fit:contain!important;border:0!important;border-radius:24px}
 .hero.image-only .hero-art:before,.hero.image-only .hero-art:after{display:none!important;content:none!important}
 
+
+.hero.image-only .hero-slider{display:block!important;width:100%;position:relative;line-height:0}
+.hero.image-only .hero-slider.hidden{display:none!important}
+.hero-slide-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(45,28,16,.45);color:#fff;font-size:15px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.hero-slide-arrow:hover{background:rgba(45,28,16,.72)}
+.hero-slide-prev{left:14px}.hero-slide-next{right:14px}
+.hero-slide-dots{position:absolute;z-index:3;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:7px;line-height:1}
+.hero-slide-dot{width:8px;height:8px;padding:0;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:rgba(255,255,255,.5);cursor:pointer}
+.hero-slide-dot.active{width:22px;background:#fff}
+.hero-banner-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:24px;transition:opacity .2s ease}
+@media(max-width:560px){.hero-slide-arrow{width:32px;height:32px;font-size:12px}.hero-slide-prev{left:9px}.hero-slide-next{right:9px}.hero-slide-dots{bottom:9px}.hero-banner-image{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.hero-banner-image{transition:none}}
+
 </style>
 </head>
 <body>
@@ -82,7 +95,12 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
 </div></header>
 <section class="hero" id="homepageHero">
   <div id="heroCopy"><div id="heroEyebrow" class="eyebrow">A little moment of delight</div><h1 id="heroTitle">Made fresh.<br>Made to delight.</h1><p id="heroDescription">Discover our selection of freshly prepared tarts and milk. Explore the menu and find your next favourite treat.</p><a id="heroCta" class="hero-cta" href="#menuSection">Explore Menu</a></div>
-  <div class="hero-art" id="heroArt"><img id="heroBannerImage" class="hero-banner-image hidden" alt="Milk & Barley homepage banner"><div id="heroStamp" class="hero-stamp">FRESH<br>NEVER<br>OVERNIGHT</div></div>
+  <div class="hero-art" id="heroArt"><div id="heroSlider" class="hero-slider hidden" aria-label="Homepage banners">
+    <img id="heroBannerImage" class="hero-banner-image" alt="Milk & Barley homepage banner">
+    <button id="heroPrev" class="hero-slide-arrow hero-slide-prev" type="button" aria-label="Previous banner">&#10094;</button>
+    <button id="heroNext" class="hero-slide-arrow hero-slide-next" type="button" aria-label="Next banner">&#10095;</button>
+    <div id="heroSlideDots" class="hero-slide-dots" aria-label="Choose banner"></div>
+  </div><div id="heroStamp" class="hero-stamp">FRESH<br>NEVER<br>OVERNIGHT</div></div>
 </section>
 <main id="menuSection">
   <div class="menu-head"><div><div id="menuEyebrow" class="eyebrow">Explore our selection</div><h2 id="menuTitle">Our Menu</h2><div id="menuSubtitle" class="subnote">A fresh little something for every day.</div></div>
@@ -100,6 +118,9 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
 let allItems = [];
 let activeCategory = "All";
+let homepageSlides = [];
+let currentHeroSlide = 0;
+let heroSlideTimer = null;
 
 const websiteDefaults = {
   brand_name:"Milk & Barley",nav_tagline:"Fresh Never Overnight",logo_url:null,
@@ -138,31 +159,84 @@ async function loadWebsiteSettings(){
   $("heroCta").textContent=s.cta_label;
   $("heroStamp").textContent=s.hero_stamp;
   $("heroStamp").style.whiteSpace="pre-line";
-  const hero=$("homepageHero");
-  const banner=$("heroBannerImage");
-  if(s.hero_image_url){
-    banner.src=s.hero_image_url;
-    banner.classList.remove("hidden");
-    $("heroStamp").classList.add("hidden");
-    hero.classList.add("image-only");
-  }else{
-    banner.removeAttribute("src");
-    banner.classList.add("hidden");
-    $("heroStamp").classList.remove("hidden");
-    hero.classList.remove("image-only");
-  }
+  const {data:slides,error:slidesError}=await supabase.from("homepage_slides")
+    .select("id,image_url,sort_order")
+    .eq("is_active",true).order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+  homepageSlides=!slidesError&&slides?.length?slides:[];
+  if(!homepageSlides.length&&s.hero_image_url)homepageSlides=[{id:"legacy-banner",image_url:s.hero_image_url}];
+  renderHeroSlider();
   $("menuEyebrow").textContent=s.menu_eyebrow;
   $("menuTitle").textContent=s.menu_title;
   $("menuSubtitle").textContent=s.menu_subtitle;
   $("footerBrand").textContent=String(s.brand_name||"Milk & Barley").toUpperCase();
   $("footerText").textContent=s.footer_text;
+  // Banner images are rendered by the homepage slider above; no background overlay is added.
+}
+
+
+function renderHeroSlider(){
+  const hero=$("homepageHero");
   const art=$("heroArt");
-  if(s.hero_image_url){
-    art.classList.add("has-photo");
-    art.style.backgroundImage='linear-gradient(135deg,rgba(80,32,3,.08),rgba(80,32,3,.12)),url("'+s.hero_image_url.replace(/"/g,"%22")+'")';
-    art.style.backgroundSize="cover";
-    art.style.backgroundPosition="center";
+  const slider=$("heroSlider");
+  const image=$("heroBannerImage");
+  if(heroSlideTimer){clearInterval(heroSlideTimer);heroSlideTimer=null;}
+  if(!homepageSlides.length){
+    slider.classList.add("hidden");
+    image.removeAttribute("src");
+    $("heroSlideDots").innerHTML="";
+    $("heroStamp").classList.remove("hidden");
+    $("heroCopy").classList.remove("hidden");
+    hero.classList.remove("image-only");
+    art.classList.remove("has-photo");
+    return;
   }
+  hero.classList.add("image-only");
+  art.classList.add("has-photo");
+  slider.classList.remove("hidden");
+  $("heroCopy").classList.add("hidden");
+  $("heroStamp").classList.add("hidden");
+  if(currentHeroSlide>=homepageSlides.length)currentHeroSlide=0;
+  const showSlide=(index)=>{
+    currentHeroSlide=(index+homepageSlides.length)%homepageSlides.length;
+    const slide=homepageSlides[currentHeroSlide];
+    image.src=slide.image_url;
+    image.alt="Milk & Barley homepage banner "+(currentHeroSlide+1);
+    $("heroSlideDots").innerHTML="";
+    homepageSlides.forEach((item,dotIndex)=>{
+      const dot=document.createElement("button");
+      dot.type="button";
+      dot.className="hero-slide-dot"+(dotIndex===currentHeroSlide?" active":"");
+      dot.setAttribute("aria-label","Show banner "+(dotIndex+1));
+      dot.setAttribute("aria-pressed",dotIndex===currentHeroSlide?"true":"false");
+      dot.addEventListener("click",()=>{showSlide(dotIndex);restartHeroSlideTimer();});
+      $("heroSlideDots").append(dot);
+    });
+    const multiple=homepageSlides.length>1;
+    $("heroPrev").classList.toggle("hidden",!multiple);
+    $("heroNext").classList.toggle("hidden",!multiple);
+    $("heroSlideDots").classList.toggle("hidden",!multiple);
+  };
+  showSlide(currentHeroSlide);
+  $("heroPrev").onclick=()=>{showSlide(currentHeroSlide-1);restartHeroSlideTimer();};
+  $("heroNext").onclick=()=>{showSlide(currentHeroSlide+1);restartHeroSlideTimer();};
+  if(homepageSlides.length>1)restartHeroSlideTimer();
+}
+function restartHeroSlideTimer(){
+  if(heroSlideTimer)clearInterval(heroSlideTimer);
+  if(homepageSlides.length>1){
+    heroSlideTimer=setInterval(()=>renderHeroSlideOnly((currentHeroSlide+1)%homepageSlides.length),5000);
+  }
+}
+function renderHeroSlideOnly(index){
+  currentHeroSlide=(index+homepageSlides.length)%homepageSlides.length;
+  const slide=homepageSlides[currentHeroSlide];
+  const image=$("heroBannerImage");
+  image.src=slide.image_url;
+  image.alt="Milk & Barley homepage banner "+(currentHeroSlide+1);
+  $("heroSlideDots").querySelectorAll(".hero-slide-dot").forEach((dot,i)=>{
+    dot.classList.toggle("active",i===currentHeroSlide);
+    dot.setAttribute("aria-pressed",i===currentHeroSlide?"true":"false");
+  });
 }
 
 function escapeHtml(value) {
