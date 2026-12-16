@@ -523,15 +523,22 @@ function renderItems() {
     return;
   }
 
-  // In All Menu, keep Cheese Crunch in its own full-width section after the tart products.
+  // In All Menu, separate every product category into its own titled section.
   if (activeCategory === "All") {
-    const cheeseCrunchItems = shown.filter(item => String(item.category || "").trim().toLowerCase() === "cheese crunch");
-    const otherItems = shown.filter(item => String(item.category || "").trim().toLowerCase() !== "cheese crunch");
-    $("productGrid").innerHTML =
-      otherItems.map(item => productCard(item,false)).join("") +
-      (cheeseCrunchItems.length
-        ? '<h3 class="all-menu-group-heading">Cheese Crunch</h3>' + cheeseCrunchItems.map(item => productCard(item,false)).join("")
-        : "");
+    const categoryOrder = [
+      ...MENU_CATEGORIES.filter(name => String(name).trim().toLowerCase() !== "milk menu"),
+      ...[...new Set(shown.map(item => item.category).filter(Boolean))]
+        .filter(name => !MENU_CATEGORIES.includes(name) && String(name).trim().toLowerCase() !== "classic tart menu")
+        .sort((a,b) => a.localeCompare(b))
+    ];
+    $("productGrid").innerHTML = categoryOrder.map(category => {
+      const categoryItems = shown.filter(item =>
+        String(item.category || "").trim().toLowerCase() === String(category).trim().toLowerCase()
+      );
+      if (!categoryItems.length) return "";
+      return '<h3 class="all-menu-group-heading">' + escapeHtml(category) + '</h3>' +
+        categoryItems.map(item => productCard(item,false)).join("");
+    }).join("");
     return;
   }
 
