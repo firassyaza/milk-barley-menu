@@ -265,6 +265,14 @@ const websiteDefaults = {
   hero_image_url:null,hero_stamp:"FRESH\nNEVER\nOVERNIGHT",
   menu_eyebrow:"Explore our selection",menu_title:"Our Menu",
   menu_subtitle:"A fresh little something for every day.",
+  category_titles:{
+    "Christmas Menu":"Christmas Menu",
+    "Signature Tart Menu":"Signature Tart Menu",
+    "Premium Menu":"Premium Menu",
+    "Mochi Menu":"Mochi Menu",
+    "Cheese Crunch":"Cheese Crunch",
+    "Milk Menu":"Milk Menu"
+  },
   footer_text:"FRESH NEVER OVERNIGHT · MADE WITH CARE",cta_label:"Explore Menu",
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
@@ -382,6 +390,10 @@ const MENU_CATEGORIES = ["Christmas Menu","Signature Tart Menu","Premium Menu","
 function isMilkMenuItem(item) {
   return String(item.category || "").trim().toLowerCase() === "milk menu";
 }
+function categoryDisplayName(category) {
+  const key=String(category || "").trim();
+  return websiteSettings?.category_titles?.[key] || websiteDefaults.category_titles[key] || key;
+}
 function renderCategories() {
   const present = new Set(allItems.map(item => item.category).filter(Boolean));
   const ordered = MENU_CATEGORIES; // Keep all six PDF categories visible, even before products are added.
@@ -392,7 +404,7 @@ function renderCategories() {
   const total = allItems.filter(item => !isMilkMenuItem(item)).length;
   $("categoryFilters").innerHTML = categories.map(name => {
     const count = name === "All" ? total : (counts[name]||0);
-    return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name === "All" ? "All Menu" : name) + '</button>';
+    return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name === "All" ? "All Menu" : categoryDisplayName(name)) + '</button>';
   }).join("");
   $("categoryFilters").querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
     activeCategory = button.dataset.category;
@@ -406,7 +418,7 @@ function productCard(item, showBestsellerBadge=false) {
   return '<article class="card"><div class="' + imageClass + '">' +
     (showBestsellerBadge ? '<span class="product-bestseller-badge">BESTSELLER</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
-    '</div><div class="product-copy"><div class="product-meta"><span>' + escapeHtml(item.category) + '</span><span>Milk & Barley</span></div>' +
+    '</div><div class="product-copy"><div class="product-meta"><span>' + escapeHtml(categoryDisplayName(item.category)) + '</span><span>Milk & Barley</span></div>' +
     '<h3 class="product-name">' + escapeHtml(item.name) + '</h3><p class="product-desc">' + escapeHtml(item.description || "") +
     '</p><div class="product-price">' + money(item.price) + '</div></div></article>';
 }
@@ -536,7 +548,7 @@ function renderItems() {
         String(item.category || "").trim().toLowerCase() === String(category).trim().toLowerCase()
       );
       if (!categoryItems.length) return "";
-      return '<h3 class="all-menu-group-heading">' + escapeHtml(category) + '</h3>' +
+      return '<h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(category)) + '</h3>' +
         categoryItems.map(item => productCard(item,false)).join("");
     }).join("");
     return;
@@ -544,7 +556,7 @@ function renderItems() {
 
   // Show the selected category title above its products as well.
   $("productGrid").innerHTML =
-    '<h3 class="all-menu-group-heading">' + escapeHtml(activeCategory) + '</h3>' +
+    '<h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(activeCategory)) + '</h3>' +
     shown.map(item => productCard(item,false)).join("");
 }
 async function loadMenu() {
