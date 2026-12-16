@@ -341,7 +341,6 @@ function escapeHtml(value) {
 }
 function money(value) { return "RM " + Number(value || 0).toFixed(2); }
 const MENU_CATEGORIES = ["Christmas Menu","Classic Tart Menu","Signature Tart Menu","Premium Menu","Mochi Menu","Cheese Crunch","Milk Menu"];
-const CATEGORY_NUMBERS = new Map([["All",1],...MENU_CATEGORIES.map((name,index)=>[name,index+2])]);
 function isMilkMenuItem(item) {
   return String(item.category || "").trim().toLowerCase() === "milk menu";
 }
@@ -353,11 +352,9 @@ function renderCategories() {
   if (!categories.includes(activeCategory)) activeCategory = "All";
   const counts = allItems.reduce((acc,item)=>{acc[item.category]=(acc[item.category]||0)+1;return acc;},{});
   const total = allItems.filter(item => !isMilkMenuItem(item)).length;
-  $("categoryFilters").innerHTML = categories.map((name,index) => {
+  $("categoryFilters").innerHTML = categories.map(name => {
     const count = name === "All" ? total : (counts[name]||0);
-    const number = CATEGORY_NUMBERS.get(name) || (MENU_CATEGORIES.length + 2 + additional.indexOf(name));
-    const label = name === "All" ? "All Menu" : name;
-    return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + number + '. ' + escapeHtml(label) + '<span class="category-count">' + count + '</span></button>';
+    return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name === "All" ? "All Menu" : name) + '<span class="category-count">' + count + '</span></button>';
   }).join("");
   $("categoryFilters").querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
     activeCategory = button.dataset.category;
