@@ -143,8 +143,8 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
 .bestseller-heading h2{margin:7px 0;font-size:36px}
 .bestseller-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .product-image{position:relative}
-.product-image.milk-product-image{aspect-ratio:4/5}
-.product-image.milk-product-image img{object-fit:contain}
+.product-image.portrait-product-image{aspect-ratio:4/5}
+.product-image.portrait-product-image img{object-fit:contain}
 .product-bestseller-badge{position:absolute;top:auto;bottom:12px;left:12px;z-index:2;background:var(--brown);color:#fff;border-radius:999px;padding:7px 10px;font-size:9px;line-height:1;font-weight:800;letter-spacing:.12em;box-shadow:0 3px 12px rgba(0,0,0,.12)}
 @media(max-width:800px){.bestseller-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.bestseller-section{padding:4px 18px 25px}.bestseller-heading h2{font-size:30px}.bestseller-grid{gap:11px}}
@@ -396,7 +396,8 @@ function renderCategories() {
   }));
 }
 function productCard(item, showBestsellerBadge=false) {
-  const imageClass = item.category === "Milk Menu" ? "product-image milk-product-image" : "product-image";
+  const portraitCategory = ["milk menu","cheese crunch"].includes(String(item.category || "").trim().toLowerCase());
+  const imageClass = portraitCategory ? "product-image portrait-product-image" : "product-image";
   return '<article class="card"><div class="' + imageClass + '">' +
     (showBestsellerBadge ? '<span class="product-bestseller-badge">BESTSELLER</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
