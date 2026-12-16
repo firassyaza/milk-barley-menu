@@ -59,6 +59,14 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
 .hero-art .hero-banner-image.hidden{display:none}
 @media(max-width:560px){.hero.image-only{padding:20px 15px 25px}.hero-banner-image{border-radius:16px}}
 
+
+/* A complete uploaded banner replaces the old decorative hero artwork entirely. */
+.hidden{display:none!important}
+.hero.image-only .hero-art{background:transparent!important;box-shadow:none!important;border:0!important;min-height:0!important;height:auto!important;display:block!important}
+.hero.image-only .hero-stamp{display:none!important}
+.hero.image-only .hero-banner-image{display:block!important;width:100%;height:auto!important;max-height:none!important;object-fit:contain!important;border:0!important;border-radius:24px}
+.hero.image-only .hero-art:before,.hero.image-only .hero-art:after{display:none!important;content:none!important}
+
 </style>
 </head>
 <body>
