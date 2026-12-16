@@ -54,7 +54,17 @@ In GitHub, open **Settings → Pages** and configure deployment from the `main` 
 
 Each slide accepts JPG, PNG or WebP up to 5 MB. Only admins can upload or remove slides; customers can read active slides.
 
-## 6. Test
+## 6. Enable Bestseller products
+
+1. Open Supabase SQL Editor.
+2. Copy all SQL from `supabase/bestsellers.sql` in this repository.
+3. Run it once. It adds the Bestseller flag to menu products.
+4. Open Admin → Menu Management and edit a product.
+5. Tick **Mark as Bestseller** and save. The available product will appear in the customer homepage Bestsellers section as well as its normal category.
+
+Only products marked Bestseller and available to customers are featured.
+
+## 7. Test
 
 1. Open the admin URL and sign in with the authorised email/password.
 2. Add one test product with a small JPG/PNG/WebP image.
