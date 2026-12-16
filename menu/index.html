@@ -151,6 +151,32 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
 
 
 #menuSection,#mustTrySection{scroll-margin-top:100px}
+
+
+/* Compact search and category chips inspired by the supplied reference. */
+#menuSection{scroll-margin-top:100px}
+.menu-head{display:block;margin:12px 0 18px}
+.menu-head h2{margin:7px 0 5px}
+.menu-discovery{display:flex;align-items:center;margin:0 0 14px}
+.search-wrap{position:relative;display:block;width:min(100%,380px)}
+.search-wrap .search-icon{position:absolute;left:15px;top:50%;width:15px;height:15px;transform:translateY(-50%);fill:none;stroke:#8a8178;stroke-width:1.7;stroke-linecap:round;pointer-events:none}
+.search-wrap .search{display:block;width:100%;height:42px;padding:0 16px 0 40px;border:1px solid #e6e2dc;border-radius:999px;background:#fff;color:var(--ink);font-size:12px;letter-spacing:0;box-shadow:0 2px 8px rgba(45,28,16,.025);transition:border-color .18s ease,box-shadow .18s ease}
+.search-wrap .search::placeholder{color:#9a948e;opacity:1}
+.search-wrap .search:focus{border-color:var(--brown);box-shadow:0 0 0 3px rgba(80,32,3,.07);outline:none}
+.categories{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0 0 24px;padding:2px 1px 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.categories::-webkit-scrollbar{display:none}
+.category{flex:0 0 auto;border:1px solid #e7e2da;border-radius:999px;background:#fff;color:#332a24;padding:9px 17px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.category:hover{border-color:var(--brown);background:#f6f1ea;color:var(--brown)}
+.category.active{background:var(--brown);border-color:var(--brown);color:#fff}
+.category-count{display:none}
+@media(max-width:560px){
+  .menu-head{margin:8px 0 16px}
+  .menu-discovery{margin-bottom:12px}
+  .search-wrap{width:100%}
+  .search-wrap .search{height:40px}
+  .categories{margin-right:-18px;padding-right:18px;gap:7px;margin-bottom:20px}
+  .category{padding:9px 15px;font-size:10px}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -205,10 +231,13 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
   <div id="bestsellerGrid" class="bestseller-grid"></div>
 </section>
 <main id="menuSection">
-  <div class="menu-head"><div><div id="menuEyebrow" class="eyebrow">Explore our selection</div><h2 id="menuTitle">Our Menu</h2><div id="menuSubtitle" class="subnote">A fresh little something for every day.</div></div>
-    <div class="tools"><input id="searchInput" class="search" type="search" placeholder="Search menu..." aria-label="Search menu"><button id="refreshBtn" class="btn outline" type="button">Refresh</button></div>
+  <div class="menu-head"><div><div id="menuEyebrow" class="eyebrow">Explore our selection</div><h2 id="menuTitle">Our Menu</h2><div id="menuSubtitle" class="subnote">A fresh little something for every day.</div></div></div>
+  <div class="menu-discovery">
+    <label class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+      <input id="searchInput" class="search" type="search" placeholder="Search Milk & Barley..." aria-label="Search menu">
+    </label>
   </div>
-  <div class="category-heading">Browse by category</div>
   <div id="categoryFilters" class="categories" aria-label="Menu categories"></div>
   <div id="productGrid" class="grid"><div class="state">Loading our menu...</div></div>
 </main>
@@ -358,7 +387,7 @@ function renderCategories() {
   const total = allItems.filter(item => !isMilkMenuItem(item)).length;
   $("categoryFilters").innerHTML = categories.map(name => {
     const count = name === "All" ? total : (counts[name]||0);
-    return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name === "All" ? "All Menu" : name) + '<span class="category-count">' + count + '</span></button>';
+    return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name === "All" ? "All Menu" : name) + '</button>';
   }).join("");
   $("categoryFilters").querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
     activeCategory = button.dataset.category;
@@ -530,7 +559,7 @@ window.addEventListener("resize", () => {
 });
 
 $("searchInput").addEventListener("input", renderItems);
-$("refreshBtn").addEventListener("click", loadMenu);
+// Menu refresh is handled by reloading the page; the reference-style search area stays minimal.
 loadWebsiteSettings();
 loadMenu();
 </script>
