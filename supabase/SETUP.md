@@ -44,7 +44,17 @@ In GitHub, open **Settings → Pages** and configure deployment from the `main` 
 - Customer: https://firassyaza.github.io/milk-barley-menu/menu/
 - Admin: https://firassyaza.github.io/milk-barley-menu/admin/
 
-## 5. Test
+## 5. Enable homepage banner slider
+
+1. Open the Supabase SQL Editor.
+2. Open `supabase/homepage_slides.sql` in this repository and copy all SQL.
+3. Run it once. It creates `homepage_slides` and copies your current single homepage banner into the first slide, if one exists.
+4. In Admin → Website Settings, choose several images under **Upload banner images** and click **Upload selected slides**.
+5. The customer homepage shows a full-image slider with arrows, dots and automatic rotation.
+
+Each slide accepts JPG, PNG or WebP up to 5 MB. Only admins can upload or remove slides; customers can read active slides.
+
+## 6. Test
 
 1. Open the admin URL and sign in with the authorised email/password.
 2. Add one test product with a small JPG/PNG/WebP image.
