@@ -171,7 +171,7 @@ function money(value) { return "RM " + Number(value || 0).toFixed(2); }
 const MENU_CATEGORIES = ["Christmas Menu","Signature Tart Menu","Premium Menu","Mochi Menu","Cheese Crunch","Milk Menu"];
 function renderCategories() {
   const present = new Set(allItems.map(item => item.category).filter(Boolean));
-  const ordered = MENU_CATEGORIES.filter(name => present.has(name));
+  const ordered = MENU_CATEGORIES; // Keep all six PDF categories visible, even before products are added.
   const additional = [...present].filter(name => !MENU_CATEGORIES.includes(name)).sort((a,b)=>a.localeCompare(b));
   const categories = ["All", ...ordered, ...additional];
   if (!categories.includes(activeCategory)) activeCategory = "All";
