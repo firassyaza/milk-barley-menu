@@ -87,6 +87,23 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
 @media(prefers-reduced-motion:reduce){.hero-banner-image{transition:none}}
 
 
+.musttry-section{max-width:1240px;margin:0 auto;padding:42px 28px 34px}
+.musttry-heading{display:flex;justify-content:center;align-items:center;margin:0 0 28px}
+.musttry-heading h2{margin:0;color:#171512;font-family:var(--heading-font,Arial,sans-serif);font-size:clamp(27px,3vw,38px);font-weight:800;line-height:1.15;text-align:center}
+.musttry-carousel-shell{position:relative;padding:0 28px}
+.musttry-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 10px}
+.musttry-track::-webkit-scrollbar{display:none}
+.musttry-card{flex:0 0 calc((100% - 66px)/4);min-width:0;scroll-snap-align:start;text-align:center}
+.musttry-image-wrap{width:100%;height:235px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.musttry-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.musttry-placeholder{font-family:Georgia,serif;color:#a38b6d;font-size:24px}
+.musttry-name{margin:14px auto 0;max-width:230px;color:#171512;font-size:19px;font-weight:600;line-height:1.35;text-align:center}
+.musttry-arrow{position:absolute;top:42%;z-index:2;width:36px;height:36px;border:1px solid rgba(80,32,3,.18);border-radius:50%;background:rgba(255,254,250,.94);color:var(--brown);font-size:18px;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.musttry-arrow:hover{background:var(--brown);color:white}
+.musttry-arrow:disabled{opacity:.25;cursor:default}
+.musttry-prev{left:0}.musttry-next{right:0}
+@media(max-width:800px){.musttry-card{flex-basis:calc((100% - 22px)/2)}.musttry-image-wrap{height:210px}.musttry-name{font-size:17px}}
+@media(max-width:560px){.musttry-section{padding:30px 14px 24px}.musttry-heading{margin-bottom:18px}.musttry-carousel-shell{padding:0 24px}.musttry-track{gap:14px}.musttry-card{flex-basis:calc((100% - 14px)/2)}.musttry-image-wrap{height:155px}.musttry-name{font-size:14px;margin-top:9px}.musttry-arrow{width:30px;height:30px;font-size:15px}.musttry-prev{left:0}.musttry-next{right:0}}
 .bestseller-section{max-width:1180px;margin:0 auto;padding:8px 28px 38px}
 .bestseller-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
 .bestseller-heading h2{margin:7px 0;font-size:36px}
@@ -111,6 +128,14 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
     <button id="heroNext" class="hero-slide-arrow hero-slide-next" type="button" aria-label="Next banner">&#10095;</button>
     <div id="heroSlideDots" class="hero-slide-dots" aria-label="Choose banner"></div>
   </div><div id="heroStamp" class="hero-stamp">FRESH<br>NEVER<br>OVERNIGHT</div></div>
+</section>
+<section id="mustTrySection" class="musttry-section hidden" aria-label="Must-try Products">
+  <div class="musttry-heading"><h2>Must-try Products</h2></div>
+  <div class="musttry-carousel-shell">
+    <button id="mustTryPrev" class="musttry-arrow musttry-prev" type="button" aria-label="Previous must-try products">&#10094;</button>
+    <div id="mustTryTrack" class="musttry-track" aria-label="Must-try products slider"></div>
+    <button id="mustTryNext" class="musttry-arrow musttry-next" type="button" aria-label="Next must-try products">&#10095;</button>
+  </div>
 </section>
 <section id="bestsellerSection" class="bestseller-section hidden" aria-label="Bestsellers">
   <div class="bestseller-heading">
@@ -286,6 +311,41 @@ function productCard(item, showBestsellerBadge=false) {
     '<h3 class="product-name">' + escapeHtml(item.name) + '</h3><p class="product-desc">' + escapeHtml(item.description || "") +
     '</p><div class="product-price">' + money(item.price) + '</div></div></article>';
 }
+function renderMustTryProducts() {
+  const featured = allItems.filter(item => item.is_must_try);
+  const section = $("mustTrySection");
+  const track = $("mustTryTrack");
+  section.classList.toggle("hidden", featured.length === 0);
+  track.innerHTML = featured.map(item =>
+    '<article class="musttry-card">' +
+      '<div class="musttry-image-wrap">' +
+        (item.image_url
+          ? '<img class="musttry-image" loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">'
+          : '<div class="musttry-placeholder">M&B</div>') +
+      '</div>' +
+      '<h3 class="musttry-name">' + escapeHtml(item.name) + '</h3>' +
+    '</article>'
+  ).join("");
+  const prev = $("mustTryPrev");
+  const next = $("mustTryNext");
+  const updateArrows = () => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= maxScroll - 2;
+    const hasOverflow = maxScroll > 4;
+    prev.classList.toggle("hidden", !hasOverflow);
+    next.classList.toggle("hidden", !hasOverflow);
+  };
+  prev.onclick = () => track.scrollBy({left:-Math.max(220,track.clientWidth*.82),behavior:"smooth"});
+  next.onclick = () => track.scrollBy({left:Math.max(220,track.clientWidth*.82),behavior:"smooth"});
+  track.onscroll = updateArrows;
+  if (typeof ResizeObserver !== "undefined") {
+    if (window.mustTryResizeObserver) window.mustTryResizeObserver.disconnect();
+    window.mustTryResizeObserver = new ResizeObserver(updateArrows);
+    window.mustTryResizeObserver.observe(track);
+  }
+  requestAnimationFrame(updateArrows);
+}
 function renderBestsellers() {
   const featured = allItems.filter(item => item.is_bestseller);
   $("bestsellerSection").classList.toggle("hidden", featured.length===0);
@@ -313,6 +373,7 @@ async function loadMenu() {
   }
   allItems = data || [];
   renderCategories();
+  renderMustTryProducts();
   renderBestsellers();
   renderItems();
 }
