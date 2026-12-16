@@ -32,9 +32,14 @@ h2{font-family:var(--heading-font);font-weight:400;font-size:42px;color:var(--br
 .search:focus{border-color:#b99b69}
 .btn{border:1px solid var(--brown);background:var(--brown);color:white;padding:11px 17px;border-radius:var(--button-radius);font-size:11px;font-weight:800;letter-spacing:.04em;cursor:pointer}
 .btn.outline{background:transparent;color:var(--brown)}
-.categories{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
-.category{border:1px solid var(--line);border-radius:var(--button-radius);background:transparent;color:var(--muted);padding:9px 15px;font-size:11px;cursor:pointer}
-.category.active{background:var(--brown);border-color:var(--brown);color:white}
+.category-heading{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:24px 0 10px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 24px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:thin}
+.category{border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--brown);padding:11px 17px;font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.category:hover{border-color:var(--gold);background:var(--barley)}
+.category.active{background:var(--brown);border-color:var(--brown);color:#fff}
+.category-count{display:inline-block;min-width:17px;margin-left:6px;padding:2px 5px;border-radius:999px;background:rgba(128,109,94,.12);font-size:9px;text-align:center}
+.category.active .category-count{background:rgba(255,255,255,.18);color:#fff}
+@media(max-width:560px){.categories{flex-wrap:nowrap;margin-right:-18px;padding-right:18px}.category{padding:10px 14px;font-size:9px}}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:var(--white);border:1px solid rgba(80,32,3,.07);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .product-image{height:228px;background:#ebe2d4;display:grid;place-items:center;overflow:hidden}
@@ -82,7 +87,8 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
   <div class="menu-head"><div><div id="menuEyebrow" class="eyebrow">Explore our selection</div><h2 id="menuTitle">Our Menu</h2><div id="menuSubtitle" class="subnote">A fresh little something for every day.</div></div>
     <div class="tools"><input id="searchInput" class="search" type="search" placeholder="Search menu..." aria-label="Search menu"><button id="refreshBtn" class="btn outline" type="button">Refresh</button></div>
   </div>
-  <div id="categoryFilters" class="categories"></div>
+  <div class="category-heading">Browse by category</div>
+  <div id="categoryFilters" class="categories" aria-label="Menu categories"></div>
   <div id="productGrid" class="grid"><div class="state">Loading our menu...</div></div>
 </main>
 <footer><div id="footerBrand" class="foot-brand">MILK & BARLEY</div><span id="footerText">FRESH NEVER OVERNIGHT · MADE WITH CARE</span></footer>
@@ -162,14 +168,23 @@ function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 }
 function money(value) { return "RM " + Number(value || 0).toFixed(2); }
+const MENU_CATEGORIES = ["Christmas Menu","Signature Tart Menu","Premium Menu","Mochi Menu","Cheese Crunch","Milk Menu"];
 function renderCategories() {
-  const categories = ["All", ...new Set(allItems.map(x => x.category).filter(Boolean))];
+  const present = new Set(allItems.map(item => item.category).filter(Boolean));
+  const ordered = MENU_CATEGORIES.filter(name => present.has(name));
+  const additional = [...present].filter(name => !MENU_CATEGORIES.includes(name)).sort((a,b)=>a.localeCompare(b));
+  const categories = ["All", ...ordered, ...additional];
   if (!categories.includes(activeCategory)) activeCategory = "All";
-  $("categoryFilters").innerHTML = categories.map(name =>
-    '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name) + '</button>'
-  ).join("");
+  const counts = allItems.reduce((acc,item)=>{acc[item.category]=(acc[item.category]||0)+1;return acc;},{});
+  const total = allItems.length;
+  $("categoryFilters").innerHTML = categories.map(name => {
+    const count = name === "All" ? total : (counts[name]||0);
+    return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name === "All" ? "All Menu" : name) + '<span class="category-count">' + count + '</span></button>';
+  }).join("");
   $("categoryFilters").querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
-    activeCategory = button.dataset.category; renderCategories(); renderItems();
+    activeCategory = button.dataset.category;
+    renderCategories();
+    renderItems();
   }));
 }
 function renderItems() {
