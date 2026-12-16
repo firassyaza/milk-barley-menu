@@ -86,8 +86,29 @@ h2{font-family:var(--heading-font);font-weight:400;font-size:42px;color:var(--br
 .product-desc{font-size:12px;line-height:1.65;color:var(--muted);min-height:39px;margin:0}
 .product-price{font-weight:800;color:var(--brown);font-size:14px;margin-top:auto;padding-top:14px}
 .state{padding:48px 20px;text-align:center;border:1px dashed #d5c8b6;border-radius:18px;color:var(--muted);font-size:13px;line-height:1.7}
-footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line);color:var(--muted);font-size:9px;letter-spacing:.2em}
-.foot-brand{font-family:Georgia,serif;font-size:21px;letter-spacing:.08em;color:var(--brown);margin-bottom:8px}
+footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;letter-spacing:normal;background:var(--white)}
+.footer-shell{width:min(1200px,calc(100% - 40px));margin:0 auto}
+.footer-banner{display:block;width:100%;aspect-ratio:3.2/1;max-height:340px;object-fit:cover;object-position:center;border-radius:16px;margin:0 0 38px;background:#ebe2d4}
+.footer-banner.hidden{display:none}
+.footer-content{display:grid;grid-template-columns:minmax(220px,1.35fr) repeat(3,minmax(150px,1fr));gap:28px;align-items:start;padding:0 4px 30px}
+.footer-brand-block{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.footer-logo{display:block;width:118px;height:auto;max-height:88px;object-fit:contain;object-position:left center}
+.foot-brand{font-family:Georgia,serif;font-size:26px;letter-spacing:-.035em;line-height:1.1;color:var(--brown);margin:0}
+.footer-tagline{margin:0;color:var(--muted);font-size:11px;line-height:1.6;letter-spacing:.08em;text-transform:uppercase}
+.footer-info h3{margin:0 0 8px;color:var(--brown);font-size:15px;font-weight:800;letter-spacing:0}
+.footer-info p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.6;letter-spacing:0}
+.footer-info>a{display:inline-flex;align-items:center;gap:5px;color:var(--brown);font-size:12px;font-weight:800;text-decoration:none;letter-spacing:0}
+.footer-info>a:hover{text-decoration:underline}
+.footer-socials{display:flex;align-items:center;gap:10px;margin-top:10px}
+.footer-socials a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e5e1d4;color:#211810;text-decoration:none;transition:transform .18s ease,background .18s ease}
+.footer-socials a:hover{transform:translateY(-2px);background:#d8d2c0}
+.footer-socials svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.footer-social-letter{font-family:Arial,sans-serif;font-size:25px;font-weight:800}
+.footer-tiktok{font-size:24px;font-weight:800;line-height:1}
+.footer-legal{border-top:1px solid var(--line);padding:17px 4px 0;color:#968a7b;font-size:10px;letter-spacing:.02em}
+@media(max-width:850px){.footer-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}.footer-brand-block{grid-column:1/-1}.footer-banner{margin-bottom:28px}}
+@media(max-width:560px){footer#siteFooter{padding:24px 0 18px}.footer-shell{width:calc(100% - 30px)}.footer-banner{aspect-ratio:2.4/1;border-radius:12px;margin-bottom:24px}.footer-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding-bottom:24px}.footer-brand-block{grid-column:1/-1}.footer-logo{width:100px;max-height:74px}.foot-brand{font-size:23px}.footer-info h3{font-size:13px}.footer-info p,.footer-info>a{font-size:11px}.footer-socials{gap:7px}.footer-socials a{width:34px;height:34px}}
+@media(max-width:380px){.footer-content{grid-template-columns:1fr}.footer-brand-block{grid-column:auto}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.nav{padding:7px 15px;min-height:72px}.brand-logo{width:min(var(--logo-width),105px)}.nav-note{font-size:8px}.hero{padding:35px 18px 26px;gap:20px}main{padding:12px 18px 55px}.menu-head{align-items:flex-start;flex-direction:column}h2{font-size:36px}.tools{width:100%}.search{width:100%;flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-image{aspect-ratio:4/3;height:auto;padding:7px}.product-copy{padding:13px}.product-name{font-size:17px}.product-desc{font-size:10px}.product-price{font-size:12px}.product-meta{font-size:8px}}
 
@@ -246,7 +267,38 @@ footer{text-align:center;padding:27px 15px 38px;border-top:1px solid var(--line)
   <div id="categoryFilters" class="categories" aria-label="Menu categories"></div>
   <div id="productGrid" class="grid"><div class="state">Loading our menu...</div></div>
 </main>
-<footer><div id="footerBrand" class="foot-brand">MILK & BARLEY</div><span id="footerText">FRESH NEVER OVERNIGHT · MADE WITH CARE</span></footer>
+<footer id="siteFooter">
+  <div class="footer-shell">
+    <img id="footerBanner" class="footer-banner hidden" alt="Milk & Barley footer banner">
+    <div class="footer-content">
+      <div class="footer-brand-block">
+        <img id="footerLogo" class="footer-logo" alt="Milk & Barley logo">
+        <div id="footerBrand" class="foot-brand">MILK & BARLEY</div>
+        <p id="footerText" class="footer-tagline">FRESH NEVER OVERNIGHT · MADE WITH CARE</p>
+      </div>
+      <section class="footer-info">
+        <h3>Find Our Stores</h3>
+        <p>Visit Milk & Barley outlets across Kuala Lumpur and Selangor.</p>
+        <a href="https://milkbarley.com/stores/" target="_blank" rel="noopener noreferrer">View all locations <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="footer-info">
+        <h3>Social Media</h3>
+        <p>Follow Milk & Barley for the latest updates.</p>
+        <div class="footer-socials">
+          <a href="https://linktr.ee/milkbarley" target="_blank" rel="noopener noreferrer" aria-label="Milk & Barley Facebook and social links" title="Facebook"><span class="footer-social-letter">f</span></a>
+          <a href="https://linktr.ee/milkbarley" target="_blank" rel="noopener noreferrer" aria-label="Milk & Barley Instagram and social links" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.7" r=".8"></circle></svg></a>
+          <a href="https://linktr.ee/milkbarley" target="_blank" rel="noopener noreferrer" aria-label="Milk & Barley TikTok and social links" title="TikTok"><span class="footer-tiktok">♪</span></a>
+        </div>
+      </section>
+      <section class="footer-info">
+        <h3>Contact Us</h3>
+        <p>For enquiries and updates, connect with us through our official channels.</p>
+        <a href="https://linktr.ee/milkbarley" target="_blank" rel="noopener noreferrer">Get in touch <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <div class="footer-legal">© <span id="footerYear">2026</span> <span id="footerLegalBrand">Milk & Barley</span>. All rights reserved.</div>
+  </div>
+</footer>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
@@ -274,7 +326,7 @@ const websiteDefaults = {
     "Cheese Crunch":"Cheese Crunch",
     "Milk Menu":"Milk Menu"
   },
-  footer_text:"FRESH NEVER OVERNIGHT · MADE WITH CARE",cta_label:"Explore Menu",
+  footer_text:"FRESH NEVER OVERNIGHT · MADE WITH CARE",footer_banner_url:null,cta_label:"Explore Menu",
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
   color_muted:"#806d5e",font_family:"Georgia, serif",logo_width:138,button_radius:999
@@ -297,6 +349,16 @@ async function loadWebsiteSettings(){
   root.style.setProperty("--logo-width",Number(s.logo_width||138)+"px");
   root.style.setProperty("--button-radius",Number(s.button_radius??999)+"px");
   if(s.logo_url) $("customerLogo").src=s.logo_url;
+  $("footerLogo").src=$("customerLogo").src;
+  if(s.footer_banner_url){
+    $("footerBanner").src=s.footer_banner_url;
+    $("footerBanner").classList.remove("hidden");
+  }else{
+    $("footerBanner").removeAttribute("src");
+    $("footerBanner").classList.add("hidden");
+  }
+  $("footerYear").textContent=String(new Date().getFullYear());
+  $("footerLegalBrand").textContent=String(s.brand_name||"Milk & Barley");
   $("heroEyebrow").textContent=s.hero_eyebrow;
   $("heroTitle").textContent=s.hero_title;
   $("heroTitle").style.whiteSpace="pre-line";
@@ -313,7 +375,7 @@ async function loadWebsiteSettings(){
   $("menuEyebrow").textContent=s.menu_eyebrow;
   $("menuTitle").textContent=s.menu_title;
   $("menuSubtitle").textContent=s.menu_subtitle;
-  $("footerBrand").textContent=String(s.brand_name||"Milk & Barley").toUpperCase();
+  $("footerBrand").textContent=String(s.brand_name||"Milk & Barley");
   $("footerText").textContent=s.footer_text;
   // Banner images are rendered by the homepage slider above; no background overlay is added.
 }
