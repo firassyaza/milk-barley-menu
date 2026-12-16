@@ -53,6 +53,11 @@
 @media(max-width:900px){.settings-layout{grid-template-columns:1fr}.preview-title{font-size:30px}}
 @media(max-width:560px){.admin-tabs{gap:6px}.admin-tab{padding:9px 12px}.colour-grid{grid-template-columns:1fr 1fr}.preview-hero{grid-template-columns:1fr}.preview-art{min-height:100px}.preview-title{font-size:30px}}
 
+
+.preview-banner-wrap{width:100%;min-height:150px;margin:14px 0 18px;background:var(--p-secondary);border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.preview-banner-image{display:block;width:100%;height:auto;object-fit:contain}
+.preview-banner-placeholder{padding:35px 18px;text-align:center;color:var(--p-muted);font-size:11px;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -105,13 +110,14 @@
       <div class="settings-layout">
         <section class="panel">
           <form id="websiteSettingsForm">
-            <h2 class="settings-section-title">Homepage content</h2>
-            <div class="field"><label for="settingHeroEyebrow">Small heading / eyebrow</label><input id="settingHeroEyebrow" maxlength="90" type="text"></div>
-            <div class="field"><label for="settingHeroTitle">Main headline</label><textarea id="settingHeroTitle" maxlength="180" rows="3" placeholder="Made fresh.&#10;Made to delight."></textarea><div class="file-note">Use a new line to split the headline across two lines.</div></div>
-            <div class="field"><label for="settingHeroDescription">Description</label><textarea id="settingHeroDescription" maxlength="400" rows="3"></textarea></div>
-            <div class="field"><label for="settingCtaLabel">Button text</label><input id="settingCtaLabel" maxlength="40" type="text"></div>
-            <div class="field"><label for="settingHeroImage">Homepage hero image</label><input id="settingHeroImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="file-note">JPG, PNG or WebP · Maximum 5 MB. This image appears in the large homepage visual.</div></div>
-            <div class="field"><label for="settingHeroStamp">Text on hero artwork</label><textarea id="settingHeroStamp" rows="3" maxlength="100"></textarea></div>
+            <h2 class="settings-section-title">Homepage banner</h2>
+            <p class="sub">Upload one finished banner image. Your logo, wording, product photos and layout can all be part of this single image.</p>
+            <div class="field">
+              <label for="settingHeroImage">Upload homepage banner</label>
+              <input id="settingHeroImage" type="file" accept="image/jpeg,image/png,image/webp">
+              <div class="file-note">JPG, PNG or WebP · Maximum 5 MB. The complete image is shown at its natural proportions, without cropping.</div>
+            </div>
+            <div id="currentBannerNote" class="file-note">No homepage banner uploaded yet.</div>
             <hr class="settings-divider">
             <h2 class="settings-section-title">Menu section</h2>
             <div class="field"><label for="settingMenuEyebrow">Small heading</label><input id="settingMenuEyebrow" type="text" maxlength="90"></div>
@@ -147,9 +153,9 @@
           <p class="sub">This is an approximate preview of the customer homepage.</p>
           <div id="sitePreview" class="site-preview">
             <div class="preview-nav"><img id="previewLogo" class="preview-logo" alt="Brand logo"><span id="previewNavTagline" class="preview-nav-note">Fresh Never Overnight</span></div>
-            <div class="preview-hero">
-              <div><div id="previewHeroEyebrow" class="preview-eyebrow"></div><div id="previewHeroTitle" class="preview-title"></div><p id="previewHeroDescription" class="preview-description"></p><span id="previewCta" class="preview-cta"></span></div>
-              <div id="previewHeroArt" class="preview-art"><div id="previewHeroStamp" class="preview-stamp"></div></div>
+            <div id="previewBannerWrap" class="preview-banner-wrap">
+              <img id="previewBannerImage" class="preview-banner-image hidden" alt="Homepage banner preview">
+              <div id="previewBannerPlaceholder" class="preview-banner-placeholder">Your uploaded homepage banner will appear here.</div>
             </div>
             <div class="preview-menu"><div id="previewMenuEyebrow" class="preview-eyebrow"></div><h3 id="previewMenuTitle"></h3><p id="previewMenuSubtitle"></p><div class="preview-swatches"><span id="previewSwatch1"></span><span id="previewSwatch2"></span><span id="previewSwatch3"></span><span id="previewSwatch4"></span></div></div>
           </div>
@@ -291,11 +297,6 @@ function settingsMessage(text,isError){
 }
 function readWebsiteSettingsForm(){
   return {
-    hero_eyebrow:$("settingHeroEyebrow").value.trim(),
-    hero_title:$("settingHeroTitle").value.trim(),
-    hero_description:$("settingHeroDescription").value.trim(),
-    cta_label:$("settingCtaLabel").value.trim(),
-    hero_stamp:$("settingHeroStamp").value.trim(),
     brand_name:$("settingBrandName").value.trim(),nav_tagline:$("settingNavTagline").value.trim(),
     menu_eyebrow:$("settingMenuEyebrow").value.trim(),
     menu_title:$("settingMenuTitle").value.trim(),
@@ -316,9 +317,7 @@ function readWebsiteSettingsForm(){
 function fillWebsiteSettingsForm(settings){
   const s={...websiteDefaults,...(settings||{})};
   const values={
-    settingHeroEyebrow:s.hero_eyebrow,settingHeroTitle:s.hero_title,
-    settingHeroDescription:s.hero_description,settingCtaLabel:s.cta_label,
-    settingHeroStamp:s.hero_stamp,settingBrandName:s.brand_name,settingNavTagline:s.nav_tagline,settingMenuEyebrow:s.menu_eyebrow,
+    settingBrandName:s.brand_name,settingNavTagline:s.nav_tagline,settingMenuEyebrow:s.menu_eyebrow,
     settingMenuTitle:s.menu_title,settingMenuSubtitle:s.menu_subtitle,
     settingFooterText:s.footer_text,settingColorBackground:s.color_background,
     settingColorSurface:s.color_surface,settingColorPrimary:s.color_primary,
@@ -344,12 +343,7 @@ function updateWebsitePreview(){
   preview.style.setProperty("--p-accent",s.color_accent);
   preview.style.setProperty("--p-font",s.font_family);
   preview.style.setProperty("--p-button-radius",s.button_radius+"px");
-  $("previewHeroEyebrow").textContent=s.hero_eyebrow;
   $("previewNavTagline").textContent=s.nav_tagline;
-  $("previewHeroTitle").textContent=s.hero_title;
-  $("previewHeroDescription").textContent=s.hero_description;
-  $("previewCta").textContent=s.cta_label;
-  $("previewHeroStamp").textContent=s.hero_stamp;
   $("previewMenuEyebrow").textContent=s.menu_eyebrow;
   $("previewMenuTitle").textContent=s.menu_title;
   $("previewMenuSubtitle").textContent=s.menu_subtitle;
@@ -367,9 +361,10 @@ function updateWebsitePreview(){
   $("previewLogo").src=logoFile?previewLogoObjectUrl:(websiteSettings?.logo_url||currentLogo);
   $("previewLogo").style.width=Number(s.logo_width)+"px";
   const heroUrl=heroFile?previewHeroObjectUrl:(websiteSettings?.hero_image_url||"");
-  $("previewHeroArt").style.backgroundImage=heroUrl
-    ? 'linear-gradient(135deg,rgba(80,32,3,.08),rgba(80,32,3,.12)),url("'+heroUrl.replace(/"/g,"%22")+'")'
-    : "linear-gradient(135deg,"+s.color_secondary+","+s.color_surface+")";
+  $("previewBannerImage").classList.toggle("hidden",!heroUrl);
+  $("previewBannerPlaceholder").classList.toggle("hidden",!!heroUrl);
+  if(heroUrl)$("previewBannerImage").src=heroUrl;
+  $("currentBannerNote").textContent=heroUrl?"A homepage banner is currently selected. Upload another image to replace it.":"No homepage banner uploaded yet.";
   $("settingLogoWidthValue").textContent=s.logo_width+" px";
   $("settingButtonRadiusValue").textContent=s.button_radius;
 }
