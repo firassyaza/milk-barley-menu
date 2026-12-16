@@ -347,7 +347,7 @@ function isMilkMenuItem(item) {
 function renderCategories() {
   const present = new Set(allItems.map(item => item.category).filter(Boolean));
   const ordered = MENU_CATEGORIES; // Keep all six PDF categories visible, even before products are added.
-  const additional = [...present].filter(name => !MENU_CATEGORIES.includes(name)).sort((a,b)=>a.localeCompare(b));
+  const additional = [...present].filter(name => !MENU_CATEGORIES.includes(name) && name !== "Classic Tart Menu").sort((a,b)=>a.localeCompare(b));
   const categories = ["All", ...ordered, ...additional];
   if (!categories.includes(activeCategory)) activeCategory = "All";
   const counts = allItems.reduce((acc,item)=>{acc[item.category]=(acc[item.category]||0)+1;return acc;},{});
