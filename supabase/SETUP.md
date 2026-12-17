@@ -116,3 +116,14 @@ The footer links to the official Milk & Barley store locator and official social
 4. Click **Save & Publish**. The button appears over every active homepage banner slide.
 
 Use `#menuSection` to take visitors to the menu, or enter a full `https://` URL to link to a campaign or promotional page. Leave the button text empty to hide the button.
+
+
+## 12. Use a custom image for the homepage banner button
+
+1. Open Supabase SQL Editor and run `supabase/homepage_banner_button_image.sql` once.
+2. Open Admin → Website Settings → **Homepage Banner Button**.
+3. Upload a custom CTA image. A transparent PNG around 500 × 160 px is recommended (maximum 5 MB).
+4. Keep the existing Button link or change it to a new destination.
+5. Click **Save & Publish**. The uploaded image itself will be clickable on every homepage banner slide.
+6. To return to a text button, select **Remove uploaded image and use text button instead**, then save.
+
