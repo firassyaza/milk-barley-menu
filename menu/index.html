@@ -529,7 +529,7 @@ function startMustTryAutoSlide(track) {
     const nextCard = currentCard.nextElementSibling;
     const nextPosition = nextCard ? nextCard.offsetLeft : maxScroll;
     track.scrollTo({left:Math.min(nextPosition,maxScroll),behavior:"smooth"});
-  }, 3800);
+  }, 2800);
 }
 
 function renderMustTryProducts() {
