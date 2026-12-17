@@ -78,6 +78,9 @@
 
 .footer-banner-admin-preview{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#faf8f4;min-height:28px}
 .footer-banner-admin-preview img{display:block;width:100%;max-height:180px;object-fit:contain;border-radius:8px}
+
+.hero-button-image-preview{margin-top:8px;min-height:42px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:#faf8f4;display:flex;align-items:center;justify-content:flex-start}
+.hero-button-image-preview img{display:block;max-width:240px;max-height:82px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -150,7 +153,14 @@
             <p class="sub">Add a clickable button over the homepage banner slider. The same button appears on every slide.</p>
             <div class="field"><label for="settingHeroButtonLabel">Button text</label><input id="settingHeroButtonLabel" type="text" maxlength="40" placeholder="View Our Menu"></div>
             <div class="field"><label for="settingHeroButtonUrl">Button link</label><input id="settingHeroButtonUrl" type="text" maxlength="500" placeholder="#menuSection or https://example.com"></div>
-            <div class="file-note">Use #menuSection to scroll to the menu, or paste a full website link for a promotion or campaign page.</div>
+            <div class="field">
+              <label for="settingHeroButtonImage">Button image (optional)</label>
+              <input id="settingHeroButtonImage" type="file" accept="image/png,image/jpeg,image/webp">
+              <div class="file-note">Upload a designed button image. Transparent PNG is recommended · Suggested size: 500 × 160 px · Maximum 5 MB.</div>
+              <div id="heroButtonImagePreview" class="hero-button-image-preview" aria-live="polite"><span class="file-note">No custom button image uploaded. The text button will be used.</span></div>
+              <label class="check-row"><input id="settingHeroButtonUseText" type="checkbox"> Remove uploaded image and use text button instead</label>
+            </div>
+            <div class="file-note">The image itself becomes clickable and opens the Button link above.</div>
             <hr class="settings-divider">
             <h2 class="settings-section-title">Menu section</h2>
             <div class="field"><label for="settingMenuEyebrow">Small heading</label><input id="settingMenuEyebrow" type="text" maxlength="90"></div>
@@ -432,7 +442,7 @@ const websiteDefaults = {
     "Milk Menu":"Milk Menu"
   },
   footer_text:"FRESH NEVER OVERNIGHT · MADE WITH CARE",footer_banner_url:null,cta_label:"Explore Menu",
-  hero_button_label:"View Our Menu",hero_button_url:"#menuSection",
+  hero_button_label:"View Our Menu",hero_button_url:"#menuSection",hero_button_image_url:null,
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
   color_muted:"#806d5e",font_family:"Georgia, serif",logo_width:138,button_radius:999
@@ -469,6 +479,21 @@ function readWebsiteSettingsForm(){
     logo_width:Number($("settingLogoWidth").value),
     button_radius:Number($("settingButtonRadius").value)
   };
+}
+function renderHeroButtonImagePreview(url){
+  const target=$("heroButtonImagePreview");
+  target.innerHTML="";
+  if(!url){
+    const note=document.createElement("span");
+    note.className="file-note";
+    note.textContent="No custom button image uploaded. The text button will be used.";
+    target.append(note);
+    return;
+  }
+  const img=document.createElement("img");
+  img.src=url;
+  img.alt="Homepage banner button preview";
+  target.append(img);
 }
 function renderFooterBannerPreview(url){
   const target=$("footerBannerPreview");
@@ -511,6 +536,9 @@ function fillWebsiteSettingsForm(settings){
   $("settingLogoImage").value="";
   $("settingFooterBanner").value="";
   renderFooterBannerPreview(s.footer_banner_url);
+  $("settingHeroButtonImage").value="";
+  $("settingHeroButtonUseText").checked=!s.hero_button_image_url;
+  renderHeroButtonImagePreview(s.hero_button_image_url);
   updateWebsitePreview();
 }
 function updateWebsitePreview(){
@@ -584,7 +612,14 @@ async function saveWebsiteSettings(event){
     const logo_url=logoFile?await uploadBrandAsset(logoFile,"brand-logo"):(websiteSettings.logo_url||null);
     const footerBannerFile=$("settingFooterBanner").files[0];
     const footer_banner_url=footerBannerFile?await uploadBrandAsset(footerBannerFile,"footer-banner"):(websiteSettings.footer_banner_url||null);
-    const payload={...readWebsiteSettingsForm(),logo_url,footer_banner_url};
+    const heroButtonImageFile=$("settingHeroButtonImage").files[0];
+    let hero_button_image_url=websiteSettings.hero_button_image_url||null;
+    if(heroButtonImageFile){
+      hero_button_image_url=await uploadBrandAsset(heroButtonImageFile,"homepage-button");
+    }else if($("settingHeroButtonUseText").checked){
+      hero_button_image_url=null;
+    }
+    const payload={...readWebsiteSettingsForm(),logo_url,footer_banner_url,hero_button_image_url};
     const {error}=await supabase.from("website_settings").update(payload).eq("id",1);
     if(error)throw error;
     const {data,error:reloadError}=await supabase.from("website_settings").select("*").eq("id",1).single();
@@ -725,6 +760,23 @@ $("settingFooterBanner").addEventListener("change",()=>{
   if(!file){renderFooterBannerPreview(websiteSettings?.footer_banner_url||null);return;}
   const previewUrl=URL.createObjectURL(file);
   renderFooterBannerPreview(previewUrl);
+});
+$("settingHeroButtonImage").addEventListener("change",()=>{
+  const file=$("settingHeroButtonImage").files[0];
+  if(!file){
+    renderHeroButtonImagePreview(websiteSettings?.hero_button_image_url||null);
+    return;
+  }
+  $("settingHeroButtonUseText").checked=false;
+  renderHeroButtonImagePreview(URL.createObjectURL(file));
+});
+$("settingHeroButtonUseText").addEventListener("change",()=>{
+  if($("settingHeroButtonUseText").checked){
+    $("settingHeroButtonImage").value="";
+    renderHeroButtonImagePreview(null);
+  }else if(websiteSettings?.hero_button_image_url){
+    renderHeroButtonImagePreview(websiteSettings.hero_button_image_url);
+  }
 });
 $("uploadSlidesBtn").addEventListener("click",uploadSelectedHomepageSlides);
 $("websiteSettingsForm").querySelectorAll("input,textarea,select").forEach(field=>{
