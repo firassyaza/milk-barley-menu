@@ -211,6 +211,30 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
 .hero-banner-cta:hover{transform:translateY(-2px);background:#321400;box-shadow:0 8px 22px rgba(0,0,0,.2)}
 .hero-banner-cta:focus-visible{outline:3px solid #e8cd88;outline-offset:3px}
 @media(max-width:560px){.hero-banner-cta{right:12px;bottom:19px;padding:9px 13px;font-size:9px;letter-spacing:.07em}}
+
+/* Keep every homepage banner slide in the same visual frame. Images stay fully visible. */
+.hero.image-only .hero-slider{
+  width:100%!important;
+  aspect-ratio:2 / 1;
+  height:auto!important;
+  overflow:hidden;
+  border-radius:24px;
+  background:var(--cream);
+}
+.hero.image-only .hero-banner-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center;
+  border:0!important;
+  border-radius:0!important;
+}
+@media(max-width:560px){
+  .hero.image-only .hero-slider{aspect-ratio:16 / 9;border-radius:16px}
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
