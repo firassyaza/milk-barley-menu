@@ -107,3 +107,12 @@ You can change the names back after the festive campaign. The six original categ
 4. Click **Save & Publish**. The image appears above the footer brand, store locator and social links.
 
 The footer links to the official Milk & Barley store locator and official social-links page. The site currently lists outlet-specific email addresses rather than one confirmed general customer email, so the footer uses the official contact/social-links page instead of displaying an unverified email address.
+
+## 11. Homepage banner interactive button
+
+1. Open Supabase SQL Editor and run the SQL in `supabase/homepage_banner_button.sql` once.
+2. Open Admin → Website Settings → **Homepage Banner Button**.
+3. Enter the button text (default: **View Our Menu**) and destination (default: `#menuSection`).
+4. Click **Save & Publish**. The button appears over every active homepage banner slide.
+
+Use `#menuSection` to take visitors to the menu, or enter a full `https://` URL to link to a campaign or promotional page. Leave the button text empty to hide the button.
