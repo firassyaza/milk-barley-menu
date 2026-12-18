@@ -184,6 +184,8 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
 .product-image.portrait-product-image{aspect-ratio:4/5}
 .product-image.portrait-product-image img{object-fit:contain}
 .product-bestseller-badge{position:absolute;top:28px;bottom:auto;left:50%;transform:translateX(-50%);z-index:3;background:var(--brown);color:#fff;border-radius:999px;padding:7px 12px;font-size:9px;line-height:1;font-weight:800;letter-spacing:.12em;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.16)}
+.product-new-arrival-badge{position:absolute;top:28px;left:12px;z-index:4;padding:7px 10px;border-radius:999px;background:#e9eee4;color:#48633d;font-size:9px;line-height:1;font-weight:850;letter-spacing:.12em;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.10)}
+
 .product-image.is-sold-out img{opacity:.58;filter:grayscale(.18)}
 .product-soldout-badge{position:absolute;left:12px;right:12px;bottom:13px;z-index:4;display:flex;align-items:center;justify-content:center;min-height:31px;padding:7px 10px;border-radius:999px;background:rgba(80,32,3,.94);color:#fff;font-size:9px;font-weight:850;letter-spacing:.16em;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 
@@ -2342,12 +2344,12 @@ function renderCategories() {
   const present = new Set(allItems.map(item => item.category).filter(Boolean));
   const ordered = MENU_CATEGORIES; // Keep all six PDF categories visible, even before products are added.
   const additional = [...present].filter(name => !MENU_CATEGORIES.includes(name) && String(name).trim().toLowerCase() !== "classic tart menu").sort((a,b)=>a.localeCompare(b));
-  const categories = ["All", "Bestseller", ...ordered, ...additional];
+  const categories = ["All", "Bestseller", "New Arrival", ...ordered, ...additional];
   if (!categories.includes(activeCategory)) activeCategory = "All";
   const counts = allItems.reduce((acc,item)=>{acc[item.category]=(acc[item.category]||0)+1;return acc;},{});
   const total = allItems.filter(item => !isMilkMenuItem(item)).length;
   $("categoryFilters").innerHTML = categories.map(name => {
-    const count = name === "All" ? total : name === "Bestseller" ? allItems.filter(item => item.is_bestseller).length : (counts[name]||0);
+    const count = name === "All" ? total : name === "Bestseller" ? allItems.filter(item => item.is_bestseller).length : name === "New Arrival" ? allItems.filter(item => item.is_new_arrival && !isMilkMenuItem(item)).length : (counts[name]||0);
     return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name === "All" ? "All Menu" : categoryDisplayName(name)) + '</button>';
   }).join("");
   $("categoryFilters").querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
@@ -2366,6 +2368,7 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
     '<div class="product-card-meta"><span>' + escapeHtml(itemIndex) + '</span><span>' + escapeHtml(categoryDisplayName(item.category).toUpperCase()) + '</span></div>' +
     '<div class="' + imageClass + '">' +
     (showBestsellerBadge ? '<span class="product-bestseller-badge">BESTSELLER</span>' : '') +
+    (item.is_new_arrival ? '<span class="product-new-arrival-badge">NEW</span>' : '') +
     (soldOut ? '<span class="product-soldout-badge">SOLD OUT</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
     '</div><div class="product-copy">' +
@@ -2514,7 +2517,9 @@ function renderItems() {
       ? !isMilkMenuItem(item)
       : activeCategory === "Bestseller"
         ? !!item.is_bestseller
-        : item.category === activeCategory) &&
+        : activeCategory === "New Arrival"
+          ? !!item.is_new_arrival && !isMilkMenuItem(item)
+          : item.category === activeCategory) &&
     (String(item.name || "") + " " + String(item.category || "") + " " + String(item.description || "")).toLowerCase().includes(query)
   );
   if (!shown.length) {
