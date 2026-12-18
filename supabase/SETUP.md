@@ -176,3 +176,17 @@ The logo is stored in the existing public `menu-images` Storage bucket. The orig
 6. Leave a review or its customer name blank to keep that review hidden from customers.
 
 Only genuine reviews with permission to publish should be entered. The website displays the wording, name and star rating exactly as saved in the editor.
+
+## 17. Manage product availability and seasonal schedules
+
+1. Open Supabase Dashboard → SQL Editor.
+2. Open `supabase/product_availability_scheduling.sql` in this repository, copy the full SQL and run it once. It adds a product status and optional seasonal start/end dates. Existing product visibility is preserved.
+3. Open Admin → **Products**, then add or edit a product.
+4. Choose one of these statuses:
+   - **Available** — show the product normally.
+   - **Sold Out** — keep the product visible but show a Sold Out label.
+   - **Hidden** — remove the product from the customer menu while keeping it in the admin list.
+5. For a festive or limited-time product, set **Display from** and/or **Display until**. Both dates are optional. The end date must be the same as or later than the start date.
+6. Click **Save menu item**. Seasonal products appear and disappear automatically using the Malaysia date (Asia/Kuala_Lumpur). No daily manual switching is needed.
+
+The original `available` field remains in sync for compatibility with the existing public-menu access policy. Sold Out products are still publicly visible; Hidden products are not. Product schedule dates are inclusive: a product is visible on its start date and remains visible through its end date.
