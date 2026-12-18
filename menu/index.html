@@ -308,6 +308,116 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
   }
 }
 
+
+/* Milk & Barley editorial home-page system, inspired by the supplied full-page reference. */
+body{background:#f7f1e7}
+.site-header{background:rgba(250,246,237,.96);border-bottom:1px solid rgba(80,32,3,.08)}
+.nav{max-width:1600px;padding:10px clamp(18px,4vw,64px);min-height:82px}
+.primary-nav{background:var(--white);border:1px solid rgba(80,32,3,.06);border-radius:999px;padding:3px 12px;gap:clamp(14px,2vw,30px)}
+.primary-nav a{font-size:11px;padding:10px 2px}
+.social-link{background:#e7dfcf}
+.hero.image-only{max-width:1800px;padding:20px clamp(16px,4vw,64px) 34px}
+.hero.image-only .hero-slider{border-radius:24px;box-shadow:0 14px 38px rgba(80,32,3,.07)}
+.hero.image-only .hero-banner-image{border-radius:0}
+.brand-story-section{max-width:1800px;margin:0 auto 48px;min-height:340px;padding:38px clamp(28px,5vw,82px);display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;background:#502003;color:#fff;overflow:hidden}
+.brand-story-copy{max-width:580px}
+.brand-story-copy .eyebrow,.home-final-copy .eyebrow{color:#e8cd88}
+.brand-story-copy h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(34px,4.2vw,58px);line-height:1.04;letter-spacing:-.04em;font-weight:800;color:#fff;margin:16px 0}
+.brand-story-copy p{max-width:480px;color:rgba(255,255,255,.82);font-size:15px;line-height:1.75;margin:0 0 22px}
+.brand-story-link{display:inline-flex;align-items:center;gap:12px;padding:12px 19px;border-radius:999px;background:#fffefa;color:#502003;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.1em}
+.brand-story-visual{position:relative;min-height:260px;display:flex;align-items:center;justify-content:center}
+.brand-story-image-frame{width:min(100%,470px);height:285px;border-radius:22px;overflow:hidden;background:#e0d5c1;transform:rotate(2deg);box-shadow:0 14px 40px rgba(0,0,0,.16)}
+.brand-story-image-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-story-stamp{position:absolute;right:2%;bottom:0;padding:15px 20px;border-radius:50%;background:#e8cd88;color:#502003;font-family:Georgia,serif;font-size:13px;line-height:1.4;text-align:center;letter-spacing:.1em}
+.musttry-section{max-width:1500px;padding:42px clamp(18px,4vw,64px) 48px}
+.bestseller-section{max-width:1500px;padding:38px clamp(18px,4vw,64px) 54px}
+.bestseller-heading h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(34px,4.2vw,54px);font-weight:800;letter-spacing:-.045em;line-height:1.07}
+.bestseller-grid .card{border-radius:20px;background:#fffefa;box-shadow:0 10px 28px rgba(80,32,3,.055)}
+main#menuSection{max-width:1500px;padding:40px clamp(18px,4vw,64px) 74px}
+.menu-head{margin:6px 0 24px}
+.menu-head h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(36px,4.4vw,58px);font-weight:800;letter-spacing:-.05em;line-height:1.05}
+.category-collection .all-menu-group-heading{font-family:Arial,Helvetica,sans-serif;font-size:clamp(32px,4.2vw,54px);font-weight:800;letter-spacing:-.045em}
+.category-collection-grid>.card{border-radius:18px;background:#fffefa;box-shadow:0 10px 30px rgba(80,32,3,.05)}
+.category-collection-grid>.card .product-card-meta{background:#f0ede5}
+.product-image{background:#ebe2d4}
+.outlet-feature-section{background:#502003;color:#fff;padding:64px clamp(18px,4vw,64px) 70px;margin-top:12px}
+.outlet-feature-inner{max-width:1370px;margin:0 auto}
+.outlet-feature-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}
+.outlet-feature-heading h2,.home-gallery-heading h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(34px,4vw,54px);font-weight:800;letter-spacing:-.045em;line-height:1.08;margin:12px 0 0}
+.outlet-feature-heading h2{color:#fff}
+.outlet-feature-heading p{max-width:340px;color:rgba(255,255,255,.78);font-size:14px;line-height:1.65;margin:0 0 4px}
+.outlet-feature-card{display:block;position:relative;min-height:255px;border-radius:22px;overflow:hidden;background:#e5dccb;text-decoration:none;color:#502003;box-shadow:0 18px 45px rgba(0,0,0,.12)}
+.outlet-map-art{position:absolute;inset:0;overflow:hidden;background-color:#ece7db;background-image:linear-gradient(25deg,transparent 46%,rgba(255,255,255,.9) 47%,rgba(255,255,255,.9) 49%,transparent 50%),linear-gradient(145deg,transparent 40%,rgba(255,255,255,.85) 41%,rgba(255,255,255,.85) 44%,transparent 45%),linear-gradient(90deg,rgba(205,214,190,.55) 1px,transparent 1px),linear-gradient(rgba(205,214,190,.55) 1px,transparent 1px);background-size:100% 100%,100% 100%,42px 42px,42px 42px}
+.map-road{position:absolute;display:block;height:22px;background:#fffefa;border:1px solid #d8d3c6;border-radius:99px;box-shadow:0 0 0 5px rgba(255,255,255,.22)}
+.map-road-one{width:120%;top:32%;left:-8%;transform:rotate(-12deg)}
+.map-road-two{width:90%;top:66%;left:12%;transform:rotate(17deg)}
+.map-road-three{width:70%;top:8%;left:40%;transform:rotate(72deg)}
+.map-green{position:absolute;display:block;background:#d5dfc9;border-radius:48%}
+.map-green-one{width:190px;height:115px;top:10%;left:8%}
+.map-green-two{width:240px;height:130px;right:5%;bottom:2%}
+.map-location-pin{position:absolute;z-index:1;display:grid;place-items:center;width:34px;height:34px;border:3px solid #fff;border-radius:50% 50% 50% 0;background:#502003;color:#fff;font-size:23px;transform:rotate(-45deg);box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.pin-one{top:28%;left:26%}.pin-two{top:50%;left:61%}.pin-three{top:18%;right:19%}
+.outlet-card-caption{position:absolute;left:22px;bottom:20px;display:flex;align-items:center;gap:13px;padding:13px 17px;border-radius:15px;background:rgba(255,254,250,.96);box-shadow:0 8px 20px rgba(80,32,3,.12)}
+.outlet-card-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e0d5c1;color:#502003;font-size:26px}
+.outlet-card-caption strong,.outlet-card-caption small{display:block}
+.outlet-card-caption strong{font-size:13px;color:#502003}
+.outlet-card-caption small{font-size:11px;color:#806d5e;margin-top:3px}
+.outlet-card-arrow{font-size:22px;color:#502003;margin-left:10px}
+.outlet-feature-action{display:flex;justify-content:flex-end;margin-top:18px}
+.outlet-feature-action a,.home-gallery-heading>a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;border-radius:999px;padding:12px 18px;background:#fffefa;color:#502003;font-size:10px;font-weight:800;letter-spacing:.08em}
+.home-gallery-section{max-width:1500px;margin:0 auto;padding:68px clamp(18px,4vw,64px) 74px}
+.home-gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:25px}
+.home-gallery-heading h2{color:#502003}
+.home-gallery-heading>a{background:#502003;color:#fff;flex:0 0 auto}
+.home-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.home-gallery-tile{position:relative;display:block;height:250px;border-radius:20px;overflow:hidden;background:#e0d5c1;text-decoration:none;box-shadow:0 10px 28px rgba(80,32,3,.07)}
+.home-gallery-tile img{width:100%;height:100%;display:block;object-fit:contain;transition:transform .35s ease}
+.home-gallery-tile:hover img{transform:scale(1.04)}
+.home-gallery-tile span{position:absolute;left:14px;bottom:14px;padding:8px 12px;border-radius:999px;background:rgba(255,254,250,.94);color:#502003;font-size:11px;font-weight:800}
+.home-final-cta{position:relative;display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:30px;max-width:1500px;margin:0 auto 0;padding:48px clamp(18px,4vw,64px);background:linear-gradient(110deg,#502003 0%,#6a2c08 56%,#3c1704 100%);color:#fff;overflow:hidden}
+.home-final-copy h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-.045em;line-height:1.06;color:#fff;margin:13px 0}
+.home-final-copy p{color:rgba(255,255,255,.8);font-size:14px}
+.home-final-copy>a{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:13px 18px;border-radius:999px;background:#fffefa;color:#502003;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.08em}
+.home-final-image-wrap{justify-self:end;width:min(100%,430px);height:220px;border-radius:20px;overflow:hidden;background:#e0d5c1}
+.home-final-image-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+footer#siteFooter{background:#f7f1e7}
+footer#siteFooter:before{content:"";display:block;height:22px;margin:-34px 0 30px;background-color:#f7f1e7;background-image:conic-gradient(#502003 25%,transparent 0 50%,#502003 0 75%,transparent 0);background-size:28px 28px}
+@media(max-width:800px){
+ .brand-story-section{grid-template-columns:1fr;gap:20px;padding:32px 24px;min-height:0}
+ .brand-story-visual{min-height:220px}
+ .brand-story-image-frame{height:220px}
+ .outlet-feature-heading{align-items:flex-start;flex-direction:column;gap:14px}
+ .outlet-feature-heading p{max-width:520px}
+ .home-final-cta{grid-template-columns:1fr .7fr}
+ .home-final-image-wrap{height:180px}
+}
+@media(max-width:560px){
+ .hero.image-only{padding:16px 10px 25px}
+ .hero.image-only .hero-slider{border-radius:16px}
+ .brand-story-section{margin-bottom:28px;padding:28px 20px}
+ .brand-story-copy h2{font-size:34px}
+ .brand-story-copy p{font-size:13px}
+ .brand-story-image-frame{height:190px}
+ .brand-story-stamp{right:0;bottom:-4px;padding:10px 13px;font-size:10px}
+ .musttry-section{padding:30px 18px 34px}
+ .bestseller-section{padding:24px 18px 34px}
+ main#menuSection{padding:26px 18px 50px}
+ .bestseller-heading h2,.menu-head h2{font-size:34px}
+ .outlet-feature-section{padding:42px 18px 48px}
+ .outlet-feature-heading h2,.home-gallery-heading h2{font-size:34px}
+ .outlet-feature-card{min-height:210px}
+ .outlet-card-caption{left:12px;bottom:12px;padding:10px 12px}
+ .home-gallery-section{padding:42px 18px 48px}
+ .home-gallery-heading{align-items:flex-start;flex-direction:column;gap:14px}
+ .home-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .home-gallery-tile{height:155px;border-radius:14px}
+ .home-gallery-tile:last-child{grid-column:1/-1;height:185px}
+ .home-gallery-tile span{font-size:9px;left:8px;bottom:8px}
+ .home-final-cta{grid-template-columns:1fr;gap:15px;padding:34px 18px 27px}
+ .home-final-copy h2{font-size:34px}
+ .home-final-image-wrap{justify-self:center;width:100%;height:165px}
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -348,6 +458,18 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
     <div id="heroSlideDots" class="hero-slide-dots" aria-label="Choose banner"></div>
   </div><div id="heroStamp" class="hero-stamp">FRESH<br>NEVER<br>OVERNIGHT</div></div>
 </section>
+<section id="brandStorySection" class="brand-story-section">
+  <div class="brand-story-copy">
+    <div class="eyebrow">Fresh Never Overnight</div>
+    <h2>More Than Just an Egg Tart</h2>
+    <p>We bring a little happiness to every day with freshly prepared treats, buttery layers and carefully crafted flavours.</p>
+    <a class="brand-story-link" href="https://milkbarley.com/#about" target="_blank" rel="noopener noreferrer">OUR STORY <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="brand-story-visual">
+    <div class="brand-story-image-frame"><img id="brandStoryImage" alt="Milk & Barley signature tart" loading="lazy"></div>
+    <span class="brand-story-stamp">FRESH<br>DAILY</span>
+  </div>
+</section>
 <section id="mustTrySection" class="musttry-section hidden" aria-label="Must-try Products">
   <div class="musttry-carousel-shell">
     <button id="mustTryPrev" class="musttry-arrow musttry-prev" type="button" aria-label="Previous must-try products">&#10094;</button>
@@ -375,6 +497,46 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
   <div id="categoryFilters" class="categories" aria-label="Menu categories"></div>
   <div id="productGrid" class="grid"><div class="state">Loading our menu...</div></div>
 </main>
+<section id="outletSection" class="outlet-feature-section">
+  <div class="outlet-feature-inner">
+    <div class="outlet-feature-heading">
+      <div>
+        <div class="eyebrow">Visit Milk & Barley</div>
+        <h2>Find Your Nearest<br>Milk & Barley Outlet</h2>
+      </div>
+      <p>Discover our outlets and enjoy freshly prepared treats, wherever your day takes you.</p>
+    </div>
+    <a class="outlet-feature-card" href="https://milkbarley.com/stores/" target="_blank" rel="noopener noreferrer">
+      <div class="outlet-map-art" aria-hidden="true">
+        <span class="map-road map-road-one"></span><span class="map-road map-road-two"></span><span class="map-road map-road-three"></span>
+        <span class="map-green map-green-one"></span><span class="map-green map-green-two"></span>
+        <span class="map-location-pin pin-one">⌖</span><span class="map-location-pin pin-two">⌖</span><span class="map-location-pin pin-three">⌖</span>
+      </div>
+      <div class="outlet-card-caption">
+        <span class="outlet-card-icon" aria-hidden="true">⌖</span>
+        <span><strong>Explore Our Locations</strong><small>Find an outlet near you</small></span>
+        <span class="outlet-card-arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+    <div class="outlet-feature-action"><a href="https://milkbarley.com/stores/" target="_blank" rel="noopener noreferrer">VIEW ALL OUTLETS <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+<section id="homeGallerySection" class="home-gallery-section">
+  <div class="home-gallery-heading">
+    <div><div class="eyebrow">Made to bring more happiness</div><h2>A Glimpse of<br>Milk & Barley Moments</h2></div>
+    <a href="https://linktr.ee/milkbarley" target="_blank" rel="noopener noreferrer">FOLLOW OUR SOCIALS <span aria-hidden="true">↗</span></a>
+  </div>
+  <div id="homeGalleryGrid" class="home-gallery-grid" aria-label="Milk & Barley product highlights"></div>
+</section>
+<section id="homeFinalCta" class="home-final-cta">
+  <div class="home-final-copy">
+    <div class="eyebrow">Freshly made, thoughtfully shared</div>
+    <h2>Bring More Happiness<br>with Milk & Barley</h2>
+    <p>Discover your next favourite treat.</p>
+    <a href="#menuSection">EXPLORE OUR MENU <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="home-final-image-wrap"><img id="homeFinalImage" alt="Milk & Barley freshly made favourite" loading="lazy"></div>
+</section>
 <footer id="siteFooter">
   <div class="footer-shell">
     <img id="footerBanner" class="footer-banner hidden" alt="Milk & Barley footer banner">
@@ -786,6 +948,37 @@ function renderItems() {
 
   $("productGrid").innerHTML = renderCategoryCollection(activeCategory, shown);
 }
+function renderHomeBrandSections() {
+  const candidates = allItems.filter(item => item.image_url);
+  const findByCategory = name => candidates.find(item => String(item.category||"").trim().toLowerCase() === name.toLowerCase());
+  const signature = findByCategory("Signature Tart Menu") || candidates[0];
+  if(signature){
+    $("brandStoryImage").src=signature.image_url;
+    $("homeFinalImage").src=signature.image_url;
+  }
+  const preferred = [
+    findByCategory("Signature Tart Menu"),
+    findByCategory("Premium Menu"),
+    findByCategory("Mochi Menu"),
+    findByCategory("Cheese Crunch"),
+    findByCategory("Milk Menu")
+  ].filter(Boolean);
+  const unique = [];
+  const seen = new Set();
+  [...preferred,...candidates].forEach(item=>{
+    const key=String(item.id||item.image_url);
+    if(!seen.has(key) && unique.length<3){seen.add(key);unique.push(item);}
+  });
+  $("homeGalleryGrid").innerHTML=unique.map(item=>
+    '<a class="home-gallery-tile" href="#menuSection" aria-label="Explore '+escapeHtml(item.name)+'">' +
+    '<img loading="lazy" src="'+escapeHtml(item.image_url)+'" alt="'+escapeHtml(item.name)+'">' +
+    '<span>'+escapeHtml(item.name)+'</span></a>'
+  ).join("");
+  $("homeGallerySection").classList.toggle("hidden",unique.length===0);
+  $("brandStorySection").classList.toggle("hidden",candidates.length===0);
+  $("homeFinalCta").classList.toggle("hidden",candidates.length===0);
+}
+
 async function loadMenu() {
   $("productGrid").innerHTML = '<div class="state" style="grid-column:1/-1">Loading our menu...</div>';
   const { data, error } = await supabase.from("menu_items")
@@ -797,6 +990,7 @@ async function loadMenu() {
     return;
   }
   allItems = data || [];
+  renderHomeBrandSections();
   renderCategories();
   renderMustTryProducts();
   renderBestsellers();
