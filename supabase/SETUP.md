@@ -151,3 +151,16 @@ The image is stored in the existing public `menu-images` bucket. Only authorised
 6. To restore either default black button, tick that button's **Use the default** option and save.
 
 The images use the existing public `menu-images` Storage bucket. No change to the app store destination URLs is made by uploading artwork.
+
+
+## 15. Upload a custom logo for the moving brand marquee
+
+1. Open Supabase Dashboard → SQL Editor.
+2. Open `supabase/marquee_logo.sql` in this repository, copy the SQL and run it once. This adds the `marquee_logo_url` setting.
+3. Open Admin → Website Editor → **Moving brand marquee**.
+4. Upload a transparent PNG or WebP logo (JPG, PNG or WebP up to 5 MB are accepted). A white/bright logo works best on the black ticker background.
+5. Check the preview, then click **Save & publish**.
+6. Refresh the customer Menu page. The uploaded logo repeats across the moving black strip between the Menu and Download App sections.
+7. To restore the text “Milk & Barley” wordmark, tick **Use the text wordmark instead of an uploaded logo** and save.
+
+The logo is stored in the existing public `menu-images` Storage bucket. The original moving animation and responsive layout are retained.
