@@ -177,12 +177,15 @@ The logo is stored in the existing public `menu-images` Storage bucket. The orig
 
 Only genuine reviews with permission to publish should be entered. The website displays the wording, name and star rating exactly as saved in the editor.
 
-## 17. Enable Bestseller, Tart Showcase and seasonal product controls
+## 17. Enable Bestseller, Tart Showcase, New Arrival and seasonal product controls
 
 1. Open Supabase Dashboard → SQL Editor.
-2. Open `supabase/product_display_features.sql` in this repository, copy the full SQL and run it once. This combined migration adds the Bestseller flag, Tart Showcase flag, product status, and optional seasonal start/end dates. It is safe to run even if you previously ran the individual feature migrations.
+2. Open `supabase/product_display_features.sql` in this repository, copy the full SQL and run it once. This combined migration adds the Bestseller, Tart Showcase and New Arrival flags, product status, and optional seasonal start/end dates. It is safe to run even if you previously ran the individual feature migrations.
 3. Open Admin → **Products**, then add or edit a product.
-4. Under **Homepage Highlights**, choose **Bestseller** and/or **Tart Showcase**.
+4. Under **Homepage Highlights**, choose any combination of:
+   - **Bestseller** — show the product in the Bestseller section and category.
+   - **Tart Showcase** — show the tart in the moving slider before Our Customer Say.
+   - **New Arrival** — show a NEW badge on the product and include it in the New Arrival category filter.
 5. Choose a product status:
    - **Available** — show the product normally.
    - **Sold Out** — keep it visible with a Sold Out label.
