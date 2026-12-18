@@ -1149,6 +1149,50 @@ body.menu-download-only .category-collection .all-menu-group-heading{
   display:none !important;
 }
 
+
+/* Replace the default download button contents with uploaded button artwork when configured. */
+.app-store-button.has-custom-image,
+.google-play-button.has-custom-image{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent !important;
+  box-shadow:none;
+  overflow:visible;
+}
+.app-store-button.has-custom-image svg,
+.app-store-button.has-custom-image span,
+.google-play-button.has-custom-image svg,
+.google-play-button.has-custom-image span{
+  display:none !important;
+}
+.app-store-custom-button-image,
+.google-play-custom-button-image{
+  display:block;
+  width:auto;
+  max-width:220px;
+  height:auto;
+  max-height:64px;
+  object-fit:contain;
+}
+@media(max-width:560px){
+  .app-store-button.has-custom-image,
+  .google-play-button.has-custom-image{
+    width:100%;
+  }
+  .app-store-custom-button-image,
+  .google-play-custom-button-image{
+    width:100%;
+    max-width:100%;
+    max-height:60px;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -1242,8 +1286,8 @@ body.menu-download-only .category-collection .all-menu-group-heading{
         <div><span aria-hidden="true">✓</span><span>Get member-only deals, vouchers and latest updates.</span></div>
       </div>
       <div class="app-download-buttons">
-        <a class="app-store-button" href="https://apps.apple.com/my/app/milk-barley/id6770873946" target="_blank" rel="noopener noreferrer" aria-label="Download Milk & Barley on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2 1.6-3 1.7-3.1-.9-1.4-2.3-1.6-2.8-1.6-1.2-.1-2.3.7-2.9.7-.6 0-1.5-.7-2.5-.7-1.3 0-2.5.8-3.2 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.2s-2.6-1-2.7-3.2ZM14.8 6.8c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.1Z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
-        <a class="google-play-button" href="https://play.google.com/store/apps/details?id=com.milkbarley.branding.app" target="_blank" rel="noopener noreferrer" aria-label="Get Milk & Barley on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z"/><path d="m13.2 13-2.5 2.5 7.4 4.2c.9.5 1.7.3 2.1-.3L13.2 13Z"/><path d="m13.2 11 7-6.4c-.4-.6-1.2-.8-2.1-.3l-7.4 4.2 2.5 2.5Z"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
+        <a id="appStoreDownloadButton" class="app-store-button" href="https://apps.apple.com/my/app/milk-barley/id6770873946" target="_blank" rel="noopener noreferrer" aria-label="Download Milk & Barley on the App Store"><img id="appStoreButtonImage" class="app-store-custom-button-image hidden" alt="Download on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2 1.6-3 1.7-3.1-.9-1.4-2.3-1.6-2.8-1.6-1.2-.1-2.3.7-2.9.7-.6 0-1.5-.7-2.5-.7-1.3 0-2.5.8-3.2 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.2s-2.6-1-2.7-3.2ZM14.8 6.8c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.1Z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+        <a id="googlePlayDownloadButton" class="google-play-button" href="https://play.google.com/store/apps/details?id=com.milkbarley.branding.app" target="_blank" rel="noopener noreferrer" aria-label="Get Milk & Barley on Google Play"><img id="googlePlayButtonImage" class="google-play-custom-button-image hidden" alt="Get it on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z"/><path d="m13.2 13-2.5 2.5 7.4 4.2c.9.5 1.7.3 2.1-.3L13.2 13Z"/><path d="m13.2 11 7-6.4c-.4-.6-1.2-.8-2.1-.3l-7.4 4.2 2.5 2.5Z"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
       </div>
     </div>
     <div class="download-app-visual" id="downloadAppVisual" aria-label="Milk & Barley mobile app promotion">
@@ -1317,7 +1361,7 @@ const websiteDefaults = {
   hero_button_label:"View Our Menu",hero_button_url:"#menuSection",hero_button_image_url:null,
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
-  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,logo_width:138,button_radius:999
+  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,logo_width:138,button_radius:999
 };
 async function loadWebsiteSettings(){
   const {data,error}=await supabase.from("website_settings").select("*").eq("id",1).maybeSingle();
@@ -1337,6 +1381,28 @@ async function loadWebsiteSettings(){
   root.style.setProperty("--logo-width",Number(s.logo_width||138)+"px");
   root.style.setProperty("--button-radius",Number(s.button_radius??999)+"px");
   if(s.logo_url) $("customerLogo").src=s.logo_url;
+  const appStoreButton=$("appStoreDownloadButton");
+  const appStoreButtonImage=$("appStoreButtonImage");
+  if(s.app_store_button_image_url){
+    appStoreButtonImage.src=s.app_store_button_image_url;
+    appStoreButtonImage.classList.remove("hidden");
+    appStoreButton.classList.add("has-custom-image");
+  }else{
+    appStoreButtonImage.removeAttribute("src");
+    appStoreButtonImage.classList.add("hidden");
+    appStoreButton.classList.remove("has-custom-image");
+  }
+  const googlePlayButton=$("googlePlayDownloadButton");
+  const googlePlayButtonImage=$("googlePlayButtonImage");
+  if(s.google_play_button_image_url){
+    googlePlayButtonImage.src=s.google_play_button_image_url;
+    googlePlayButtonImage.classList.remove("hidden");
+    googlePlayButton.classList.add("has-custom-image");
+  }else{
+    googlePlayButtonImage.removeAttribute("src");
+    googlePlayButtonImage.classList.add("hidden");
+    googlePlayButton.classList.remove("has-custom-image");
+  }
   const appVisual=$("downloadAppVisual");
   const appVisualImage=$("appDownloadVisualImage");
   if(s.app_download_image_url){
