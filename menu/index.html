@@ -1388,9 +1388,13 @@ body.menu-download-only #menuTitle{
   background:#E8CD88;
   color:#fff;
   font-family:Georgia,serif;
-  font-size:39px;
+  font-size:52px;
   line-height:1;
   box-shadow:0 4px 12px rgba(80,32,3,.08);
+}
+.customer-testimonial-quote-symbol{
+  display:block;
+  transform:translateY(5px);
 }
 .customer-testimonial-quote{
   max-width:420px;
@@ -1713,7 +1717,7 @@ function renderCustomerTestimonials(testimonials){
   grid.innerHTML=items.map(item=>{
     const rating=Math.max(1,Math.min(5,Number(item.rating)||5));
     return '<article class="customer-testimonial-card">' +
-      '<div class="customer-testimonial-quote-mark" aria-hidden="true">“</div>' +
+      '<div class="customer-testimonial-quote-mark" aria-hidden="true"><span class="customer-testimonial-quote-symbol">“</span></div>' +
       '<p class="customer-testimonial-quote">“'+escapeHtml(item.quote)+'”</p>' +
       '<strong class="customer-testimonial-name">'+escapeHtml(item.name)+'</strong>' +
       '<div class="customer-testimonial-stars" role="img" aria-label="'+rating+' out of 5 stars">'+("★".repeat(rating))+("☆".repeat(5-rating))+'</div>' +
