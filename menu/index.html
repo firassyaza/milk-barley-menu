@@ -1258,7 +1258,7 @@ body.menu-download-only #menuTitle{
   display:flex;
   flex:0 0 auto;
   width:max-content;
-  animation:milkbarley-marquee 34s linear infinite;
+  animation:milkbarley-marquee var(--marquee-duration,34s) linear infinite;
   will-change:transform;
 }
 .brand-marquee-group{
@@ -1306,8 +1306,8 @@ body.menu-download-only #menuTitle{
   animation-play-state:paused;
 }
 @keyframes milkbarley-marquee{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(var(--marquee-end,-1200px),0,0)}
 }
 @media(max-width:680px){
   .brand-marquee{height:70px}
@@ -2050,6 +2050,33 @@ function initialiseCustomerTestimonialsSlider(){
     else startCustomerTestimonialsAutoplay();
   });
 }
+function setupBrandMarquee(){
+  const marquee=document.querySelector(".brand-marquee");
+  const track=marquee?.querySelector(".brand-marquee-track");
+  const firstGroup=track?.querySelector(".brand-marquee-group");
+  if(!marquee||!track||!firstGroup)return;
+
+  // Keep one original group, then add enough identical groups to cover the
+  // viewport for the entire animation, even on wide desktop screens.
+  while(track.children.length>1)track.removeChild(track.lastElementChild);
+  const groupWidth=Math.ceil(firstGroup.getBoundingClientRect().width);
+  const viewportWidth=Math.ceil(marquee.getBoundingClientRect().width);
+  if(!groupWidth||!viewportWidth){
+    requestAnimationFrame(setupBrandMarquee);
+    return;
+  }
+  const copyCount=Math.max(3,Math.ceil(viewportWidth/groupWidth)+2);
+  for(let index=1;index<copyCount;index++){
+    const clone=firstGroup.cloneNode(true);
+    clone.setAttribute("aria-hidden","true");
+    track.appendChild(clone);
+  }
+  track.style.setProperty("--marquee-end",(-groupWidth)+"px");
+  track.style.setProperty("--marquee-duration",Math.max(18,groupWidth/42)+"s");
+  track.style.animation="none";
+  void track.offsetWidth;
+  track.style.animation="";
+}
 function applyMarqueeLogo(url){
   document.querySelectorAll(".brand-marquee-wordmark").forEach(wordmark=>{
     const image=wordmark.querySelector(".brand-marquee-logo");
@@ -2059,12 +2086,17 @@ function applyMarqueeLogo(url){
       image.src=url;
       image.classList.remove("hidden");
       fallback.classList.add("hidden");
+      if(!image.dataset.marqueeLoadWatch){
+        image.addEventListener("load",setupBrandMarquee);
+        image.dataset.marqueeLoadWatch="true";
+      }
     }else{
       image.removeAttribute("src");
       image.classList.add("hidden");
       fallback.classList.remove("hidden");
     }
   });
+  requestAnimationFrame(setupBrandMarquee);
 }
 async function loadWebsiteSettings(){
   const {data,error}=await supabase.from("website_settings").select("*").eq("id",1).maybeSingle();
@@ -2528,6 +2560,13 @@ $("productGrid").addEventListener("click", event => {
 $("viewAllCollectionBtn").addEventListener("click", openAllCollection);
 // Menu refresh is handled by reloading the page; the reference-style search area stays minimal.
 initialiseCustomerTestimonialsSlider();
+window.addEventListener("load",setupBrandMarquee);
+window.addEventListener("resize",()=>{
+  if(window.brandMarqueeResizeTimer)clearTimeout(window.brandMarqueeResizeTimer);
+  window.brandMarqueeResizeTimer=setTimeout(setupBrandMarquee,120);
+});
+if(document.fonts?.ready)document.fonts.ready.then(setupBrandMarquee);
+requestAnimationFrame(setupBrandMarquee);
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden)stopTartShowcaseAuto();
   else startTartShowcaseAuto();
