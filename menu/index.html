@@ -1319,6 +1319,51 @@ body.menu-download-only #menuTitle{
   .brand-marquee-track{animation:none;transform:none}
 }
 
+
+/* Premium Milk & Barley pastel panels: a distinct, quiet background for each menu collection. */
+body.menu-download-only .category-collection{
+  padding:22px;
+  border:1px solid rgba(80,32,3,.055);
+  border-radius:22px;
+  background:#F2EEE7;
+}
+body.menu-download-only .category-collection[data-category-theme="christmas"]{
+  background:#F4EAE7;
+}
+body.menu-download-only .category-collection[data-category-theme="signature"]{
+  background:#F1E8DA;
+}
+body.menu-download-only .category-collection[data-category-theme="premium"]{
+  background:#F3EEDC;
+}
+body.menu-download-only .category-collection[data-category-theme="mochi"]{
+  background:#F0E8E7;
+}
+body.menu-download-only .category-collection[data-category-theme="cheese"]{
+  background:#EAEDE5;
+}
+body.menu-download-only .category-collection[data-category-theme="milk"]{
+  background:#F1F0E9;
+}
+body.menu-download-only .category-collection .all-menu-group-heading{
+  color:#171614 !important;
+}
+body.menu-download-only .category-collection-grid>.card{
+  background:#FFFEFC;
+  border-color:rgba(80,32,3,.08);
+  box-shadow:0 7px 22px rgba(43,32,20,.045);
+}
+@media(max-width:560px){
+  body.menu-download-only .category-collection{
+    padding:14px;
+    border-radius:17px;
+    margin-bottom:16px;
+  }
+  body.menu-download-only .category-collection-heading{
+    margin:8px 0 14px;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -1854,11 +1899,19 @@ function openAllCollection() {
 function renderCategoryCollection(category, items, enableViewAll = false) {
   const key = String(category || "").trim();
   const expanded = enableViewAll && expandedCollections.has(key);
+  const theme = ({
+    "Christmas Menu":"christmas",
+    "Signature Tart Menu":"signature",
+    "Premium Menu":"premium",
+    "Mochi Menu":"mochi",
+    "Cheese Crunch":"cheese",
+    "Milk Menu":"milk"
+  })[key] || "default";
   const toggle = enableViewAll && items.length > 2
     ? '<div class="category-collection-actions"><button type="button" class="view-all-collection-btn" data-collection-toggle="' + escapeHtml(key) + '" aria-expanded="' + (expanded ? "true" : "false") + '">' + (expanded ? "SHOW LESS" : "VIEW ALL COLLECTION") + '</button></div>'
     : "";
   const previewClass = enableViewAll ? " all-menu-collection" : "";
-  return '<section class="category-collection' + previewClass + (expanded ? ' is-expanded' : '') + '" data-count="' + items.length + '" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
+  return '<section class="category-collection category-theme-' + theme + previewClass + (expanded ? ' is-expanded' : '') + '" data-category-theme="' + theme + '" data-count="' + items.length + '" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
     '<div class="category-collection-heading"><h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(key)) + '</h3></div>' +
     '<div class="category-collection-grid" data-category-track="' + escapeHtml(key) + '">' + items.map((item,index) => productCard(item,false,index+1)).join("") + '</div>' +
     toggle +
