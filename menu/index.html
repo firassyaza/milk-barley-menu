@@ -1320,6 +1320,95 @@ body.menu-download-only #menuTitle{
 }
 
 
+
+/* Customer testimonials: full-width soft cream panel immediately below the Menu. */
+.customer-testimonials-section{
+  width:100%;
+  margin:0;
+  padding:62px clamp(18px,4vw,64px) 68px;
+  background:#FBF3E8;
+  color:#211f1b;
+}
+.customer-testimonials-inner{
+  width:min(1320px,100%);
+  margin:0 auto;
+}
+.customer-testimonials-heading{
+  margin:0 0 34px;
+  text-align:center;
+}
+.customer-testimonials-heading .eyebrow{
+  margin-bottom:8px;
+  color:#9B835E;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.customer-testimonials-heading h2{
+  margin:0;
+  color:#171614;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:clamp(27px,3.2vw,38px);
+  font-weight:800;
+  letter-spacing:-.04em;
+  line-height:1.1;
+}
+.customer-testimonials-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:28px;
+}
+.customer-testimonial-card{
+  min-width:0;
+  padding:12px 18px 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.customer-testimonial-quote-mark{
+  display:grid;
+  place-items:center;
+  width:52px;
+  height:52px;
+  margin:0 0 16px;
+  border-radius:50%;
+  background:#E8CD88;
+  color:#fff;
+  font-family:Georgia,serif;
+  font-size:39px;
+  line-height:1;
+  box-shadow:0 4px 12px rgba(80,32,3,.08);
+}
+.customer-testimonial-quote{
+  max-width:360px;
+  margin:0 0 16px;
+  color:#5F554C;
+  font-family:Georgia,serif;
+  font-size:15px;
+  line-height:1.7;
+  white-space:pre-line;
+}
+.customer-testimonial-name{
+  margin-top:auto;
+  color:#211f1b;
+  font-size:12px;
+  font-weight:750;
+}
+.customer-testimonial-stars{
+  margin-top:8px;
+  color:#C6A14A;
+  font-size:15px;
+  letter-spacing:3px;
+}
+@media(max-width:800px){
+  .customer-testimonials-section{padding:48px 18px 52px}
+  .customer-testimonials-grid{grid-template-columns:1fr;gap:10px}
+  .customer-testimonial-card{padding:10px 10px 20px}
+  .customer-testimonial-quote{max-width:520px;font-size:14px}
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -1387,6 +1476,15 @@ body.menu-download-only #menuTitle{
   <div id="categoryFilters" class="categories" aria-label="Menu categories"></div>
   <div id="productGrid" class="grid"><div class="state">Loading our menu...</div></div>
 </main>
+<section id="customerTestimonialsSection" class="customer-testimonials-section hidden" aria-label="Our Customer Say">
+  <div class="customer-testimonials-inner">
+    <div class="customer-testimonials-heading">
+      <div class="eyebrow">Loved by our customers</div>
+      <h2>Our Customer Say</h2>
+    </div>
+    <div id="customerTestimonialsGrid" class="customer-testimonials-grid"></div>
+  </div>
+</section>
 <section class="brand-marquee" aria-label="Milk & Barley brand">
   <div class="brand-marquee-track">
     <div class="brand-marquee-group">
@@ -1506,8 +1604,31 @@ const websiteDefaults = {
   hero_button_label:"View Our Menu",hero_button_url:"#menuSection",hero_button_image_url:null,
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
-  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,marquee_logo_url:null,logo_width:138,button_radius:999
+  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,marquee_logo_url:null,customer_testimonials:[],logo_width:138,button_radius:999
 };
+function renderCustomerTestimonials(testimonials){
+  const section=$("customerTestimonialsSection");
+  const grid=$("customerTestimonialsGrid");
+  if(!section||!grid)return;
+  const items=(Array.isArray(testimonials)?testimonials:[])
+    .filter(item=>item&&String(item.quote||"").trim()&&String(item.name||"").trim())
+    .slice(0,3);
+  if(!items.length){
+    section.classList.add("hidden");
+    grid.innerHTML="";
+    return;
+  }
+  grid.innerHTML=items.map(item=>{
+    const rating=Math.max(1,Math.min(5,Number(item.rating)||5));
+    return '<article class="customer-testimonial-card">' +
+      '<div class="customer-testimonial-quote-mark" aria-hidden="true">“</div>' +
+      '<p class="customer-testimonial-quote">“'+escapeHtml(item.quote)+'”</p>' +
+      '<strong class="customer-testimonial-name">'+escapeHtml(item.name)+'</strong>' +
+      '<div class="customer-testimonial-stars" role="img" aria-label="'+rating+' out of 5 stars">'+("★".repeat(rating))+("☆".repeat(5-rating))+'</div>' +
+    '</article>';
+  }).join("");
+  section.classList.remove("hidden");
+}
 function applyMarqueeLogo(url){
   document.querySelectorAll(".brand-marquee-wordmark").forEach(wordmark=>{
     const image=wordmark.querySelector(".brand-marquee-logo");
@@ -1530,6 +1651,7 @@ async function loadWebsiteSettings(){
   if(!data)return;
   websiteSettings={...websiteDefaults,...data};
   const s=websiteSettings;
+  renderCustomerTestimonials(s.customer_testimonials);
   const root=document.documentElement;
   root.style.setProperty("--cream",s.color_background);
   root.style.setProperty("--white",s.color_surface);
