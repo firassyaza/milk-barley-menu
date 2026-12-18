@@ -978,6 +978,140 @@ body.menu-download-only .all-menu-collection.is-expanded .category-collection-ac
     display:flex;
   }
 }
+
+/* Mobile navigation overlay: right-side white drawer with dimmed page backdrop. */
+@media(max-width:680px){
+  body.mobile-nav-open{
+    overflow:hidden !important;
+    overscroll-behavior:none;
+  }
+  body.mobile-nav-open::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:block;
+    background:rgba(0,0,0,.48);
+  }
+  body.mobile-nav-open .site-header{
+    position:sticky;
+    top:0;
+    z-index:1002;
+    background:transparent !important;
+    border-bottom:0 !important;
+    box-shadow:none !important;
+    backdrop-filter:none !important;
+  }
+  body.mobile-nav-open .site-header .nav{
+    position:relative;
+    z-index:1;
+  }
+  body.mobile-nav-open .site-header .brand-home-link{
+    opacity:.28;
+    transition:opacity .2s ease;
+  }
+  body.mobile-nav-open .site-header .primary-nav{
+    position:fixed !important;
+    top:0 !important;
+    right:0 !important;
+    bottom:0 !important;
+    left:auto !important;
+    width:80vw !important;
+    max-width:none !important;
+    height:100vh !important;
+    height:100dvh !important;
+    max-height:none !important;
+    display:flex !important;
+    flex:none !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:clamp(18px,3.5vh,30px) !important;
+    margin:0 !important;
+    padding:104px 22px calc(150px + env(safe-area-inset-bottom)) !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    background:#fff !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:-14px 0 38px rgba(0,0,0,.08) !important;
+    z-index:1004 !important;
+    scrollbar-width:none;
+  }
+  body.mobile-nav-open .site-header .primary-nav::-webkit-scrollbar{
+    display:none;
+  }
+  body.mobile-nav-open .site-header .primary-nav a,
+  body.mobile-nav-open .site-header .primary-nav a.nav-menu-link{
+    display:block !important;
+    width:auto !important;
+    max-width:100%;
+    padding:4px 0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    color:#111 !important;
+    font-family:"Montserrat",Arial,sans-serif !important;
+    font-size:clamp(18px,5.2vw,22px) !important;
+    font-weight:600 !important;
+    line-height:1.25 !important;
+    letter-spacing:.035em !important;
+    text-align:center !important;
+    white-space:nowrap !important;
+  }
+  body.mobile-nav-open .site-header .primary-nav a::after{
+    display:none !important;
+  }
+  body.mobile-nav-open .site-header .social-links{
+    position:fixed !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:14px !important;
+    width:max-content !important;
+    margin:0 !important;
+    padding:0 !important;
+    right:calc((80vw - 100px)/2) !important;
+    bottom:calc(34px + env(safe-area-inset-bottom)) !important;
+    transform:none !important;
+    z-index:1006 !important;
+  }
+  body.mobile-nav-open .site-header .social-link{
+    width:43px !important;
+    height:43px !important;
+    background:#e5e0d5 !important;
+    color:#111 !important;
+  }
+  body.mobile-nav-open .site-header .menu-toggle{
+    position:fixed !important;
+    top:clamp(30px,7vh,64px) !important;
+    right:18px !important;
+    z-index:1007 !important;
+    display:flex !important;
+    width:42px !important;
+    height:42px !important;
+    padding:7px !important;
+    background:transparent !important;
+    color:#111 !important;
+  }
+  body.mobile-nav-open .site-header .menu-toggle span{
+    width:31px !important;
+    height:3px !important;
+    border-radius:3px !important;
+    background:#111 !important;
+  }
+  body.mobile-nav-open .site-header .nav.menu-open .menu-toggle span:nth-child(1){
+    transform:translateY(9px) rotate(45deg) !important;
+  }
+  body.mobile-nav-open .site-header .nav.menu-open .menu-toggle span:nth-child(2){
+    opacity:0 !important;
+  }
+  body.mobile-nav-open .site-header .nav.menu-open .menu-toggle span:nth-child(3){
+    transform:translateY(-9px) rotate(-45deg) !important;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -1509,7 +1643,10 @@ const menuToggle = $("menuToggle");
 const mainNav = $("primaryNav");
 function setMobileMenuOpen(open) {
   const navBar = menuToggle.closest(".nav");
+  const header = menuToggle.closest(".site-header");
   navBar.classList.toggle("menu-open", open);
+  header.classList.toggle("mobile-menu-open", open);
+  document.body.classList.toggle("mobile-nav-open", open);
   menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
   menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
 }
