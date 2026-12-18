@@ -209,7 +209,16 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
 
 /* Distinct category heading for Cheese Crunch in the All Menu product grid. */
 .all-menu-group-heading{grid-column:1/-1;margin:22px 0 2px;padding:0 0 10px;border-bottom:1px solid rgba(80,32,3,.12);font-family:var(--heading-font,Georgia,serif);font-size:26px;font-weight:500;line-height:1.2;color:var(--brown)}
-@media(max-width:560px){.all-menu-group-heading{font-size:22px;margin-top:17px;padding-bottom:8px}}
+.category-collection{grid-column:1/-1;display:block;min-width:0;margin-bottom:16px}
+.category-collection .all-menu-group-heading{margin-top:0}
+.category-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.category-collection-actions{display:flex;justify-content:center;margin-top:22px}
+@media(max-width:800px){.category-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:560px){
+  .all-menu-group-heading{font-size:22px;margin-top:17px;padding-bottom:8px}
+  .category-collection-grid{gap:11px}
+  .category-collection{margin-bottom:10px}
+}
 
 .hero-banner-cta{position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(22px,3vw,30px);z-index:4;display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:1px solid rgba(255,255,255,.72);border-radius:var(--button-radius);background:rgba(80,32,3,.94);color:#fff;text-decoration:none;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;white-space:nowrap;box-shadow:0 5px 18px rgba(0,0,0,.16);backdrop-filter:blur(6px);transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
 .hero-banner-cta:hover{transform:translateY(-2px);background:#321400;box-shadow:0 8px 22px rgba(0,0,0,.2)}
@@ -352,6 +361,7 @@ const $ = (id) => document.getElementById(id);
 let allItems = [];
 let websiteSettings = null;
 let activeCategory = "All";
+const expandedCollections = new Set();
 let homepageSlides = [];
 let currentHeroSlide = 0;
 let heroSlideTimer = null;
@@ -541,6 +551,7 @@ function renderCategories() {
   }).join("");
   $("categoryFilters").querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
     activeCategory = button.dataset.category;
+    expandedCollections.clear();
     renderCategories();
     renderItems();
   }));
@@ -667,6 +678,20 @@ function openAllCollection() {
   renderItems();
   $("menuSection").scrollIntoView({behavior:"smooth",block:"start"});
 }
+function renderCategoryCollection(category, items) {
+  const key = String(category || "").trim();
+  const expanded = expandedCollections.has(key);
+  const visibleItems = expanded ? items : items.slice(0, 6);
+  const toggle = items.length > 6
+    ? '<div class="category-collection-actions"><button type="button" class="view-all-collection-btn" data-collection-toggle="' + escapeHtml(key) + '" aria-expanded="' + (expanded ? "true" : "false") + '">' + (expanded ? "SHOW LESS" : "VIEW ALL COLLECTION") + '</button></div>'
+    : "";
+  return '<section class="category-collection" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
+    '<h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(key)) + '</h3>' +
+    '<div class="category-collection-grid">' + visibleItems.map(item => productCard(item,false)).join("") + '</div>' +
+    toggle +
+    '</section>';
+}
+
 function renderItems() {
   const query = $("searchInput").value.trim().toLowerCase();
   const shown = allItems.filter(item =>
@@ -678,12 +703,11 @@ function renderItems() {
     return;
   }
 
-  // In All Menu, separate every product category into its own titled section.
   if (activeCategory === "All") {
     const categoryOrder = [
       ...MENU_CATEGORIES.filter(name => String(name).trim().toLowerCase() !== "milk menu"),
       ...[...new Set(shown.map(item => item.category).filter(Boolean))]
-        .filter(name => !MENU_CATEGORIES.includes(name) && String(name).trim().toLowerCase() !== "classic tart menu")
+        .filter(name => !MENU_CATEGORIES.includes(name) && String(name).trim().toLowerCase() !== "classic tart menu" && String(name).trim().toLowerCase() !== "milk menu")
         .sort((a,b) => a.localeCompare(b))
     ];
     $("productGrid").innerHTML = categoryOrder.map(category => {
@@ -691,16 +715,12 @@ function renderItems() {
         String(item.category || "").trim().toLowerCase() === String(category).trim().toLowerCase()
       );
       if (!categoryItems.length) return "";
-      return '<h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(category)) + '</h3>' +
-        categoryItems.map(item => productCard(item,false)).join("");
+      return renderCategoryCollection(category, categoryItems);
     }).join("");
     return;
   }
 
-  // Show the selected category title above its products as well.
-  $("productGrid").innerHTML =
-    '<h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(activeCategory)) + '</h3>' +
-    shown.map(item => productCard(item,false)).join("");
+  $("productGrid").innerHTML = renderCategoryCollection(activeCategory, shown);
 }
 async function loadMenu() {
   $("productGrid").innerHTML = '<div class="state" style="grid-column:1/-1">Loading our menu...</div>';
@@ -742,7 +762,18 @@ window.addEventListener("resize", () => {
   if (window.innerWidth > 680) setMobileMenuOpen(false);
 });
 
-$("searchInput").addEventListener("input", renderItems);
+$("searchInput").addEventListener("input", () => {
+  expandedCollections.clear();
+  renderItems();
+});
+$("productGrid").addEventListener("click", event => {
+  const button = event.target.closest("[data-collection-toggle]");
+  if (!button) return;
+  const category = button.dataset.collectionToggle;
+  if (expandedCollections.has(category)) expandedCollections.delete(category);
+  else expandedCollections.add(category);
+  renderItems();
+});
 $("viewAllCollectionBtn").addEventListener("click", openAllCollection);
 // Menu refresh is handled by reloading the page; the reference-style search area stays minimal.
 loadWebsiteSettings();
