@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#f1f1eb">
 <meta name="description" content="Explore the Milk & Barley menu. Fresh Never Overnight.">
 <title>Milk & Barley | Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#f1f1eb;--barley:#e0d5c1;--gold:#e8cd88;--brown:#502003;--ink:#2e1b12;--muted:#806d5e;--line:#e8dfd2;--white:#fffefa;--shadow:0 18px 45px rgba(80,32,3,.08);--radius:22px;--heading-font:Georgia,serif;--logo-width:138px;--button-radius:999px}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif}button,input{font:inherit}
@@ -685,6 +688,31 @@ body.menu-download-only .site-header .primary-nav a.nav-menu-link::after{
   .site-header .nav.menu-open .primary-nav{display:flex}
   .site-header .social-links{margin-left:auto;gap:8px}
   .site-header .social-link{width:35px;height:35px}
+}
+
+
+/* Navigation typography and active state tuned to the official Milk & Barley reference. */
+.site-header .primary-nav a,
+.site-header .primary-nav a.nav-menu-link{
+  font-family:"Montserrat",Arial,sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.055em;
+  line-height:1.2;
+  text-transform:uppercase;
+}
+.site-header .primary-nav a.nav-menu-link{
+  color:#c6a36f;
+}
+.site-header .primary-nav a.nav-menu-link::after{
+  background:#c6a36f;
+}
+.site-header .primary-nav a:hover,
+.site-header .primary-nav a:focus-visible{
+  color:#c6a36f;
+}
+@media(max-width:900px) and (min-width:681px){
+  .site-header .primary-nav a{font-size:10px;letter-spacing:.045em}
 }
 
 </style>
