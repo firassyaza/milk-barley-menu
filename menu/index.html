@@ -1321,6 +1321,48 @@ body.menu-download-only #menuTitle{
 
 
 
+/* Featured tart carousel, positioned between the menu and customer testimonials. */
+.tart-showcase-section{
+  width:100%;
+  padding:44px clamp(18px,4vw,64px) 38px;
+  background:#fffefa;
+  color:#211f1b;
+}
+.tart-showcase-inner{width:min(1320px,100%);margin:0 auto}
+.tart-showcase-heading{text-align:center;margin:0 0 24px}
+.tart-showcase-heading .eyebrow{margin-bottom:8px;color:#9B835E;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.tart-showcase-heading h2{margin:0;color:#171614;font-family:Arial,Helvetica,sans-serif;font-size:clamp(25px,3vw,35px);font-weight:800;letter-spacing:-.04em}
+.tart-showcase-viewport{width:100%;overflow:hidden;touch-action:pan-y}
+.tart-showcase-track{display:flex;align-items:flex-start;gap:clamp(22px,3.5vw,48px);width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tart-showcase-track::-webkit-scrollbar{display:none}
+.tart-showcase-card{flex:0 0 calc((100% - 3 * clamp(22px,3.5vw,48px))/4);min-width:0;scroll-snap-align:start;text-align:center}
+.tart-showcase-image-wrap{width:100%;height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tart-showcase-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.tart-showcase-placeholder{display:grid;place-items:center;width:100%;height:100%;color:#9a8661;font-family:Georgia,serif;font-size:25px}
+.tart-showcase-name{max-width:230px;margin:15px auto 0;color:#171614;font-size:18px;font-weight:600;line-height:1.35;text-align:center}
+.tart-showcase-dots{display:flex;justify-content:center;align-items:center;gap:9px;margin:28px auto 0}
+.tart-showcase-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#e0d7c8;cursor:pointer;transition:width .25s ease,background .25s ease}
+.tart-showcase-dot.active{width:21px;border-radius:999px;background:#c6a66b}
+@media(max-width:800px){
+  .tart-showcase-card{flex-basis:calc((100% - clamp(22px,3.5vw,48px))/2)}
+  .tart-showcase-image-wrap{height:205px}
+  .tart-showcase-name{font-size:16px}
+}
+@media(max-width:560px){
+  .tart-showcase-section{padding:30px 18px 28px}
+  .tart-showcase-heading{margin-bottom:16px}
+  .tart-showcase-heading h2{font-size:27px}
+  .tart-showcase-track{gap:15px}
+  .tart-showcase-card{flex-basis:calc((100% - 15px)/2)}
+  .tart-showcase-image-wrap{height:155px}
+  .tart-showcase-name{font-size:14px;margin-top:10px}
+  .tart-showcase-dots{margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tart-showcase-track{scroll-behavior:auto}
+  .tart-showcase-dot{transition:none}
+}
+
 /* Customer testimonials: autoplay slider immediately below the Menu. */
 .customer-testimonials-section{
   width:100%;
@@ -1516,6 +1558,18 @@ body.menu-download-only #menuTitle{
   <div id="categoryFilters" class="categories" aria-label="Menu categories"></div>
   <div id="productGrid" class="grid"><div class="state">Loading our menu...</div></div>
 </main>
+<section id="tartShowcaseSection" class="tart-showcase-section hidden" aria-label="Featured Milk & Barley tarts">
+  <div class="tart-showcase-inner">
+    <div class="tart-showcase-heading">
+      <div class="eyebrow">Made fresh, made to delight</div>
+      <h2>Our Tart Collection</h2>
+    </div>
+    <div class="tart-showcase-viewport" id="tartShowcaseViewport">
+      <div class="tart-showcase-track" id="tartShowcaseTrack"></div>
+    </div>
+    <div class="tart-showcase-dots" id="tartShowcaseDots" aria-label="Choose tart slide"></div>
+  </div>
+</section>
 <section id="customerTestimonialsSection" class="customer-testimonials-section hidden" aria-label="Our Customer Say">
   <div class="customer-testimonials-inner">
     <div class="customer-testimonials-heading">
@@ -1629,6 +1683,124 @@ const expandedCollections = new Set();
 let homepageSlides = [];
 let currentHeroSlide = 0;
 let heroSlideTimer = null;
+let tartShowcaseTimer = null;
+let tartShowcaseResumeTimer = null;
+let tartShowcasePaused = false;
+let tartShowcaseResizeObserver = null;
+
+function tartShowcaseVisibleCount(){
+  return window.matchMedia("(max-width:800px)").matches ? 2 : 4;
+}
+function tartShowcaseCards(){
+  return [...$("tartShowcaseTrack").querySelectorAll(".tart-showcase-card")];
+}
+function tartShowcaseMaxIndex(){
+  return Math.max(0,tartShowcaseCards().length-tartShowcaseVisibleCount());
+}
+function updateTartShowcaseDots(){
+  const cards=tartShowcaseCards();
+  const dots=$("tartShowcaseDots");
+  if(!cards.length)return;
+  const maxIndex=tartShowcaseMaxIndex();
+  let active=0;
+  const viewportLeft=$("tartShowcaseViewport").getBoundingClientRect().left;
+  let nearest=Infinity;
+  cards.forEach((card,index)=>{
+    if(index>maxIndex)return;
+    const distance=Math.abs(card.getBoundingClientRect().left-viewportLeft);
+    if(distance<nearest){nearest=distance;active=index;}
+  });
+  dots.querySelectorAll(".tart-showcase-dot").forEach((dot,index)=>{
+    dot.classList.toggle("active",index===active);
+    dot.setAttribute("aria-current",index===active?"true":"false");
+  });
+}
+function goToTartShowcaseSlide(index){
+  const cards=tartShowcaseCards();
+  if(!cards.length)return;
+  const targetIndex=Math.max(0,Math.min(index,tartShowcaseMaxIndex()));
+  $("tartShowcaseTrack").scrollTo({left:cards[targetIndex].offsetLeft,behavior:"smooth"});
+  updateTartShowcaseDots();
+}
+function stopTartShowcaseAuto(){
+  if(tartShowcaseTimer){clearInterval(tartShowcaseTimer);tartShowcaseTimer=null;}
+}
+function startTartShowcaseAuto(){
+  stopTartShowcaseAuto();
+  if(tartShowcaseCards().length<=tartShowcaseVisibleCount())return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(document.hidden)return;
+  tartShowcaseTimer=setInterval(()=>{
+    if(tartShowcasePaused)return;
+    const maxIndex=tartShowcaseMaxIndex();
+    const current=Number($("tartShowcaseDots").querySelector(".tart-showcase-dot.active")?.dataset.index||0);
+    goToTartShowcaseSlide(current>=maxIndex?0:current+1);
+  },3200);
+}
+function pauseTartShowcaseAuto(){
+  tartShowcasePaused=true;
+  stopTartShowcaseAuto();
+  if(tartShowcaseResumeTimer)clearTimeout(tartShowcaseResumeTimer);
+}
+function resumeTartShowcaseAuto(delay=1700){
+  if(tartShowcaseResumeTimer)clearTimeout(tartShowcaseResumeTimer);
+  tartShowcaseResumeTimer=setTimeout(()=>{
+    tartShowcasePaused=false;
+    startTartShowcaseAuto();
+  },delay);
+}
+function renderTartShowcase(){
+  const section=$("tartShowcaseSection");
+  const track=$("tartShowcaseTrack");
+  const dots=$("tartShowcaseDots");
+  const preferred=allItems.filter(item=>item.is_must_try);
+  const fallback=allItems.filter(item=>!isMilkMenuItem(item));
+  const featured=(preferred.length?preferred:fallback).slice(0,10);
+  section.classList.toggle("hidden",featured.length===0);
+  track.innerHTML=featured.map(item=>
+    '<article class="tart-showcase-card">'+
+      '<div class="tart-showcase-image-wrap">'+
+        (item.image_url
+          ? '<img class="tart-showcase-image" loading="lazy" src="'+escapeHtml(item.image_url)+'" alt="'+escapeHtml(item.name)+'">'
+          : '<div class="tart-showcase-placeholder">M&amp;B</div>')+
+      '</div>'+
+      '<h3 class="tart-showcase-name">'+escapeHtml(item.name)+'</h3>'+
+    '</article>'
+  ).join("");
+  const rebuildDots=()=>{
+    const maxIndex=tartShowcaseMaxIndex();
+    dots.innerHTML=Array.from({length:maxIndex+1},(_,index)=>
+      '<button type="button" class="tart-showcase-dot'+(index===0?' active':'')+'" data-index="'+index+'" aria-label="Show tart slide '+(index+1)+'" aria-current="'+(index===0?'true':'false')+'"></button>'
+    ).join("");
+    updateTartShowcaseDots();
+    startTartShowcaseAuto();
+  };
+  dots.onclick=event=>{
+    const dot=event.target.closest(".tart-showcase-dot");
+    if(!dot)return;
+    pauseTartShowcaseAuto();
+    goToTartShowcaseSlide(Number(dot.dataset.index));
+    resumeTartShowcaseAuto(5000);
+  };
+  track.onscroll=()=>requestAnimationFrame(updateTartShowcaseDots);
+  track.onpointerenter=pauseTartShowcaseAuto;
+  track.onpointerleave=()=>resumeTartShowcaseAuto(1200);
+  track.onfocusin=pauseTartShowcaseAuto;
+  track.onfocusout=()=>resumeTartShowcaseAuto(1200);
+  track.ontouchstart=pauseTartShowcaseAuto;
+  track.ontouchend=()=>resumeTartShowcaseAuto(5000);
+  if(tartShowcaseResizeObserver)tartShowcaseResizeObserver.disconnect();
+  if(typeof ResizeObserver!=="undefined"){
+    tartShowcaseResizeObserver=new ResizeObserver(()=>{
+      const active=Number(dots.querySelector(".tart-showcase-dot.active")?.dataset.index||0);
+      rebuildDots();
+      goToTartShowcaseSlide(Math.min(active,tartShowcaseMaxIndex()));
+    });
+    tartShowcaseResizeObserver.observe($("tartShowcaseViewport"));
+  }
+  rebuildDots();
+}
+
 let customerTestimonialsTimer = null;
 let customerTestimonialsPage = 0;
 let customerTestimonialsCount = 0;
@@ -2193,6 +2365,7 @@ async function loadMenu() {
   renderAppDownloadSection();
   renderCategories();
   renderMustTryProducts();
+  renderTartShowcase();
   renderBestsellers();
   renderItems();
 }
@@ -2250,6 +2423,10 @@ $("productGrid").addEventListener("click", event => {
 $("viewAllCollectionBtn").addEventListener("click", openAllCollection);
 // Menu refresh is handled by reloading the page; the reference-style search area stays minimal.
 initialiseCustomerTestimonialsSlider();
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)stopTartShowcaseAuto();
+  else startTartShowcaseAuto();
+});
 loadWebsiteSettings();
 loadMenu();
 </script>
