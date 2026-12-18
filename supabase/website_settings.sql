@@ -8,6 +8,8 @@ create table if not exists public.website_settings (
   nav_tagline text not null default 'Fresh Never Overnight',
   logo_url text,
   app_download_image_url text,
+  app_store_button_image_url text,
+  google_play_button_image_url text,
   hero_eyebrow text not null default 'A little moment of delight',
   hero_title text not null default E'Made fresh.\nMade to delight.',
   hero_description text not null default 'Discover our selection of freshly prepared tarts and milk. Explore the menu and find your next favourite treat.',
