@@ -1118,6 +1118,37 @@ body.menu-download-only .category-collection .all-menu-group-heading{
   color:#000000 !important;
 }
 
+
+/* When a custom Download App artwork is uploaded, replace the generated phone mockup. */
+.download-app-visual .app-download-default-visual{
+  position:relative;
+  width:100%;
+  min-height:inherit;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.download-app-visual .app-download-custom-image{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:560px;
+  object-fit:contain;
+  border-radius:28px;
+}
+.download-app-visual.has-custom-image{
+  display:block;
+  min-height:0;
+  height:auto;
+  padding:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:hidden;
+}
+.download-app-visual.has-custom-image .app-download-default-visual{
+  display:none !important;
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -1215,7 +1246,10 @@ body.menu-download-only .category-collection .all-menu-group-heading{
         <a class="google-play-button" href="https://play.google.com/store/apps/details?id=com.milkbarley.branding.app" target="_blank" rel="noopener noreferrer" aria-label="Get Milk & Barley on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z"/><path d="m13.2 13-2.5 2.5 7.4 4.2c.9.5 1.7.3 2.1-.3L13.2 13Z"/><path d="m13.2 11 7-6.4c-.4-.6-1.2-.8-2.1-.3l-7.4 4.2 2.5 2.5Z"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
       </div>
     </div>
-    <div class="download-app-visual" aria-label="Milk & Barley mobile app promotion"><div class="app-phone"><div class="app-phone-speaker"></div><div class="app-phone-screen"><img id="appDownloadLogo" alt="Milk & Barley" loading="lazy"><span class="app-phone-kicker">FRESH NEVER OVERNIGHT</span><strong>Sweet rewards.<br>Fresh moments.</strong><div class="app-phone-product" aria-hidden="true">M&amp;B</div><span class="app-phone-member">MEMBER EXCLUSIVE</span></div></div><div class="app-floating-note">A little more joy<br>in every order.</div></div>
+    <div class="download-app-visual" id="downloadAppVisual" aria-label="Milk & Barley mobile app promotion">
+      <img id="appDownloadVisualImage" class="app-download-custom-image hidden" alt="Milk & Barley Download App promotional visual" loading="lazy">
+      <div class="app-download-default-visual" id="appDownloadDefaultVisual"><div class="app-phone"><div class="app-phone-speaker"></div><div class="app-phone-screen"><img id="appDownloadLogo" alt="Milk & Barley" loading="lazy"><span class="app-phone-kicker">FRESH NEVER OVERNIGHT</span><strong>Sweet rewards.<br>Fresh moments.</strong><div class="app-phone-product" aria-hidden="true">M&amp;B</div><span class="app-phone-member">MEMBER EXCLUSIVE</span></div></div><div class="app-floating-note">A little more joy<br>in every order.</div></div>
+    </div>
   </div>
 </section>
 <footer id="siteFooter">
@@ -1283,7 +1317,7 @@ const websiteDefaults = {
   hero_button_label:"View Our Menu",hero_button_url:"#menuSection",hero_button_image_url:null,
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
-  color_muted:"#806d5e",font_family:"Georgia, serif",logo_width:138,button_radius:999
+  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,logo_width:138,button_radius:999
 };
 async function loadWebsiteSettings(){
   const {data,error}=await supabase.from("website_settings").select("*").eq("id",1).maybeSingle();
@@ -1303,6 +1337,17 @@ async function loadWebsiteSettings(){
   root.style.setProperty("--logo-width",Number(s.logo_width||138)+"px");
   root.style.setProperty("--button-radius",Number(s.button_radius??999)+"px");
   if(s.logo_url) $("customerLogo").src=s.logo_url;
+  const appVisual=$("downloadAppVisual");
+  const appVisualImage=$("appDownloadVisualImage");
+  if(s.app_download_image_url){
+    appVisualImage.src=s.app_download_image_url;
+    appVisualImage.classList.remove("hidden");
+    appVisual.classList.add("has-custom-image");
+  }else{
+    appVisualImage.removeAttribute("src");
+    appVisualImage.classList.add("hidden");
+    appVisual.classList.remove("has-custom-image");
+  }
   $("footerLogo").src=$("customerLogo").src;
   if(s.footer_banner_url){
     $("footerBanner").src=s.footer_banner_url;
