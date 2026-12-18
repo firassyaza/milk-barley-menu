@@ -74,17 +74,21 @@ h2{font-family:var(--heading-font);font-weight:400;font-size:42px;color:var(--br
 .category-count{display:inline-block;min-width:17px;margin-left:6px;padding:2px 5px;border-radius:999px;background:rgba(128,109,94,.12);font-size:9px;text-align:center}
 .category.active .category-count{background:rgba(255,255,255,.18);color:#fff}
 @media(max-width:560px){.categories{flex-wrap:nowrap;margin-right:-18px;padding-right:18px}.category{padding:10px 14px;font-size:9px}}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{display:flex;flex-direction:column;height:100%;background:var(--white);border:1px solid rgba(80,32,3,.07);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.product-image{flex:0 0 auto;aspect-ratio:4/3;height:auto;background:#ebe2d4;display:grid;place-items:center;overflow:hidden;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{display:flex;flex-direction:column;height:100%;background:var(--white);border:1px solid rgba(80,32,3,.09);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(80,32,3,.045)}
+.menu-card{min-width:0}
+.product-card-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;padding:8px 12px;background:#f0f0ee;color:#706a61;font-size:10px;font-weight:600;letter-spacing:.035em;text-transform:uppercase}
+.product-image{flex:0 0 auto;aspect-ratio:1/1;height:auto;background:#ebe2d4;display:grid;place-items:center;overflow:hidden;padding:10px}
 .product-image img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .product-image img[src$=".png"],.product-image img[src$=".webp"]{image-rendering:auto}
+.product-image.portrait-product-image{aspect-ratio:4/5}
+.product-image.portrait-product-image img{object-fit:contain}
 .product-placeholder{font-family:Georgia,serif;color:#b29a78;font-size:24px}
-.product-copy{display:flex;flex:1;flex-direction:column;padding:18px 19px 20px}
-.product-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:9px;color:#9a7950;text-transform:uppercase;letter-spacing:.15em}
-.product-name{font-family:Georgia,serif;font-size:22px;line-height:1.15;color:var(--brown);font-weight:400;margin:10px 0 7px}
-.product-desc{font-size:12px;line-height:1.65;color:var(--muted);min-height:39px;margin:0}
-.product-price{font-weight:800;color:var(--brown);font-size:14px;margin-top:auto;padding-top:14px}
+.product-copy{display:flex;flex:1;flex-direction:column;padding:14px 15px 16px}
+.product-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.product-name{flex:1;min-width:0;font-family:Arial,sans-serif;font-size:16px;line-height:1.25;color:var(--brown);font-weight:750;margin:0 0 7px;text-transform:uppercase;letter-spacing:.015em}
+.product-desc{font-size:12px;line-height:1.5;color:var(--muted);min-height:36px;margin:0}
+.product-price{flex:0 0 auto;color:#211c17;font-size:15px;line-height:1.2;font-weight:800;white-space:nowrap;margin:0;padding:0 0 0 8px}
 .state{padding:48px 20px;text-align:center;border:1px dashed #d5c8b6;border-radius:18px;color:var(--muted);font-size:13px;line-height:1.7}
 footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;letter-spacing:normal;background:var(--white)}
 .footer-shell{width:min(1200px,calc(100% - 40px));margin:0 auto}
@@ -113,7 +117,7 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
 @media(max-width:560px){footer#siteFooter{padding:24px 0 18px}.footer-shell{width:calc(100% - 30px)}.footer-banner{aspect-ratio:2.4/1;border-radius:12px;margin-bottom:24px}.footer-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding-bottom:24px}.footer-brand-block{grid-column:1/-1}.footer-logo{width:155px;max-height:118px}.footer-info h3{font-size:13px}.footer-info p,.footer-info>a{font-size:11px}.footer-socials{gap:7px}.footer-socials a{width:34px;height:34px}}
 @media(max-width:380px){.footer-content{grid-template-columns:1fr}.footer-brand-block{grid-column:auto}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.nav{padding:7px 15px;min-height:72px}.brand-logo{width:min(var(--logo-width),105px)}.nav-note{font-size:8px}.hero{padding:35px 18px 26px;gap:20px}main{padding:12px 18px 55px}.menu-head{align-items:flex-start;flex-direction:column}h2{font-size:36px}.tools{width:100%}.search{width:100%;flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-image{aspect-ratio:4/3;height:auto;padding:7px}.product-copy{padding:13px}.product-name{font-size:17px}.product-desc{font-size:10px}.product-price{font-size:12px}.product-meta{font-size:8px}}
+@media(max-width:560px){.nav{padding:7px 15px;min-height:72px}.brand-logo{width:min(var(--logo-width),105px)}.nav-note{font-size:8px}.hero{padding:35px 18px 26px;gap:20px}main{padding:12px 18px 55px}.menu-head{align-items:flex-start;flex-direction:column}h2{font-size:36px}.tools{width:100%}.search{width:100%;flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-image{aspect-ratio:1/1;height:auto;padding:7px}.product-image.portrait-product-image{aspect-ratio:4/5}.product-copy{padding:11px}.product-card-meta{min-height:27px;padding:6px 8px;font-size:8px}.product-title-row{gap:6px}.product-name{font-size:13px;line-height:1.25;margin:0 0 6px}.product-price{font-size:12px;padding-left:4px}.product-desc{font-size:10px;line-height:1.45;min-height:32px}}
 
 .hero.image-only{display:block;padding:34px 28px 38px}
 .hero.image-only #heroCopy{display:none}
@@ -556,15 +560,18 @@ function renderCategories() {
     renderItems();
   }));
 }
-function productCard(item, showBestsellerBadge=false) {
+function productCard(item, showBestsellerBadge=false, itemNumber=1) {
   const portraitCategory = ["milk menu","cheese crunch"].includes(String(item.category || "").trim().toLowerCase());
   const imageClass = portraitCategory ? "product-image portrait-product-image" : "product-image";
-  return '<article class="card"><div class="' + imageClass + '">' +
+  const itemIndex = String(itemNumber).padStart(2,"0");
+  return '<article class="card menu-card">' +
+    '<div class="product-card-meta"><span>' + escapeHtml(itemIndex) + '</span><span>' + escapeHtml(categoryDisplayName(item.category).toUpperCase()) + '</span></div>' +
+    '<div class="' + imageClass + '">' +
     (showBestsellerBadge ? '<span class="product-bestseller-badge">BESTSELLER</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
-    '</div><div class="product-copy"><div class="product-meta"><span>' + escapeHtml(categoryDisplayName(item.category)) + '</span><span>Milk & Barley</span></div>' +
-    '<h3 class="product-name">' + escapeHtml(item.name) + '</h3><p class="product-desc">' + escapeHtml(item.description || "") +
-    '</p><div class="product-price">' + money(item.price) + '</div></div></article>';
+    '</div><div class="product-copy">' +
+    '<div class="product-title-row"><h3 class="product-name">' + escapeHtml(item.name) + '</h3><div class="product-price">' + money(item.price) + '</div></div>' +
+    '<p class="product-desc">' + escapeHtml(item.description || "") + '</p></div></article>';
 }
 let mustTryAutoTimer = null;
 let mustTryAutoPaused = false;
@@ -667,7 +674,7 @@ function renderBestsellers() {
   const featured = allItems.filter(item => item.is_bestseller);
   const previewItems = featured.slice(0, 6);
   $("bestsellerSection").classList.toggle("hidden", featured.length===0);
-  $("bestsellerGrid").innerHTML = previewItems.map(item => productCard(item,true)).join("");
+  $("bestsellerGrid").innerHTML = previewItems.map((item,index) => productCard(item,true,index+1)).join("");
   $("viewAllCollectionBtn").classList.toggle("hidden", featured.length===0);
 }
 
@@ -689,7 +696,7 @@ function renderCategoryCollection(category, items) {
     : "";
   return '<section class="category-collection" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
     '<h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(key)) + '</h3>' +
-    '<div class="category-collection-grid">' + visibleItems.map(item => productCard(item,false)).join("") + '</div>' +
+    '<div class="category-collection-grid">' + visibleItems.map((item,index) => productCard(item,false,index+1)).join("") + '</div>' +
     toggle +
     '</section>';
 }
