@@ -287,6 +287,46 @@
   border-radius:6px;
 }
 
+
+/* Custom App Store / Google Play button image controls and preview. */
+.app-button-image-admin-preview{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:56px;
+  margin-top:8px;
+  padding:10px;
+  border:1px dashed var(--line);
+  border-radius:10px;
+  background:#faf8f4;
+  color:var(--brown);
+  font-size:11px;
+  font-weight:700;
+}
+.app-button-image-admin-preview img{
+  display:block;
+  width:auto;
+  max-width:100%;
+  max-height:68px;
+  object-fit:contain;
+}
+.preview-app-buttons span{
+  min-width:0;
+}
+.preview-app-buttons img{
+  display:block;
+  width:100%;
+  max-width:150px;
+  height:auto;
+  max-height:54px;
+  object-fit:contain;
+}
+.preview-app-buttons small{
+  display:inline-block;
+  font-size:7px;
+  font-weight:700;
+}
+
 </style>
 </head>
 <body>
@@ -412,6 +452,23 @@
               <div id="appDownloadVisualPreview" class="app-download-visual-admin-preview" aria-live="polite"><span class="file-note">No custom image uploaded. The default phone visual will be shown.</span></div>
               <label class="check-row"><input id="settingAppDownloadVisualUseDefault" type="checkbox"> Remove uploaded image and use the default phone visual</label>
             </div>
+            <hr class="settings-divider">
+            <h2 class="settings-section-title">App download buttons</h2>
+            <p class="sub">Upload separate image buttons for the App Store and Google Play. Each image remains clickable and opens its existing app store link.</p>
+            <div class="field">
+              <label for="settingAppStoreButtonImage">Upload App Store button image</label>
+              <input id="settingAppStoreButtonImage" type="file" accept="image/jpeg,image/png,image/webp">
+              <div class="file-note">JPG, PNG or WebP · Maximum 5 MB. Use a wide button artwork with a transparent or matching background.</div>
+              <div id="appStoreButtonImagePreview" class="app-button-image-admin-preview" aria-live="polite"><span>Default App Store button</span></div>
+              <label class="check-row"><input id="settingAppStoreButtonUseDefault" type="checkbox"> Use the default App Store button</label>
+            </div>
+            <div class="field">
+              <label for="settingGooglePlayButtonImage">Upload Google Play button image</label>
+              <input id="settingGooglePlayButtonImage" type="file" accept="image/jpeg,image/png,image/webp">
+              <div class="file-note">JPG, PNG or WebP · Maximum 5 MB. Use a wide button artwork with a transparent or matching background.</div>
+              <div id="googlePlayButtonImagePreview" class="app-button-image-admin-preview" aria-live="polite"><span>Default Google Play button</span></div>
+              <label class="check-row"><input id="settingGooglePlayButtonUseDefault" type="checkbox"> Use the default Google Play button</label>
+            </div>
             <div class="field"><label for="settingFontFamily">Heading font</label><select id="settingFontFamily"><option value="Georgia, serif">Georgia — elegant serif</option><option value="Arial, sans-serif">Arial — clean sans serif</option><option value="Trebuchet MS, sans-serif">Trebuchet — modern</option><option value="Times New Roman, serif">Times New Roman — classic</option></select></div>
             <div class="field"><label for="settingButtonRadius">Button roundness</label><div class="range-row"><input id="settingButtonRadius" type="range" min="0" max="999" step="1"><span id="settingButtonRadiusValue" class="range-value">999</span></div></div>
             <hr class="settings-divider">
@@ -449,7 +506,10 @@
                   <img id="previewAppDownloadVisualImage" class="hidden" alt="Download App promotional visual preview">
                   <span id="previewAppDownloadVisualPlaceholder">Your uploaded Download App artwork will appear here.</span>
                 </div>
-                <div class="preview-app-buttons"><span>App Store</span><span>Google Play</span></div>
+                <div class="preview-app-buttons">
+                  <span id="previewAppStoreButton"><img id="previewAppStoreButtonImage" class="hidden" alt="App Store button preview"><small id="previewAppStoreButtonDefault">App Store</small></span>
+                  <span id="previewGooglePlayButton"><img id="previewGooglePlayButtonImage" class="hidden" alt="Google Play button preview"><small id="previewGooglePlayButtonDefault">Google Play</small></span>
+                </div>
               </div>
               <div class="preview-swatches"><span id="previewSwatch1"></span><span id="previewSwatch2"></span><span id="previewSwatch3"></span><span id="previewSwatch4"></span></div>
             </div>
@@ -661,6 +721,8 @@ let websiteSettings = null;
 let previewLogoObjectUrl = null;
 let previewHeroObjectUrl = null;
 let appDownloadVisualObjectUrl = null;
+let appStoreButtonObjectUrl = null;
+let googlePlayButtonObjectUrl = null;
 let homepageSlides = [];
 let selectedSlideObjectUrls = [];
 const websiteDefaults = {
@@ -683,7 +745,7 @@ const websiteDefaults = {
   hero_button_label:"View Our Menu",hero_button_url:"#menuSection",hero_button_image_url:null,
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
-  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,logo_width:138,button_radius:999
+  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,logo_width:138,button_radius:999
 };
 function settingsMessage(text,isError){
   $("settingsMessage").textContent=text||"";
@@ -774,6 +836,12 @@ function fillWebsiteSettingsForm(settings){
   $("settingAppDownloadVisual").value="";
   $("settingAppDownloadVisualUseDefault").checked=!s.app_download_image_url;
   renderAppDownloadVisualPreview(s.app_download_image_url);
+  $("settingAppStoreButtonImage").value="";
+  $("settingAppStoreButtonUseDefault").checked=!s.app_store_button_image_url;
+  renderAppButtonImagePreview("appStore",s.app_store_button_image_url);
+  $("settingGooglePlayButtonImage").value="";
+  $("settingGooglePlayButtonUseDefault").checked=!s.google_play_button_image_url;
+  renderAppButtonImagePreview("googlePlay",s.google_play_button_image_url);
   $("settingLogoImage").value="";
   $("settingFooterBanner").value="";
   renderFooterBannerPreview(s.footer_banner_url);
@@ -827,6 +895,40 @@ function renderAppDownloadVisualPreview(url){
       previewImage.removeAttribute("src");
       previewImage.classList.add("hidden");
       previewPlaceholder.classList.remove("hidden");
+    }
+  }
+}
+function renderAppButtonImagePreview(kind,url){
+  const isStore=kind==="appStore";
+  const formId=isStore?"appStoreButtonImagePreview":"googlePlayButtonImagePreview";
+  const previewId=isStore?"previewAppStoreButtonImage":"previewGooglePlayButtonImage";
+  const defaultId=isStore?"previewAppStoreButtonDefault":"previewGooglePlayButtonDefault";
+  const formTarget=$(formId);
+  const previewImage=$(previewId);
+  const defaultLabel=$(defaultId);
+  const defaultText=isStore?"Default App Store button":"Default Google Play button";
+  if(formTarget){
+    formTarget.innerHTML="";
+    if(url){
+      const img=document.createElement("img");
+      img.src=url;
+      img.alt=defaultText;
+      formTarget.append(img);
+    }else{
+      const note=document.createElement("span");
+      note.textContent=defaultText;
+      formTarget.append(note);
+    }
+  }
+  if(previewImage&&defaultLabel){
+    if(url){
+      previewImage.src=url;
+      previewImage.classList.remove("hidden");
+      defaultLabel.classList.add("hidden");
+    }else{
+      previewImage.removeAttribute("src");
+      previewImage.classList.add("hidden");
+      defaultLabel.classList.remove("hidden");
     }
   }
 }
@@ -910,6 +1012,20 @@ async function saveWebsiteSettings(event){
     }else if($("settingAppDownloadVisualUseDefault").checked){
       app_download_image_url=null;
     }
+    const appStoreButtonFile=$("settingAppStoreButtonImage").files[0];
+    let app_store_button_image_url=websiteSettings.app_store_button_image_url||null;
+    if(appStoreButtonFile){
+      app_store_button_image_url=await uploadBrandAsset(appStoreButtonFile,"app-store-button");
+    }else if($("settingAppStoreButtonUseDefault").checked){
+      app_store_button_image_url=null;
+    }
+    const googlePlayButtonFile=$("settingGooglePlayButtonImage").files[0];
+    let google_play_button_image_url=websiteSettings.google_play_button_image_url||null;
+    if(googlePlayButtonFile){
+      google_play_button_image_url=await uploadBrandAsset(googlePlayButtonFile,"google-play-button");
+    }else if($("settingGooglePlayButtonUseDefault").checked){
+      google_play_button_image_url=null;
+    }
     const heroButtonImageFile=$("settingHeroButtonImage").files[0];
     let hero_button_image_url=websiteSettings.hero_button_image_url||null;
     if(heroButtonImageFile){
@@ -917,7 +1033,7 @@ async function saveWebsiteSettings(event){
     }else if($("settingHeroButtonUseText").checked){
       hero_button_image_url=null;
     }
-    const payload={...readWebsiteSettingsForm(),logo_url,footer_banner_url,hero_button_image_url,app_download_image_url};
+    const payload={...readWebsiteSettingsForm(),logo_url,footer_banner_url,hero_button_image_url,app_download_image_url,app_store_button_image_url,google_play_button_image_url};
     const {error}=await supabase.from("website_settings").update(payload).eq("id",1);
     if(error)throw error;
     const {data,error:reloadError}=await supabase.from("website_settings").select("*").eq("id",1).single();
@@ -1069,6 +1185,38 @@ $("settingAppDownloadVisualUseDefault").addEventListener("change",()=>{
     renderAppDownloadVisualPreview(null);
   }else if(websiteSettings?.app_download_image_url){
     renderAppDownloadVisualPreview(websiteSettings.app_download_image_url);
+  }
+});
+$("settingAppStoreButtonImage").addEventListener("change",()=>{
+  const file=$("settingAppStoreButtonImage").files[0];
+  if(appStoreButtonObjectUrl)URL.revokeObjectURL(appStoreButtonObjectUrl);
+  if(!file){renderAppButtonImagePreview("appStore",websiteSettings?.app_store_button_image_url||null);return;}
+  appStoreButtonObjectUrl=URL.createObjectURL(file);
+  $("settingAppStoreButtonUseDefault").checked=false;
+  renderAppButtonImagePreview("appStore",appStoreButtonObjectUrl);
+});
+$("settingAppStoreButtonUseDefault").addEventListener("change",()=>{
+  if($("settingAppStoreButtonUseDefault").checked){
+    $("settingAppStoreButtonImage").value="";
+    renderAppButtonImagePreview("appStore",null);
+  }else if(websiteSettings?.app_store_button_image_url){
+    renderAppButtonImagePreview("appStore",websiteSettings.app_store_button_image_url);
+  }
+});
+$("settingGooglePlayButtonImage").addEventListener("change",()=>{
+  const file=$("settingGooglePlayButtonImage").files[0];
+  if(googlePlayButtonObjectUrl)URL.revokeObjectURL(googlePlayButtonObjectUrl);
+  if(!file){renderAppButtonImagePreview("googlePlay",websiteSettings?.google_play_button_image_url||null);return;}
+  googlePlayButtonObjectUrl=URL.createObjectURL(file);
+  $("settingGooglePlayButtonUseDefault").checked=false;
+  renderAppButtonImagePreview("googlePlay",googlePlayButtonObjectUrl);
+});
+$("settingGooglePlayButtonUseDefault").addEventListener("change",()=>{
+  if($("settingGooglePlayButtonUseDefault").checked){
+    $("settingGooglePlayButtonImage").value="";
+    renderAppButtonImagePreview("googlePlay",null);
+  }else if(websiteSettings?.google_play_button_image_url){
+    renderAppButtonImagePreview("googlePlay",websiteSettings.google_play_button_image_url);
   }
 });
 $("settingHeroImages").addEventListener("change",renderSelectedSlidePreviews);
