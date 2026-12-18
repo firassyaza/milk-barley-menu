@@ -1241,6 +1241,69 @@ body.menu-download-only #menuTitle{
   }
 }
 
+
+/* Full-width animated Milk & Barley brand marquee between Menu and Download App. */
+.brand-marquee{
+  width:100%;
+  height:94px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:#050505;
+  color:#fff;
+  margin:0;
+  padding:0;
+}
+.brand-marquee-track{
+  display:flex;
+  flex:0 0 auto;
+  width:max-content;
+  animation:milkbarley-marquee 34s linear infinite;
+  will-change:transform;
+}
+.brand-marquee-group{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:76px;
+  padding:0 38px;
+}
+.brand-marquee-wordmark{
+  display:inline-flex;
+  align-items:center;
+  flex:0 0 auto;
+  color:#fff;
+  font-family:Montserrat,Arial,Helvetica,sans-serif;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-.055em;
+  line-height:1;
+  white-space:nowrap;
+}
+.brand-marquee-wordmark span{
+  display:inline-block;
+  margin:0 3px;
+  font-family:Georgia,serif;
+  font-size:1.18em;
+  font-style:italic;
+  font-weight:700;
+}
+.brand-marquee:hover .brand-marquee-track{
+  animation-play-state:paused;
+}
+@keyframes milkbarley-marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(max-width:680px){
+  .brand-marquee{height:70px}
+  .brand-marquee-group{gap:46px;padding:0 23px}
+  .brand-marquee-wordmark{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-marquee-track{animation:none;transform:none}
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -1308,6 +1371,24 @@ body.menu-download-only #menuTitle{
   <div id="categoryFilters" class="categories" aria-label="Menu categories"></div>
   <div id="productGrid" class="grid"><div class="state">Loading our menu...</div></div>
 </main>
+<section class="brand-marquee" aria-label="Milk & Barley brand">
+  <div class="brand-marquee-track">
+    <div class="brand-marquee-group">
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+    </div>
+    <div class="brand-marquee-group" aria-hidden="true">
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+    </div>
+  </div>
+</section>
 <section id="outletSection" class="outlet-directory-section">
   <div class="outlet-directory-inner">
     <div class="outlet-directory-heading">
