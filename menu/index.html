@@ -183,7 +183,7 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
 .product-image{position:relative}
 .product-image.portrait-product-image{aspect-ratio:4/5}
 .product-image.portrait-product-image img{object-fit:contain}
-.product-bestseller-badge{position:absolute;top:28px;bottom:auto;left:50%;transform:translateX(-50%);z-index:3;background:var(--brown);color:#fff;border-radius:999px;padding:7px 12px;font-size:9px;line-height:1;font-weight:800;letter-spacing:.12em;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.16)}
+.product-bestseller-badge{position:absolute;top:26px;bottom:auto;left:50%;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;background:#171614;color:#fff;border:1px solid rgba(232,205,136,.8);border-radius:999px;padding:12px 20px;font-size:12px;line-height:1;font-weight:850;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 .product-new-arrival-badge{position:absolute;top:14px;left:14px;z-index:4;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:#6f8065;color:#fff;font-size:10px;line-height:1;font-weight:850;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;box-shadow:0 5px 16px rgba(35,48,30,.20)}.product-new-arrival-badge:before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#e8cd88;display:inline-block}
 
 .product-image.is-sold-out img{opacity:.58;filter:grayscale(.18)}
@@ -2367,7 +2367,7 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
   return '<article class="card menu-card">' +
     '<div class="product-card-meta"><span>' + escapeHtml(itemIndex) + '</span><span>' + escapeHtml(categoryDisplayName(item.category).toUpperCase()) + '</span></div>' +
     '<div class="' + imageClass + '">' +
-    (showBestsellerBadge ? '<span class="product-bestseller-badge">BESTSELLER</span>' : '') +
+    (showBestsellerBadge ? '<span class="product-bestseller-badge">CUSTOMER FAVOURITE</span>' : '') +
     (item.is_new_arrival ? '<span class="product-new-arrival-badge">NEW ARRIVAL</span>' : '') +
     (soldOut ? '<span class="product-soldout-badge">SOLD OUT</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
