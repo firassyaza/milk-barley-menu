@@ -257,6 +257,31 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
 .hero-banner-cta.has-image:hover{background:transparent;box-shadow:none;transform:translateY(-2px)}
 .hero-banner-cta-image,.hero-banner-cta img{display:block;width:auto;max-width:min(240px,26vw);max-height:76px;object-fit:contain;border:0;border-radius:0;filter:drop-shadow(0 3px 7px rgba(0,0,0,.12))}
 @media(max-width:560px){.hero-banner-cta.has-image{right:10px;bottom:14px}.hero-banner-cta img{max-width:145px;max-height:48px}}
+
+/* Wider homepage banner presentation inspired by the supplied full-width reference. */
+@media(min-width:1200px){
+  .hero.image-only{
+    width:100%;
+    max-width:1800px;
+    margin-inline:auto;
+    padding:26px clamp(24px,3.5vw,64px) 32px;
+  }
+}
+@media(min-width:561px) and (max-width:1199px){
+  .hero.image-only{
+    width:100%;
+    max-width:100%;
+    padding:24px clamp(18px,2.5vw,32px) 30px;
+  }
+}
+@media(max-width:560px){
+  .hero.image-only{
+    width:100%;
+    max-width:100%;
+    padding:16px 10px 20px;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
