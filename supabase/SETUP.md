@@ -127,3 +127,15 @@ Use `#menuSection` to take visitors to the menu, or enter a full `https://` URL 
 5. Click **Save & Publish**. The uploaded image itself will be clickable on every homepage banner slide.
 6. To return to a text button, select **Remove uploaded image and use text button instead**, then save.
 
+
+
+## 13. Upload a custom Download App visual
+
+1. Open Supabase Dashboard → SQL Editor.
+2. Open `supabase/app_download_visual.sql` in this repository, copy the SQL and run it once. This adds the `app_download_image_url` setting used by the uploader.
+3. Open Admin → Website Editor → **Download App visual**.
+4. Upload a wide JPG, PNG or WebP artwork (maximum 5 MB), then click **Save & publish**.
+5. Refresh the customer Menu page. The uploaded image replaces the default phone mockup above the App Store and Google Play buttons.
+6. To restore the default phone mockup, select **Remove uploaded image and use the default phone visual**, then save.
+
+The image is stored in the existing public `menu-images` bucket. Only authorised admins can upload it; the public URL is used by the customer website.
