@@ -1,13 +1,16 @@
 -- Milk & Barley: all product display features
 -- Run once in Supabase Dashboard > SQL Editor.
--- Safe to run even if the individual Bestseller, Must-try, or Availability
--- migrations have already been applied.
+-- Adds Bestseller, Must-try, New Arrival, and availability/scheduling fields.
+-- Safe to run even if individual feature migrations were already applied.
 
 alter table public.menu_items
   add column if not exists is_bestseller boolean not null default false;
 
 alter table public.menu_items
   add column if not exists is_must_try boolean not null default false;
+
+alter table public.menu_items
+  add column if not exists is_new_arrival boolean not null default false;
 
 alter table public.menu_items
   add column if not exists availability_status text;
@@ -68,6 +71,10 @@ create index if not exists menu_items_must_try_available_idx
   on public.menu_items (available, is_must_try, sort_order)
   where is_must_try = true;
 
+create index if not exists menu_items_new_arrival_available_idx
+  on public.menu_items (available, is_new_arrival, sort_order)
+  where is_new_arrival = true;
+
 create index if not exists menu_items_seasonal_window_idx
   on public.menu_items (seasonal_start_date, seasonal_end_date);
 
@@ -76,5 +83,10 @@ create index if not exists menu_items_seasonal_window_idx
 update public.menu_items
 set available = (availability_status <> 'hidden')
 where available is distinct from (availability_status <> 'hidden');
+
+notify pgrst, 'reload schema';
+
+comment on column public.menu_items.is_new_arrival is
+  'When true, show a NEW badge on the customer menu and include the product in the New Arrival filter.';
 
 notify pgrst, 'reload schema';
