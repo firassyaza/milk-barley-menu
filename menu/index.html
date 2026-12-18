@@ -2311,12 +2311,14 @@ function escapeHtml(value) {
 }
 function money(value) { return "RM " + Number(value || 0).toFixed(2); }
 function malaysiaToday(){
-  return new Intl.DateTimeFormat("en-CA",{
+  const parts=new Intl.DateTimeFormat("en-CA",{
     timeZone:"Asia/Kuala_Lumpur",
     year:"numeric",
     month:"2-digit",
     day:"2-digit"
-  }).format(new Date());
+  }).formatToParts(new Date());
+  const values=Object.fromEntries(parts.filter(part=>part.type!=="literal").map(part=>[part.type,part.value]));
+  return values.year+"-"+values.month+"-"+values.day;
 }
 function isWithinSeasonWindow(item,today=malaysiaToday()){
   const start=String(item.seasonal_start_date||"").slice(0,10);
