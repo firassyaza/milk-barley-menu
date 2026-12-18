@@ -480,6 +480,13 @@
   .preview-testimonial-cards{grid-template-columns:1fr}
 }
 
+
+/* Add/remove customer review editor cards. */
+.testimonial-editor-list{display:grid;gap:12px}
+.testimonial-editor-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.testimonial-remove-btn{padding:7px 11px;font-size:11px}
+.testimonial-editor-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 4px}
+
 </style>
 </head>
 <body>
@@ -634,24 +641,11 @@
             </div>
             <hr class="settings-divider">
             <h2 class="settings-section-title">Our Customer Say</h2>
-            <p class="sub">Add up to 3 real customer reviews approved for publication. Empty reviews will stay hidden on the customer website.</p>
-            <div class="testimonial-editor-card">
-              <strong>Customer review 01</strong>
-              <div class="field"><label for="settingTestimonial1Quote">Review</label><textarea id="settingTestimonial1Quote" maxlength="420" rows="3" placeholder="Enter the customer's review"></textarea></div>
-              <div class="field"><label for="settingTestimonial1Name">Customer name</label><input id="settingTestimonial1Name" type="text" maxlength="80" placeholder="e.g. Aina"></div>
-              <div class="field"><label for="settingTestimonial1Rating">Star rating</label><select id="settingTestimonial1Rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
-            </div>
-            <div class="testimonial-editor-card">
-              <strong>Customer review 02</strong>
-              <div class="field"><label for="settingTestimonial2Quote">Review</label><textarea id="settingTestimonial2Quote" maxlength="420" rows="3" placeholder="Enter the customer's review"></textarea></div>
-              <div class="field"><label for="settingTestimonial2Name">Customer name</label><input id="settingTestimonial2Name" type="text" maxlength="80" placeholder="e.g. Farah"></div>
-              <div class="field"><label for="settingTestimonial2Rating">Star rating</label><select id="settingTestimonial2Rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
-            </div>
-            <div class="testimonial-editor-card">
-              <strong>Customer review 03</strong>
-              <div class="field"><label for="settingTestimonial3Quote">Review</label><textarea id="settingTestimonial3Quote" maxlength="420" rows="3" placeholder="Enter the customer's review"></textarea></div>
-              <div class="field"><label for="settingTestimonial3Name">Customer name</label><input id="settingTestimonial3Name" type="text" maxlength="80" placeholder="e.g. Amir"></div>
-              <div class="field"><label for="settingTestimonial3Rating">Star rating</label><select id="settingTestimonial3Rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
+            <p class="sub">Add up to 12 genuine customer reviews. Empty reviews will stay hidden on the customer website.</p>
+            <div id="testimonialEditorList" class="testimonial-editor-list"></div>
+            <div class="testimonial-editor-actions">
+              <button id="addTestimonialBtn" class="btn light" type="button">+ Add another review</button>
+              <span id="testimonialEditorCount" class="file-note">0 of 12 reviews added</span>
             </div>
 
             <div class="field"><label for="settingFontFamily">Heading font</label><select id="settingFontFamily"><option value="Georgia, serif">Georgia — elegant serif</option><option value="Arial, sans-serif">Arial — clean sans serif</option><option value="Trebuchet MS, sans-serif">Trebuchet — modern</option><option value="Times New Roman, serif">Times New Roman — classic</option></select></div>
@@ -947,12 +941,77 @@ function settingsMessage(text,isError){
   $("settingsMessage").textContent=text||"";
   $("settingsMessage").style.color=isError?"#a34b3e":"#502003";
 }
+function readCustomerTestimonialsDraft(){
+  return [...$("testimonialEditorList").querySelectorAll(".testimonial-editor-card")].map(card=>({
+    quote:card.querySelector('[data-testimonial-field="quote"]').value.trim(),
+    name:card.querySelector('[data-testimonial-field="name"]').value.trim(),
+    rating:Number(card.querySelector('[data-testimonial-field="rating"]').value)||5
+  }));
+}
 function readCustomerTestimonialsForm(){
-  return [1,2,3].map(index=>({
-    quote:$("settingTestimonial"+index+"Quote").value.trim(),
-    name:$("settingTestimonial"+index+"Name").value.trim(),
-    rating:Number($("settingTestimonial"+index+"Rating").value)||5
-  })).filter(item=>item.quote&&item.name);
+  return readCustomerTestimonialsDraft().filter(item=>item.quote&&item.name).slice(0,12);
+}
+function renderTestimonialEditor(items){
+  const target=$("testimonialEditorList");
+  if(!target)return;
+  const source=Array.isArray(items)?items.slice(0,12):[];
+  const editorItems=source.length<3?[...source,...Array.from({length:3-source.length},()=>({quote:"",name:"",rating:5}))]:source;
+  target.innerHTML="";
+  editorItems.forEach((item,index)=>{
+    const card=document.createElement("div");
+    card.className="testimonial-editor-card";
+    const header=document.createElement("div");
+    header.className="testimonial-editor-card-header";
+    const title=document.createElement("strong");
+    title.textContent="Customer review "+String(index+1).padStart(2,"0");
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.className="btn light testimonial-remove-btn";
+    remove.dataset.testimonialRemove=String(index);
+    remove.textContent="Remove";
+    header.append(title,remove);
+    const addField=(labelText,field)=>{
+      const wrap=document.createElement("div");
+      wrap.className="field";
+      const label=document.createElement("label");
+      label.htmlFor=field.id;
+      label.textContent=labelText;
+      wrap.append(label,field);
+      card.append(wrap);
+    };
+    const quote=document.createElement("textarea");
+    quote.id="testimonialEditor"+index+"Quote";
+    quote.maxLength=420;
+    quote.rows=3;
+    quote.placeholder="Enter the customer's review";
+    quote.value=item.quote||"";
+    quote.dataset.testimonialField="quote";
+    const name=document.createElement("input");
+    name.id="testimonialEditor"+index+"Name";
+    name.type="text";
+    name.maxLength=80;
+    name.placeholder="Customer display name";
+    name.value=item.name||"";
+    name.dataset.testimonialField="name";
+    const rating=document.createElement("select");
+    rating.id="testimonialEditor"+index+"Rating";
+    rating.dataset.testimonialField="rating";
+    [5,4,3,2,1].forEach(value=>{
+      const option=document.createElement("option");
+      option.value=String(value);
+      option.textContent=value+" stars";
+      rating.append(option);
+    });
+    rating.value=String(item.rating||5);
+    card.append(header);
+    addField("Review",quote);
+    addField("Customer name",name);
+    addField("Star rating",rating);
+    target.append(card);
+  });
+  $("testimonialEditorCount").textContent=source.filter(item=>item.quote&&item.name).length+" of 12 reviews added";
+  $("addTestimonialBtn").disabled=editorItems.length>=12;
+  $("addTestimonialBtn").textContent=editorItems.length>=12?"Maximum 12 reviews reached":"+ Add another review";
 }
 function readWebsiteSettingsForm(){
   return {
@@ -1035,13 +1094,7 @@ function fillWebsiteSettingsForm(settings){
     settingButtonRadius:s.button_radius
   };
   Object.entries(values).forEach(([id,value])=>{$(id).value=value;});
-  const testimonials=Array.isArray(s.customer_testimonials)?s.customer_testimonials:[];
-  [1,2,3].forEach(index=>{
-    const item=testimonials[index-1]||{};
-    $("settingTestimonial"+index+"Quote").value=item.quote||"";
-    $("settingTestimonial"+index+"Name").value=item.name||"";
-    $("settingTestimonial"+index+"Rating").value=String(item.rating||5);
-  });
+  renderTestimonialEditor(Array.isArray(s.customer_testimonials)?s.customer_testimonials:[]);
   $("settingHeroImages").value="";
   renderSelectedSlidePreviews();
   $("settingAppDownloadVisual").value="";
@@ -1067,7 +1120,7 @@ function fillWebsiteSettingsForm(settings){
 function renderCustomerTestimonialsPreview(testimonials){
   const target=$("previewTestimonialCards");
   if(!target)return;
-  const items=(Array.isArray(testimonials)?testimonials:[]).filter(item=>item&&item.quote&&item.name).slice(0,3);
+  const items=(Array.isArray(testimonials)?testimonials:[]).filter(item=>item&&item.quote&&item.name).slice(0,12);
   if(!items.length){
     target.innerHTML='<span class="preview-testimonial-empty">Add approved customer reviews to preview this section.</span>';
     return;
@@ -1539,6 +1592,23 @@ $("websiteSettingsForm").querySelectorAll("input,textarea,select").forEach(field
   field.addEventListener("input",updateWebsitePreview);
   field.addEventListener("change",updateWebsitePreview);
 });
+$("addTestimonialBtn").addEventListener("click",()=>{
+  const items=readCustomerTestimonialsDraft();
+  if(items.length>=12)return;
+  items.push({quote:"",name:"",rating:5});
+  renderTestimonialEditor(items);
+  updateWebsitePreview();
+});
+$("testimonialEditorList").addEventListener("click",event=>{
+  const button=event.target.closest("[data-testimonial-remove]");
+  if(!button)return;
+  const items=readCustomerTestimonialsDraft();
+  items.splice(Number(button.dataset.testimonialRemove),1);
+  renderTestimonialEditor(items);
+  updateWebsitePreview();
+});
+$("testimonialEditorList").addEventListener("input",updateWebsitePreview);
+$("testimonialEditorList").addEventListener("change",updateWebsitePreview);
 $("resetWebsitePreviewBtn").addEventListener("click",()=>{
   fillWebsiteSettingsForm(websiteSettings||websiteDefaults);
   settingsMessage("Preview reset to last published settings.",false);
