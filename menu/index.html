@@ -1719,7 +1719,9 @@ function goToTartShowcaseSlide(index){
   const cards=tartShowcaseCards();
   if(!cards.length)return;
   const targetIndex=Math.max(0,Math.min(index,tartShowcaseMaxIndex()));
-  $("tartShowcaseTrack").scrollTo({left:cards[targetIndex].offsetLeft,behavior:"smooth"});
+  const viewport=$("tartShowcaseViewport");
+  const targetLeft=$("tartShowcaseTrack").scrollLeft+cards[targetIndex].getBoundingClientRect().left-viewport.getBoundingClientRect().left;
+  $("tartShowcaseTrack").scrollTo({left:targetLeft,behavior:"smooth"});
   updateTartShowcaseDots();
 }
 function stopTartShowcaseAuto(){
@@ -1753,9 +1755,10 @@ function renderTartShowcase(){
   const section=$("tartShowcaseSection");
   const track=$("tartShowcaseTrack");
   const dots=$("tartShowcaseDots");
-  const preferred=allItems.filter(item=>item.is_must_try);
-  const fallback=allItems.filter(item=>!isMilkMenuItem(item));
-  const featured=(preferred.length?preferred:fallback).slice(0,10);
+  const preferred=allItems.filter(item=>item.is_must_try&&!isMilkMenuItem(item));
+  const preferredIds=new Set(preferred.map(item=>String(item.id)));
+  const additional=allItems.filter(item=>!isMilkMenuItem(item)&&!preferredIds.has(String(item.id)));
+  const featured=[...preferred,...additional].slice(0,8);
   section.classList.toggle("hidden",featured.length===0);
   track.innerHTML=featured.map(item=>
     '<article class="tart-showcase-card">'+
