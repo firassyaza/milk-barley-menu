@@ -1321,11 +1321,11 @@ body.menu-download-only #menuTitle{
 
 
 
-/* Customer testimonials: full-width soft cream panel immediately below the Menu. */
+/* Customer testimonials: autoplay slider immediately below the Menu. */
 .customer-testimonials-section{
   width:100%;
   margin:0;
-  padding:62px clamp(18px,4vw,64px) 68px;
+  padding:62px clamp(18px,4vw,64px) 48px;
   background:#FBF3E8;
   color:#211f1b;
 }
@@ -1354,13 +1354,24 @@ body.menu-download-only #menuTitle{
   letter-spacing:-.04em;
   line-height:1.1;
 }
+.customer-testimonials-viewport{
+  width:100%;
+  overflow:hidden;
+  touch-action:pan-y;
+}
 .customer-testimonials-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  display:flex;
+  align-items:stretch;
   gap:28px;
+  width:100%;
+  transform:translate3d(0,0,0);
+  transition:transform .65s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
 }
 .customer-testimonial-card{
+  flex:0 0 calc((100% - 28px)/2);
   min-width:0;
+  box-sizing:border-box;
   padding:12px 18px 18px;
   display:flex;
   flex-direction:column;
@@ -1382,7 +1393,7 @@ body.menu-download-only #menuTitle{
   box-shadow:0 4px 12px rgba(80,32,3,.08);
 }
 .customer-testimonial-quote{
-  max-width:360px;
+  max-width:420px;
   margin:0 0 16px;
   color:#5F554C;
   font-family:Georgia,serif;
@@ -1402,11 +1413,36 @@ body.menu-download-only #menuTitle{
   font-size:15px;
   letter-spacing:3px;
 }
+.customer-testimonials-dots{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin:24px auto 0;
+}
+.customer-testimonial-dot{
+  width:7px;
+  height:7px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#D7CBB8;
+  cursor:pointer;
+  transition:width .2s ease,background .2s ease;
+}
+.customer-testimonial-dot.active{
+  width:21px;
+  border-radius:999px;
+  background:#B99A62;
+}
 @media(max-width:800px){
-  .customer-testimonials-section{padding:48px 18px 52px}
-  .customer-testimonials-grid{grid-template-columns:1fr;gap:10px}
-  .customer-testimonial-card{padding:10px 10px 20px}
+  .customer-testimonials-section{padding:48px 18px 42px}
+  .customer-testimonials-grid{gap:0}
+  .customer-testimonial-card{flex-basis:100%;padding:10px 10px 20px}
   .customer-testimonial-quote{max-width:520px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .customer-testimonials-grid{transition:none}
 }
 
 </style>
@@ -1482,7 +1518,12 @@ body.menu-download-only #menuTitle{
       <div class="eyebrow">Loved by our customers</div>
       <h2>Our Customer Say</h2>
     </div>
-    <div id="customerTestimonialsGrid" class="customer-testimonials-grid"></div>
+    <div class="customer-testimonials-slider">
+      <div id="customerTestimonialsViewport" class="customer-testimonials-viewport">
+        <div id="customerTestimonialsGrid" class="customer-testimonials-grid"></div>
+      </div>
+      <div id="customerTestimonialsDots" class="customer-testimonials-dots" aria-label="Choose customer review slide"></div>
+    </div>
   </div>
 </section>
 <section class="brand-marquee" aria-label="Milk & Barley brand">
@@ -1584,6 +1625,9 @@ const expandedCollections = new Set();
 let homepageSlides = [];
 let currentHeroSlide = 0;
 let heroSlideTimer = null;
+let customerTestimonialsTimer = null;
+let customerTestimonialsPage = 0;
+let customerTestimonialsCount = 0;
 
 const websiteDefaults = {
   brand_name:"Milk & Barley",nav_tagline:"Fresh Never Overnight",logo_url:null,
@@ -1606,16 +1650,64 @@ const websiteDefaults = {
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
   color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,marquee_logo_url:null,customer_testimonials:[],logo_width:138,button_radius:999
 };
+function testimonialVisibleCount(){
+  return window.matchMedia("(max-width: 800px)").matches?1:2;
+}
+function updateCustomerTestimonialsSlider(){
+  const viewport=$("customerTestimonialsViewport");
+  const grid=$("customerTestimonialsGrid");
+  const dots=$("customerTestimonialsDots");
+  if(!viewport||!grid||!dots)return;
+  const cards=[...grid.querySelectorAll(".customer-testimonial-card")];
+  const visible=testimonialVisibleCount();
+  const pages=Math.max(1,Math.ceil(cards.length/visible));
+  customerTestimonialsPage=Math.min(customerTestimonialsPage,pages-1);
+  const gap=parseFloat(getComputedStyle(grid).columnGap||getComputedStyle(grid).gap)||0;
+  const step=cards[0]?cards[0].getBoundingClientRect().width+gap:viewport.clientWidth;
+  const startIndex=customerTestimonialsPage*visible;
+  grid.style.transform="translate3d("+(-startIndex*step)+"px,0,0)";
+  dots.querySelectorAll("button").forEach((dot,index)=>{
+    dot.classList.toggle("active",index===customerTestimonialsPage);
+    dot.setAttribute("aria-current",index===customerTestimonialsPage?"true":"false");
+  });
+}
+function setCustomerTestimonialsPage(page){
+  const count=$("customerTestimonialsGrid")?.querySelectorAll(".customer-testimonial-card").length||0;
+  const pages=Math.max(1,Math.ceil(count/testimonialVisibleCount()));
+  customerTestimonialsPage=(page+pages)%pages;
+  updateCustomerTestimonialsSlider();
+}
+function stopCustomerTestimonialsAutoplay(){
+  if(customerTestimonialsTimer){
+    window.clearInterval(customerTestimonialsTimer);
+    customerTestimonialsTimer=null;
+  }
+}
+function startCustomerTestimonialsAutoplay(){
+  stopCustomerTestimonialsAutoplay();
+  const count=$("customerTestimonialsGrid")?.querySelectorAll(".customer-testimonial-card").length||0;
+  const pages=Math.ceil(count/testimonialVisibleCount());
+  if(pages<=1||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  customerTestimonialsTimer=window.setInterval(()=>{
+    if(document.hidden)return;
+    setCustomerTestimonialsPage(customerTestimonialsPage+1);
+  },4800);
+}
 function renderCustomerTestimonials(testimonials){
   const section=$("customerTestimonialsSection");
   const grid=$("customerTestimonialsGrid");
-  if(!section||!grid)return;
+  const dots=$("customerTestimonialsDots");
+  if(!section||!grid||!dots)return;
   const items=(Array.isArray(testimonials)?testimonials:[])
     .filter(item=>item&&String(item.quote||"").trim()&&String(item.name||"").trim())
-    .slice(0,3);
+    .slice(0,12);
+  stopCustomerTestimonialsAutoplay();
+  customerTestimonialsPage=0;
+  customerTestimonialsCount=items.length;
   if(!items.length){
     section.classList.add("hidden");
     grid.innerHTML="";
+    dots.innerHTML="";
     return;
   }
   grid.innerHTML=items.map(item=>{
@@ -1627,7 +1719,55 @@ function renderCustomerTestimonials(testimonials){
       '<div class="customer-testimonial-stars" role="img" aria-label="'+rating+' out of 5 stars">'+("★".repeat(rating))+("☆".repeat(5-rating))+'</div>' +
     '</article>';
   }).join("");
+  const pages=Math.max(1,Math.ceil(items.length/testimonialVisibleCount()));
+  dots.innerHTML=Array.from({length:pages},(_,index)=>
+    '<button type="button" class="customer-testimonial-dot'+(index===0?' active':'')+'" data-testimonial-page="'+index+'" aria-label="Show customer review slide '+(index+1)+'" aria-current="'+(index===0?'true':'false')+'"></button>'
+  ).join("");
   section.classList.remove("hidden");
+  requestAnimationFrame(()=>{
+    updateCustomerTestimonialsSlider();
+    startCustomerTestimonialsAutoplay();
+  });
+}
+function initialiseCustomerTestimonialsSlider(){
+  const viewport=$("customerTestimonialsViewport");
+  const dots=$("customerTestimonialsDots");
+  if(!viewport||!dots)return;
+  dots.addEventListener("click",event=>{
+    const button=event.target.closest("[data-testimonial-page]");
+    if(!button)return;
+    setCustomerTestimonialsPage(Number(button.dataset.testimonialPage));
+    startCustomerTestimonialsAutoplay();
+  });
+  let pointerStartX=null;
+  viewport.addEventListener("pointerdown",event=>{
+    pointerStartX=event.clientX;
+    stopCustomerTestimonialsAutoplay();
+  });
+  viewport.addEventListener("pointerup",event=>{
+    if(pointerStartX===null)return;
+    const delta=event.clientX-pointerStartX;
+    pointerStartX=null;
+    if(Math.abs(delta)>45){
+      setCustomerTestimonialsPage(customerTestimonialsPage+(delta<0?1:-1));
+    }
+    startCustomerTestimonialsAutoplay();
+  });
+  viewport.addEventListener("pointercancel",()=>{
+    pointerStartX=null;
+    startCustomerTestimonialsAutoplay();
+  });
+  viewport.addEventListener("mouseenter",stopCustomerTestimonialsAutoplay);
+  viewport.addEventListener("mouseleave",startCustomerTestimonialsAutoplay);
+  window.addEventListener("resize",()=>{
+    customerTestimonialsPage=0;
+    updateCustomerTestimonialsSlider();
+    startCustomerTestimonialsAutoplay();
+  });
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)stopCustomerTestimonialsAutoplay();
+    else startCustomerTestimonialsAutoplay();
+  });
 }
 function applyMarqueeLogo(url){
   document.querySelectorAll(".brand-marquee-wordmark").forEach(wordmark=>{
@@ -2105,6 +2245,7 @@ $("productGrid").addEventListener("click", event => {
 });
 $("viewAllCollectionBtn").addEventListener("click", openAllCollection);
 // Menu refresh is handled by reloading the page; the reference-style search area stays minimal.
+initialiseCustomerTestimonialsSlider();
 loadWebsiteSettings();
 loadMenu();
 </script>
