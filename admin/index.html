@@ -327,6 +327,18 @@
   font-weight:700;
 }
 
+
+.app-button-image-admin-preview.has-custom-image{
+  border-style:solid;
+  background:#fff;
+}
+.preview-app-buttons span.has-custom-image{
+  padding:0;
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+}
+
 </style>
 </head>
 <body>
@@ -910,16 +922,20 @@ function renderAppButtonImagePreview(kind,url){
   if(formTarget){
     formTarget.innerHTML="";
     if(url){
+      formTarget.classList.add("has-custom-image");
       const img=document.createElement("img");
       img.src=url;
       img.alt=defaultText;
       formTarget.append(img);
     }else{
+      formTarget.classList.remove("has-custom-image");
       const note=document.createElement("span");
       note.textContent=defaultText;
       formTarget.append(note);
     }
   }
+  const previewButton=$(isStore?"previewAppStoreButton":"previewGooglePlayButton");
+  if(previewButton)previewButton.classList.toggle("has-custom-image",!!url);
   if(previewImage&&defaultLabel){
     if(url){
       previewImage.src=url;
