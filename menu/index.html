@@ -1598,12 +1598,12 @@ function renderCategories() {
   const present = new Set(allItems.map(item => item.category).filter(Boolean));
   const ordered = MENU_CATEGORIES; // Keep all six PDF categories visible, even before products are added.
   const additional = [...present].filter(name => !MENU_CATEGORIES.includes(name) && String(name).trim().toLowerCase() !== "classic tart menu").sort((a,b)=>a.localeCompare(b));
-  const categories = ["All", ...ordered, ...additional];
+  const categories = ["All", "Bestseller", ...ordered, ...additional];
   if (!categories.includes(activeCategory)) activeCategory = "All";
   const counts = allItems.reduce((acc,item)=>{acc[item.category]=(acc[item.category]||0)+1;return acc;},{});
   const total = allItems.filter(item => !isMilkMenuItem(item)).length;
   $("categoryFilters").innerHTML = categories.map(name => {
-    const count = name === "All" ? total : (counts[name]||0);
+    const count = name === "All" ? total : name === "Bestseller" ? allItems.filter(item => item.is_bestseller).length : (counts[name]||0);
     return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name === "All" ? "All Menu" : categoryDisplayName(name)) + '</button>';
   }).join("");
   $("categoryFilters").querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
@@ -1755,7 +1755,11 @@ function renderCategoryCollection(category, items, enableViewAll = false) {
 function renderItems() {
   const query = $("searchInput").value.trim().toLowerCase();
   const shown = allItems.filter(item =>
-    (activeCategory === "All" ? !isMilkMenuItem(item) : item.category === activeCategory) &&
+    (activeCategory === "All"
+      ? !isMilkMenuItem(item)
+      : activeCategory === "Bestseller"
+        ? !!item.is_bestseller
+        : item.category === activeCategory) &&
     (String(item.name || "") + " " + String(item.category || "") + " " + String(item.description || "")).toLowerCase().includes(query)
   );
   if (!shown.length) {
