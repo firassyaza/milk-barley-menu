@@ -2499,9 +2499,10 @@ function renderCategoryCollection(category, items, enableViewAll = false) {
     ? '<div class="category-collection-actions"><button type="button" class="view-all-collection-btn" data-collection-toggle="' + escapeHtml(key) + '" aria-expanded="' + (expanded ? "true" : "false") + '">' + (expanded ? "SHOW LESS" : "VIEW ALL COLLECTION") + '</button></div>'
     : "";
   const previewClass = enableViewAll ? " all-menu-collection" : "";
+  const showBestsellerBadge=key.toLowerCase()==="bestseller";
   return '<section class="category-collection category-theme-' + theme + previewClass + (expanded ? ' is-expanded' : '') + '" data-category-theme="' + theme + '" data-count="' + items.length + '" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
     '<div class="category-collection-heading"><h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(key)) + '</h3></div>' +
-    '<div class="category-collection-grid" data-category-track="' + escapeHtml(key) + '">' + items.map((item,index) => productCard(item,false,index+1)).join("") + '</div>' +
+    '<div class="category-collection-grid" data-category-track="' + escapeHtml(key) + '">' + items.map((item,index) => productCard(item,showBestsellerBadge,index+1)).join("") + '</div>' +
     toggle +
     '</section>';
 }
