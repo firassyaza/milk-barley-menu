@@ -25,9 +25,12 @@
 .settings-section-title{font-family:Georgia,serif;color:var(--brown);font-size:23px;font-weight:400;margin:4px 0 14px}
 .settings-divider{border:0;border-top:1px solid var(--line);margin:23px 0}
 .colour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.colour-field{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:9px 10px;border-radius:12px;background:#fff}
-.colour-field label{font-size:11px;color:var(--brown);font-weight:700;flex:1}
-.colour-field input[type=color]{width:42px;height:32px;padding:2px;border:0;background:transparent;cursor:pointer}
+.colour-field{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:9px 10px;border-radius:12px;background:#fff;min-width:0}
+.colour-field label{font-size:11px;color:var(--brown);font-weight:700;flex:1;min-width:0}
+.colour-control{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.colour-field input[type=color]{width:42px;height:34px;padding:2px;border:1px solid #d8d2c8;border-radius:7px;background:#fff;cursor:pointer;flex:0 0 auto}
+.colour-field input[type=text].colour-hex{width:82px;min-width:0;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#3b3128;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase}
+.colour-field input[type=text].colour-hex:focus{outline:2px solid rgba(185,155,105,.25);border-color:#b99b69}
 .range-row{display:flex;align-items:center;gap:12px}
 .range-row input{flex:1}
 .range-value{font-size:11px;color:var(--brown);min-width:42px;text-align:right;font-weight:800}
@@ -286,6 +289,13 @@
   object-fit:contain;
   border-radius:6px;
 }
+.preview-phone-mockup{display:grid;place-items:center;width:100%;min-height:142px;padding:8px;background:var(--p-bg);border:1px solid rgba(80,32,3,.1);border-radius:8px}
+.preview-phone-shell{width:82px;height:126px;padding:5px;border:4px solid var(--p-text);border-radius:16px;background:var(--p-primary);box-shadow:0 7px 15px rgba(31,27,21,.15)}
+.preview-phone-screen{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:12px 5px 5px;border-radius:9px;background:var(--p-surface);text-align:center;overflow:hidden}
+.preview-phone-kicker{font-size:4px;font-weight:900;letter-spacing:.12em;color:var(--p-muted)}
+.preview-phone-screen>strong{margin-top:7px;color:var(--p-primary);font-family:var(--p-font,Arial,sans-serif);font-size:8px;line-height:1.15}
+.preview-phone-product{display:grid;place-items:center;width:43px;height:43px;margin-top:7px;border-radius:50%;background:var(--p-secondary);color:var(--p-primary);font-family:Georgia,serif;font-size:12px;font-weight:800}
+.preview-phone-member{margin-top:6px;padding:3px 5px;border-radius:20px;background:var(--p-primary);color:#fff;font-size:4px;font-weight:900;letter-spacing:.08em}
 
 
 /* Custom App Store / Google Play button image controls and preview. */
@@ -604,7 +614,7 @@
             <div class="field"><label for="settingLogoWidth">Logo width</label><div class="range-row"><input id="settingLogoWidth" type="range" min="80" max="240" step="2"><span id="settingLogoWidthValue" class="range-value">138 px</span></div></div>
             <hr class="settings-divider">
             <h2 class="settings-section-title">Download App visual</h2>
-            <p class="sub">Upload your own artwork to replace the phone mockup on the customer Menu website.</p>
+            <p class="sub">Upload a finished image to replace the entire phone mockup. When no image is uploaded, the default phone design will follow the Brand Colours below.</p>
             <div class="field">
               <label for="settingAppDownloadVisual">Upload Download App image</label>
               <input id="settingAppDownloadVisual" type="file" accept="image/jpeg,image/png,image/webp">
@@ -653,13 +663,13 @@
             <hr class="settings-divider">
             <h2 class="settings-section-title">Brand colours</h2>
             <div class="colour-grid">
-              <div class="colour-field"><label for="settingColorBackground">Page background</label><input id="settingColorBackground" type="color"></div>
-              <div class="colour-field"><label for="settingColorSurface">Card background</label><input id="settingColorSurface" type="color"></div>
-              <div class="colour-field"><label for="settingColorPrimary">Primary / button</label><input id="settingColorPrimary" type="color"></div>
-              <div class="colour-field"><label for="settingColorSecondary">Barley</label><input id="settingColorSecondary" type="color"></div>
-              <div class="colour-field"><label for="settingColorAccent">Gold / accent</label><input id="settingColorAccent" type="color"></div>
-              <div class="colour-field"><label for="settingColorText">Main text</label><input id="settingColorText" type="color"></div>
-              <div class="colour-field"><label for="settingColorMuted">Secondary text</label><input id="settingColorMuted" type="color"></div>
+              <div class="colour-field"><label for="settingColorBackground">Page background</label><div class="colour-control"><input id="settingColorBackground" type="color" aria-label="Choose page background"><input id="settingColorBackgroundHex" class="colour-hex" type="text" value="#F1F1EB" maxlength="7" aria-label="Page background HEX code"></div></div>
+              <div class="colour-field"><label for="settingColorSurface">Card background</label><div class="colour-control"><input id="settingColorSurface" type="color" aria-label="Choose card background"><input id="settingColorSurfaceHex" class="colour-hex" type="text" value="#FFFEFA" maxlength="7" aria-label="Card background HEX code"></div></div>
+              <div class="colour-field"><label for="settingColorPrimary">Primary / button</label><div class="colour-control"><input id="settingColorPrimary" type="color" aria-label="Choose primary colour"><input id="settingColorPrimaryHex" class="colour-hex" type="text" value="#502003" maxlength="7" aria-label="Primary HEX code"></div></div>
+              <div class="colour-field"><label for="settingColorSecondary">Barley</label><div class="colour-control"><input id="settingColorSecondary" type="color" aria-label="Choose barley colour"><input id="settingColorSecondaryHex" class="colour-hex" type="text" value="#E0D5C1" maxlength="7" aria-label="Barley HEX code"></div></div>
+              <div class="colour-field"><label for="settingColorAccent">Gold / accent</label><div class="colour-control"><input id="settingColorAccent" type="color" aria-label="Choose accent colour"><input id="settingColorAccentHex" class="colour-hex" type="text" value="#E8CD88" maxlength="7" aria-label="Accent HEX code"></div></div>
+              <div class="colour-field"><label for="settingColorText">Main text</label><div class="colour-control"><input id="settingColorText" type="color" aria-label="Choose main text colour"><input id="settingColorTextHex" class="colour-hex" type="text" value="#2E1B12" maxlength="7" aria-label="Main text HEX code"></div></div>
+              <div class="colour-field"><label for="settingColorMuted">Secondary text</label><div class="colour-control"><input id="settingColorMuted" type="color" aria-label="Choose secondary text colour"><input id="settingColorMutedHex" class="colour-hex" type="text" value="#806D5E" maxlength="7" aria-label="Secondary text HEX code"></div></div>
             </div>
             <div class="settings-actions"><button id="saveWebsiteSettingsBtn" class="btn" type="submit">Save & publish</button><button id="resetWebsitePreviewBtn" class="btn light" type="button">Reset preview</button></div>
             <div id="settingsMessage" class="message" aria-live="polite"></div>
@@ -692,8 +702,17 @@
                 <div class="preview-eyebrow">MORE REWARDS IN YOUR POCKET</div>
                 <strong>Download the Milk &amp; Barley App</strong>
                 <div id="previewAppDownloadVisual" class="preview-app-visual">
+                  <div id="previewAppDownloadPhone" class="preview-phone-mockup" aria-label="Default Download App phone preview">
+                    <div class="preview-phone-shell">
+                      <div class="preview-phone-screen">
+                        <span class="preview-phone-kicker">FRESH NEVER OVERNIGHT</span>
+                        <strong>Sweet rewards.<br>Fresh moments.</strong>
+                        <span class="preview-phone-product">M&amp;B</span>
+                        <span class="preview-phone-member">MEMBER EXCLUSIVE</span>
+                      </div>
+                    </div>
+                  </div>
                   <img id="previewAppDownloadVisualImage" class="hidden" alt="Download App promotional visual preview">
-                  <span id="previewAppDownloadVisualPlaceholder">Your uploaded Download App artwork will appear here.</span>
                 </div>
                 <div class="preview-app-buttons">
                   <span id="previewAppStoreButton"><img id="previewAppStoreButtonImage" class="hidden" alt="App Store button preview"><small id="previewAppStoreButtonDefault">App Store</small></span>
@@ -1013,6 +1032,50 @@ function renderTestimonialEditor(items){
   $("addTestimonialBtn").disabled=editorItems.length>=12;
   $("addTestimonialBtn").textContent=editorItems.length>=12?"Maximum 12 reviews reached":"+ Add another review";
 }
+const brandColourPairs=[
+  ["settingColorBackground","settingColorBackgroundHex"],
+  ["settingColorSurface","settingColorSurfaceHex"],
+  ["settingColorPrimary","settingColorPrimaryHex"],
+  ["settingColorSecondary","settingColorSecondaryHex"],
+  ["settingColorAccent","settingColorAccentHex"],
+  ["settingColorText","settingColorTextHex"],
+  ["settingColorMuted","settingColorMutedHex"]
+];
+function syncBrandColourHexValues(){
+  brandColourPairs.forEach(([pickerId,hexId])=>{
+    const picker=$(pickerId),hex=$(hexId);
+    if(picker&&hex)hex.value=String(picker.value||"#000000").toUpperCase();
+  });
+}
+function bindBrandColourControls(){
+  brandColourPairs.forEach(([pickerId,hexId])=>{
+    const picker=$(pickerId),hex=$(hexId);
+    if(!picker||!hex)return;
+    picker.addEventListener("input",()=>{
+      hex.value=picker.value.toUpperCase();
+      updateWebsitePreview();
+    });
+    hex.addEventListener("input",()=>{
+      let value=hex.value.trim();
+      if(!value.startsWith("#"))value="#"+value;
+      if(/^#[0-9a-fA-F]{6}$/.test(value)){
+        picker.value=value;
+        updateWebsitePreview();
+      }
+    });
+    hex.addEventListener("change",()=>{
+      let value=hex.value.trim();
+      if(!value.startsWith("#"))value="#"+value;
+      if(/^#[0-9a-fA-F]{6}$/.test(value)){
+        picker.value=value;
+        hex.value=value.toUpperCase();
+      }else{
+        hex.value=picker.value.toUpperCase();
+      }
+      updateWebsitePreview();
+    });
+  });
+}
 function readWebsiteSettingsForm(){
   return {
     brand_name:$("settingBrandName").value.trim(),nav_tagline:$("settingNavTagline").value.trim(),
@@ -1094,6 +1157,7 @@ function fillWebsiteSettingsForm(settings){
     settingButtonRadius:s.button_radius
   };
   Object.entries(values).forEach(([id,value])=>{$(id).value=value;});
+  syncBrandColourHexValues();
   renderTestimonialEditor(Array.isArray(s.customer_testimonials)?s.customer_testimonials:[]);
   $("settingHeroImages").value="";
   renderSelectedSlidePreviews();
@@ -1155,7 +1219,7 @@ function renderMenuEditorPreviewProducts(){
 function renderAppDownloadVisualPreview(url){
   const formTarget=$("appDownloadVisualPreview");
   const previewImage=$("previewAppDownloadVisualImage");
-  const previewPlaceholder=$("previewAppDownloadVisualPlaceholder");
+  const previewPhone=$("previewAppDownloadPhone");
   if(formTarget){
     formTarget.innerHTML="";
     if(url){
@@ -1166,19 +1230,19 @@ function renderAppDownloadVisualPreview(url){
     }else{
       const note=document.createElement("span");
       note.className="file-note";
-      note.textContent="No custom image uploaded. The default phone visual will be shown.";
+      note.textContent="Default phone mockup is active. Upload a finished image above to replace it.";
       formTarget.append(note);
     }
   }
-  if(previewImage&&previewPlaceholder){
+  if(previewImage&&previewPhone){
     if(url){
       previewImage.src=url;
       previewImage.classList.remove("hidden");
-      previewPlaceholder.classList.add("hidden");
+      previewPhone.classList.add("hidden");
     }else{
       previewImage.removeAttribute("src");
       previewImage.classList.add("hidden");
-      previewPlaceholder.classList.remove("hidden");
+      previewPhone.classList.remove("hidden");
     }
   }
 }
@@ -1592,6 +1656,7 @@ $("websiteSettingsForm").querySelectorAll("input,textarea,select").forEach(field
   field.addEventListener("input",updateWebsitePreview);
   field.addEventListener("change",updateWebsitePreview);
 });
+bindBrandColourControls();
 $("addTestimonialBtn").addEventListener("click",()=>{
   const items=readCustomerTestimonialsDraft();
   if(items.length>=12)return;
