@@ -842,7 +842,8 @@ function updateWebsitePreview(){
   preview.style.setProperty("--p-accent",s.color_accent);
   preview.style.setProperty("--p-font",s.font_family);
   preview.style.setProperty("--p-button-radius",s.button_radius+"px");
-  $("previewNavTagline").textContent=s.nav_tagline;
+  const previewNavTagline=$("previewNavTagline");
+  if(previewNavTagline) previewNavTagline.textContent=s.nav_tagline;
   $("previewMenuEyebrow").textContent=s.menu_eyebrow;
   $("previewMenuTitle").textContent=s.menu_title;
   $("previewMenuSubtitle").textContent=s.menu_subtitle;
