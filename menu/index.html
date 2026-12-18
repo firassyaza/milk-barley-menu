@@ -680,9 +680,11 @@ function openAllCollection() {
 }
 function renderCategoryCollection(category, items) {
   const key = String(category || "").trim();
+  const normalizedKey = key.toLowerCase();
+  const previewLimit = ["premium menu", "mochi menu"].includes(normalizedKey) ? 3 : 6;
   const expanded = expandedCollections.has(key);
-  const visibleItems = expanded ? items : items.slice(0, 6);
-  const toggle = items.length > 6
+  const visibleItems = expanded ? items : items.slice(0, previewLimit);
+  const toggle = items.length > previewLimit
     ? '<div class="category-collection-actions"><button type="button" class="view-all-collection-btn" data-collection-toggle="' + escapeHtml(key) + '" aria-expanded="' + (expanded ? "true" : "false") + '">' + (expanded ? "SHOW LESS" : "VIEW ALL COLLECTION") + '</button></div>'
     : "";
   return '<section class="category-collection" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
