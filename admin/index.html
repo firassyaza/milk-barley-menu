@@ -16,6 +16,16 @@
 .seasonal-schedule-panel{margin:14px 0 17px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fbf8f2}
 .seasonal-schedule-panel>strong{display:block;color:var(--brown);font-size:11px}
 .seasonal-schedule-panel .note{margin:6px 0 2px}
+.product-feature-panel{margin:18px 0;padding:14px;border:1px solid #e7dccb;border-radius:14px;background:#faf7f0}
+.product-feature-heading{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.product-feature-heading strong{font-size:12px;color:var(--brown)}
+.product-feature-heading span{font-size:10px;line-height:1.5;color:var(--muted)}
+.product-feature-option{display:flex;align-items:flex-start;gap:10px;margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.product-feature-option input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:var(--brown)}
+.product-feature-option span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.product-feature-option strong{font-size:11px;color:var(--brown)}
+.product-feature-option small{font-size:10px;line-height:1.5;color:var(--muted)}
+
 .product-state-tag{display:inline-flex;align-items:center;margin:4px 5px 0 0;padding:4px 7px;border-radius:999px;background:#e9e4da;color:#65584a;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .product-state-tag.sold-out{background:#f7e8e3;color:#984a37}
 .product-state-tag.hidden-state{background:#eee;color:#777}
@@ -557,8 +567,20 @@
               <div class="field"><label for="itemSeasonalEnd">Display until</label><input id="itemSeasonalEnd" type="date"></div>
             </div>
           </div>
-          <label class="check"><input id="itemBestseller" type="checkbox"> Show this product in the Bestseller category</label>
-          <label class="check"><input id="itemMustTry" type="checkbox"> Show in Tart Showcase slider (before Our Customer Say)</label>
+          <div class="product-feature-panel">
+            <div class="product-feature-heading">
+              <strong>Homepage Highlights</strong>
+              <span>Choose where this product should be featured.</span>
+            </div>
+            <label class="product-feature-option" for="itemBestseller">
+              <input id="itemBestseller" type="checkbox">
+              <span><strong>Bestseller</strong><small>Show this product in the Bestseller section and category.</small></span>
+            </label>
+            <label class="product-feature-option" for="itemMustTry">
+              <input id="itemMustTry" type="checkbox">
+              <span><strong>Tart Showcase</strong><small>Show this tart in the moving slider before Our Customer Say.</small></span>
+            </label>
+          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="saveBtn" class="btn" type="submit">Save menu item</button><button id="cancelBtn" class="btn light" type="button">Clear</button></div>
         </form>
         <div id="adminMessage" class="message" aria-live="polite"></div>
