@@ -1665,6 +1665,13 @@ footer#siteFooter{background:var(--white);border-top-color:var(--line);color:var
 
 /* A black brand mark on a white canvas visually blends into light page backgrounds. */
 .brand-logo,.footer-logo{mix-blend-mode:multiply}
+
+/* Mobile-only typography refinement: keep desktop sizing unchanged. */
+@media(max-width:560px){
+  .category-carousel-heading{min-height:64px;margin:15px 0 13px;gap:8px}
+  .category-collection .all-menu-group-heading{font-size:clamp(23px,6vw,27px);line-height:1.12;letter-spacing:-.035em}
+  .all-menu-group-heading{font-size:19px;line-height:1.2;letter-spacing:-.02em}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
