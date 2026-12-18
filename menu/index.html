@@ -543,6 +543,130 @@ footer#siteFooter:before{
 }
 .footer-socials a{background:#eee9df;color:#171614}
 
+
+/* Header refresh: clean, white navigation inspired by the supplied Milk & Barley reference. */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:#fff;
+  border-bottom:1px solid rgba(80,32,3,.055);
+  box-shadow:0 4px 18px rgba(46,27,18,.025);
+  backdrop-filter:blur(12px);
+}
+.site-header::before,
+.site-header::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  border-radius:50%;
+  z-index:0;
+}
+.site-header::before{
+  width:150px;
+  height:150px;
+  left:-92px;
+  bottom:-112px;
+  border:9px solid rgba(224,213,193,.32);
+}
+.site-header::after{
+  width:178px;
+  height:178px;
+  right:27%;
+  top:-145px;
+  border:9px solid rgba(224,213,193,.24);
+}
+.site-header .nav{
+  position:relative;
+  z-index:1;
+  max-width:1600px;
+  min-height:104px;
+  padding:12px clamp(22px,4vw,66px);
+  gap:clamp(20px,3vw,48px);
+}
+.site-header .brand-logo{
+  width:72px;
+  max-height:82px;
+  object-fit:contain;
+}
+.site-header .primary-nav{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(22px,2.8vw,48px);
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+.site-header .primary-nav a,
+.site-header .primary-nav a.nav-home-link,
+.site-header .primary-nav a.nav-download-link{
+  position:relative;
+  padding:12px 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#171512;
+  font-size:12px;
+  font-weight:650;
+  letter-spacing:.075em;
+  text-decoration:none;
+}
+.site-header .primary-nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:5px;
+  height:1px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .2s ease;
+}
+.site-header .primary-nav a:hover,
+.site-header .primary-nav a.nav-home-link:hover,
+.site-header .primary-nav a.nav-download-link:hover{
+  color:var(--brown);
+  background:transparent;
+  opacity:1;
+}
+.site-header .primary-nav a:hover::after,
+.site-header .primary-nav a:focus-visible::after{
+  transform:scaleX(1);
+}
+.site-header .social-links{gap:12px}
+.site-header .social-link{
+  width:43px;
+  height:43px;
+  background:#e9e5da;
+  color:#171512;
+}
+.site-header .social-link:hover{background:#ded7c7}
+@media(max-width:900px) and (min-width:681px){
+  .site-header .nav{gap:18px;padding-left:22px;padding-right:22px}
+  .site-header .primary-nav{gap:clamp(14px,2vw,24px)}
+  .site-header .primary-nav a{font-size:10px}
+  .site-header .brand-logo{width:64px}
+  .site-header .social-link{width:37px;height:37px}
+}
+@media(max-width:680px){
+  .site-header::before,
+  .site-header::after{display:none}
+  .site-header .nav{
+    min-height:72px;
+    padding:9px 16px;
+    gap:10px;
+  }
+  .site-header .brand-logo{width:58px;max-height:54px}
+  .site-header .primary-nav{display:none}
+  .site-header .nav.menu-open .primary-nav{display:flex}
+  .site-header .social-links{margin-left:auto;gap:8px}
+  .site-header .social-link{width:35px;height:35px}
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
