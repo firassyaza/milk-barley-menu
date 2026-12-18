@@ -1280,13 +1280,27 @@ body.menu-download-only #menuTitle{
   line-height:1;
   white-space:nowrap;
 }
-.brand-marquee-wordmark span{
+.brand-marquee-fallback{
+  display:inline-flex;
+  align-items:center;
+}
+.brand-marquee-fallback em{
   display:inline-block;
   margin:0 3px;
   font-family:Georgia,serif;
   font-size:1.18em;
   font-style:italic;
   font-weight:700;
+}
+.brand-marquee-logo{
+  display:block;
+  width:auto;
+  max-width:240px;
+  height:42px;
+  object-fit:contain;
+}
+.brand-marquee-wordmark{
+  gap:0;
 }
 .brand-marquee:hover .brand-marquee-track{
   animation-play-state:paused;
@@ -1299,6 +1313,7 @@ body.menu-download-only #menuTitle{
   .brand-marquee{height:70px}
   .brand-marquee-group{gap:46px;padding:0 23px}
   .brand-marquee-wordmark{font-size:20px}
+  .brand-marquee-logo{max-width:190px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){
   .brand-marquee-track{animation:none;transform:none}
@@ -1374,18 +1389,18 @@ body.menu-download-only #menuTitle{
 <section class="brand-marquee" aria-label="Milk & Barley brand">
   <div class="brand-marquee-track">
     <div class="brand-marquee-group">
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
     </div>
     <div class="brand-marquee-group" aria-hidden="true">
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
-      <span class="brand-marquee-wordmark">Milk <span>&amp;</span> Barley</span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
+      <span class="brand-marquee-wordmark"><img class="brand-marquee-logo hidden" alt="" aria-hidden="true"><span class="brand-marquee-fallback">Milk <em>&amp;</em> Barley</span></span>
     </div>
   </div>
 </section>
@@ -1490,8 +1505,24 @@ const websiteDefaults = {
   hero_button_label:"View Our Menu",hero_button_url:"#menuSection",hero_button_image_url:null,
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
-  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,logo_width:138,button_radius:999
+  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,marquee_logo_url:null,logo_width:138,button_radius:999
 };
+function applyMarqueeLogo(url){
+  document.querySelectorAll(".brand-marquee-wordmark").forEach(wordmark=>{
+    const image=wordmark.querySelector(".brand-marquee-logo");
+    const fallback=wordmark.querySelector(".brand-marquee-fallback");
+    if(!image||!fallback)return;
+    if(url){
+      image.src=url;
+      image.classList.remove("hidden");
+      fallback.classList.add("hidden");
+    }else{
+      image.removeAttribute("src");
+      image.classList.add("hidden");
+      fallback.classList.remove("hidden");
+    }
+  });
+}
 async function loadWebsiteSettings(){
   const {data,error}=await supabase.from("website_settings").select("*").eq("id",1).maybeSingle();
   if(error){console.info("Using default Milk & Barley website styling until Website Editor settings are installed.",error.message);return;}
@@ -1510,6 +1541,7 @@ async function loadWebsiteSettings(){
   root.style.setProperty("--logo-width",Number(s.logo_width||138)+"px");
   root.style.setProperty("--button-radius",Number(s.button_radius??999)+"px");
   if(s.logo_url) $("customerLogo").src=s.logo_url;
+  applyMarqueeLogo(s.marquee_logo_url||null);
   const appStoreButton=$("appStoreDownloadButton");
   const appStoreButtonImage=$("appStoreButtonImage");
   if(s.app_store_button_image_url){
