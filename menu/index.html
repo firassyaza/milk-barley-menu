@@ -1672,6 +1672,35 @@ footer#siteFooter{background:var(--white);border-top-color:var(--line);color:var
   .category-collection .all-menu-group-heading{font-size:clamp(23px,6vw,27px);line-height:1.12;letter-spacing:-.035em}
   .all-menu-group-heading{font-size:19px;line-height:1.2;letter-spacing:-.02em}
 }
+
+/* Mobile-only collection CTA: keep the button compact and precisely centred. */
+@media(max-width:560px){
+  body.menu-download-only .all-menu-collection .category-collection-actions{
+    display:flex !important;
+    justify-content:center !important;
+    align-items:center !important;
+    width:100% !important;
+    margin:16px auto 6px !important;
+    padding:0 !important;
+    text-align:center !important;
+  }
+  body.menu-download-only .all-menu-collection .category-collection-actions .view-all-collection-btn,
+  body.menu-download-only .all-menu-collection .category-collection-actions button{
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:calc(100% - 32px) !important;
+    min-height:42px !important;
+    margin:0 auto !important;
+    padding:0 22px !important;
+    font-size:9px !important;
+    letter-spacing:.10em !important;
+    line-height:1.2 !important;
+    white-space:nowrap !important;
+    box-sizing:border-box !important;
+  }
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
