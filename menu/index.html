@@ -681,7 +681,7 @@ function openAllCollection() {
 function renderCategoryCollection(category, items) {
   const key = String(category || "").trim();
   const normalizedKey = key.toLowerCase();
-  const previewLimit = ["premium menu", "mochi menu"].includes(normalizedKey) ? 3 : 6;
+  const previewLimit = ["christmas menu", "premium menu", "mochi menu", "milk menu"].includes(normalizedKey) ? 3 : 6;
   const expanded = expandedCollections.has(key);
   const visibleItems = expanded ? items : items.slice(0, previewLimit);
   const toggle = items.length > previewLimit
