@@ -397,6 +397,89 @@
   letter-spacing:-.04em;
 }
 
+
+/* Customer review editor and realistic preview. */
+.testimonial-editor-card{
+  margin:12px 0;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fffefa;
+}
+.testimonial-editor-card>strong{
+  display:block;
+  margin-bottom:10px;
+  color:var(--brown);
+  font-size:13px;
+}
+.testimonial-editor-card .field:last-child{margin-bottom:0}
+.preview-testimonials{
+  margin:15px -3px;
+  padding:15px 10px;
+  border-radius:10px;
+  background:#fff4e9;
+  text-align:center;
+}
+.preview-testimonials h4{
+  margin:0 0 11px;
+  color:#211f1b;
+  font-size:12px;
+  font-weight:800;
+}
+.preview-testimonial-cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  text-align:center;
+}
+.preview-testimonial-card{
+  min-width:0;
+  padding:10px 7px;
+  border-radius:8px;
+  background:rgba(255,255,255,.54);
+}
+.preview-testimonial-quote-mark{
+  display:grid;
+  place-items:center;
+  width:23px;
+  height:23px;
+  margin:0 auto 6px;
+  border-radius:50%;
+  background:#e8cd88;
+  color:#fff;
+  font-family:Georgia,serif;
+  font-size:20px;
+  line-height:1;
+}
+.preview-testimonial-card p{
+  margin:0 0 6px !important;
+  color:#5b5148 !important;
+  font-family:Georgia,serif;
+  font-size:8px !important;
+  line-height:1.45 !important;
+}
+.preview-testimonial-card strong{
+  display:block;
+  color:#211f1b;
+  font-size:7px;
+}
+.preview-testimonial-stars{
+  display:block;
+  margin-top:4px;
+  color:#c9a44a;
+  font-size:8px;
+  letter-spacing:1px;
+}
+.preview-testimonial-empty{
+  grid-column:1/-1;
+  padding:16px 10px;
+  color:var(--p-muted);
+  font-size:8px;
+}
+@media(max-width:560px){
+  .preview-testimonial-cards{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -549,6 +632,28 @@
               <div id="marqueeLogoPreview" class="marquee-logo-admin-preview" aria-live="polite"><span>Milk &amp; Barley text will be used until a logo is uploaded.</span></div>
               <label class="check-row"><input id="settingMarqueeLogoUseText" type="checkbox"> Use the text wordmark instead of an uploaded logo</label>
             </div>
+            <hr class="settings-divider">
+            <h2 class="settings-section-title">Our Customer Say</h2>
+            <p class="sub">Add up to 3 real customer reviews approved for publication. Empty reviews will stay hidden on the customer website.</p>
+            <div class="testimonial-editor-card">
+              <strong>Customer review 01</strong>
+              <div class="field"><label for="settingTestimonial1Quote">Review</label><textarea id="settingTestimonial1Quote" maxlength="420" rows="3" placeholder="Enter the customer's review"></textarea></div>
+              <div class="field"><label for="settingTestimonial1Name">Customer name</label><input id="settingTestimonial1Name" type="text" maxlength="80" placeholder="e.g. Aina"></div>
+              <div class="field"><label for="settingTestimonial1Rating">Star rating</label><select id="settingTestimonial1Rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
+            </div>
+            <div class="testimonial-editor-card">
+              <strong>Customer review 02</strong>
+              <div class="field"><label for="settingTestimonial2Quote">Review</label><textarea id="settingTestimonial2Quote" maxlength="420" rows="3" placeholder="Enter the customer's review"></textarea></div>
+              <div class="field"><label for="settingTestimonial2Name">Customer name</label><input id="settingTestimonial2Name" type="text" maxlength="80" placeholder="e.g. Farah"></div>
+              <div class="field"><label for="settingTestimonial2Rating">Star rating</label><select id="settingTestimonial2Rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
+            </div>
+            <div class="testimonial-editor-card">
+              <strong>Customer review 03</strong>
+              <div class="field"><label for="settingTestimonial3Quote">Review</label><textarea id="settingTestimonial3Quote" maxlength="420" rows="3" placeholder="Enter the customer's review"></textarea></div>
+              <div class="field"><label for="settingTestimonial3Name">Customer name</label><input id="settingTestimonial3Name" type="text" maxlength="80" placeholder="e.g. Amir"></div>
+              <div class="field"><label for="settingTestimonial3Rating">Star rating</label><select id="settingTestimonial3Rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
+            </div>
+
             <div class="field"><label for="settingFontFamily">Heading font</label><select id="settingFontFamily"><option value="Georgia, serif">Georgia — elegant serif</option><option value="Arial, sans-serif">Arial — clean sans serif</option><option value="Trebuchet MS, sans-serif">Trebuchet — modern</option><option value="Times New Roman, serif">Times New Roman — classic</option></select></div>
             <div class="field"><label for="settingButtonRadius">Button roundness</label><div class="range-row"><input id="settingButtonRadius" type="range" min="0" max="999" step="1"><span id="settingButtonRadiusValue" class="range-value">999</span></div></div>
             <hr class="settings-divider">
@@ -579,6 +684,10 @@
               <div class="preview-search">⌕&nbsp;&nbsp; Search Milk &amp; Barley...</div>
               <div class="preview-category-chips"><span>All Menu</span><span>Signature Tart</span><span>Premium</span><span>Mochi</span></div>
               <div id="previewProducts" class="preview-products" aria-live="polite"></div>
+              <div id="previewTestimonials" class="preview-testimonials" aria-label="Customer reviews preview">
+                <h4>Our Customer Say</h4>
+                <div id="previewTestimonialCards" class="preview-testimonial-cards"><span class="preview-testimonial-empty">Add approved customer reviews to preview this section.</span></div>
+              </div>
               <div id="previewMarquee" class="preview-marquee" aria-label="Moving brand logo preview">
                 <div id="previewMarqueeLogoWrap" class="preview-marquee-logo-wrap">
                   <img id="previewMarqueeLogoImage" class="hidden" alt="Marquee logo preview">
@@ -832,11 +941,18 @@ const websiteDefaults = {
   hero_button_label:"View Our Menu",hero_button_url:"#menuSection",hero_button_image_url:null,
   color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
   color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
-  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,marquee_logo_url:null,logo_width:138,button_radius:999
+  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,marquee_logo_url:null,customer_testimonials:[],logo_width:138,button_radius:999
 };
 function settingsMessage(text,isError){
   $("settingsMessage").textContent=text||"";
   $("settingsMessage").style.color=isError?"#a34b3e":"#502003";
+}
+function readCustomerTestimonialsForm(){
+  return [1,2,3].map(index=>({
+    quote:$("settingTestimonial"+index+"Quote").value.trim(),
+    name:$("settingTestimonial"+index+"Name").value.trim(),
+    rating:Number($("settingTestimonial"+index+"Rating").value)||5
+  })).filter(item=>item.quote&&item.name);
 }
 function readWebsiteSettingsForm(){
   return {
@@ -854,6 +970,7 @@ function readWebsiteSettingsForm(){
       "Cheese Crunch":$("categoryTitleCheese").value.trim() || "Cheese Crunch",
       "Milk Menu":$("categoryTitleMilk").value.trim() || "Milk Menu"
     },
+    customer_testimonials:readCustomerTestimonialsForm(),
     footer_text:$("settingFooterText").value.trim(),
     color_background:$("settingColorBackground").value,
     color_surface:$("settingColorSurface").value,
@@ -918,6 +1035,13 @@ function fillWebsiteSettingsForm(settings){
     settingButtonRadius:s.button_radius
   };
   Object.entries(values).forEach(([id,value])=>{$(id).value=value;});
+  const testimonials=Array.isArray(s.customer_testimonials)?s.customer_testimonials:[];
+  [1,2,3].forEach(index=>{
+    const item=testimonials[index-1]||{};
+    $("settingTestimonial"+index+"Quote").value=item.quote||"";
+    $("settingTestimonial"+index+"Name").value=item.name||"";
+    $("settingTestimonial"+index+"Rating").value=String(item.rating||5);
+  });
   $("settingHeroImages").value="";
   renderSelectedSlidePreviews();
   $("settingAppDownloadVisual").value="";
@@ -939,6 +1063,23 @@ function fillWebsiteSettingsForm(settings){
   $("settingHeroButtonUseText").checked=!s.hero_button_image_url;
   renderHeroButtonImagePreview(s.hero_button_image_url);
   updateWebsitePreview();
+}
+function renderCustomerTestimonialsPreview(testimonials){
+  const target=$("previewTestimonialCards");
+  if(!target)return;
+  const items=(Array.isArray(testimonials)?testimonials:[]).filter(item=>item&&item.quote&&item.name).slice(0,3);
+  if(!items.length){
+    target.innerHTML='<span class="preview-testimonial-empty">Add approved customer reviews to preview this section.</span>';
+    return;
+  }
+  target.innerHTML=items.map(item=>
+    '<article class="preview-testimonial-card">' +
+      '<span class="preview-testimonial-quote-mark">“</span>' +
+      '<p>'+esc(item.quote)+'</p>' +
+      '<strong>'+esc(item.name)+'</strong>' +
+      '<span class="preview-testimonial-stars">'+("★".repeat(Math.max(1,Math.min(5,Number(item.rating)||5))))+'</span>' +
+    '</article>'
+  ).join("");
 }
 function renderMenuEditorPreviewProducts(){
   const target=$("previewProducts");
@@ -1073,6 +1214,7 @@ function updateWebsitePreview(){
   $("previewMenuTitle").textContent=s.menu_title;
   $("previewMenuSubtitle").textContent=s.menu_subtitle;
   renderMenuEditorPreviewProducts();
+  renderCustomerTestimonialsPreview(s.customer_testimonials);
   $("previewSwatch1").style.background=s.color_background;
   $("previewSwatch2").style.background=s.color_primary;
   $("previewSwatch3").style.background=s.color_secondary;
