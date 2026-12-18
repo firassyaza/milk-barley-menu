@@ -139,3 +139,15 @@ Use `#menuSection` to take visitors to the menu, or enter a full `https://` URL 
 6. To restore the default phone mockup, select **Remove uploaded image and use the default phone visual**, then save.
 
 The image is stored in the existing public `menu-images` bucket. Only authorised admins can upload it; the public URL is used by the customer website.
+
+
+## 14. Upload custom App Store and Google Play buttons
+
+1. Open Supabase Dashboard → SQL Editor.
+2. Open `supabase/app_download_button_images.sql` in this repository, copy the SQL and run it once. It adds two image URL columns to `website_settings`.
+3. Open Admin → Website Editor → **App download buttons**.
+4. Upload one image for **App Store** and another for **Google Play** (JPG, PNG or WebP, maximum 5 MB each).
+5. Click **Save & publish**. The uploaded artwork becomes a clickable button and keeps the existing official App Store / Google Play destination links.
+6. To restore either default black button, tick that button's **Use the default** option and save.
+
+The images use the existing public `menu-images` Storage bucket. No change to the app store destination URLs is made by uploading artwork.
