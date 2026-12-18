@@ -867,6 +867,67 @@ body.menu-download-only .site-header .primary-nav a.nav-menu-link::after{
   display:none !important;
 }
 
+
+/* Menu products now flow vertically in a normal responsive grid — no horizontal carousel. */
+body.menu-download-only .category-collection-heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-start;
+  gap:16px;
+  margin:22px 0 18px;
+  min-height:0;
+}
+body.menu-download-only .category-collection .all-menu-group-heading{
+  flex:1;
+  min-width:0;
+  margin:0;
+}
+body.menu-download-only .category-collection-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:20px;
+  width:100%;
+  min-width:0;
+  overflow:visible !important;
+  overflow-x:visible !important;
+  overflow-y:visible !important;
+  scroll-snap-type:none !important;
+  scroll-behavior:auto !important;
+  overscroll-behavior:auto !important;
+  padding:0 !important;
+  -webkit-overflow-scrolling:auto;
+  scrollbar-width:auto;
+}
+body.menu-download-only .category-collection-grid::-webkit-scrollbar{
+  display:initial;
+}
+body.menu-download-only .category-collection-grid>.card{
+  flex:none !important;
+  width:100%;
+  min-width:0;
+  scroll-snap-align:none !important;
+}
+body.menu-download-only .category-carousel-controls,
+body.menu-download-only .category-carousel-arrow{
+  display:none !important;
+}
+@media(max-width:800px){
+  body.menu-download-only .category-collection-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+}
+@media(max-width:560px){
+  body.menu-download-only .category-collection-heading{
+    margin:18px 0 14px;
+  }
+  body.menu-download-only .category-collection-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -1330,21 +1391,9 @@ function openAllCollection() {
 }
 function renderCategoryCollection(category, items) {
   const key = String(category || "").trim();
-  const normalizedKey = key.toLowerCase();
-  const previewLimit = ["christmas menu", "premium menu", "mochi menu", "milk menu"].includes(normalizedKey) ? 3 : 6;
-  const expanded = expandedCollections.has(key);
-  const visibleItems = expanded ? items : items.slice(0, previewLimit);
-  const showArrows = visibleItems.length > 3;
-  const toggle = items.length > previewLimit
-    ? '<div class="category-collection-actions"><button type="button" class="view-all-collection-btn" data-collection-toggle="' + escapeHtml(key) + '" aria-expanded="' + (expanded ? "true" : "false") + '">' + (expanded ? "SHOW LESS" : "VIEW ALL COLLECTION") + '</button></div>'
-    : "";
-  const controls = showArrows
-    ? '<div class="category-carousel-controls"><button class="category-carousel-arrow" type="button" data-carousel-category="' + escapeHtml(key) + '" data-carousel-dir="-1" aria-label="Previous ' + escapeHtml(categoryDisplayName(key)) + ' products">&#8592;</button><button class="category-carousel-arrow" type="button" data-carousel-category="' + escapeHtml(key) + '" data-carousel-dir="1" aria-label="Next ' + escapeHtml(categoryDisplayName(key)) + ' products">&#8594;</button></div>'
-    : "";
   return '<section class="category-collection" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
-    '<div class="category-carousel-heading"><h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(key)) + '</h3>' + controls + '</div>' +
-    '<div class="category-collection-grid" data-category-track="' + escapeHtml(key) + '">' + visibleItems.map((item,index) => productCard(item,false,index+1)).join("") + '</div>' +
-    toggle +
+    '<div class="category-collection-heading"><h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(key)) + '</h3></div>' +
+    '<div class="category-collection-grid" data-category-track="' + escapeHtml(key) + '">' + items.map((item,index) => productCard(item,false,index+1)).join("") + '</div>' +
     '</section>';
 }
 
