@@ -691,6 +691,35 @@ body.menu-download-only .site-header .primary-nav a.nav-menu-link::after{
 }
 
 
+
+/* Stronger back/next arrows for product category carousels. */
+.category-carousel-arrow{
+  font-family:Arial,Helvetica,sans-serif;
+  font-weight:900;
+  -webkit-text-stroke:1.15px currentColor;
+  text-shadow:0 0 .4px currentColor;
+  font-size:24px;
+  box-shadow:0 5px 16px rgba(31,27,21,.12);
+}
+.category-carousel-arrow[data-carousel-dir="-1"]{
+  background:#f0ece4;
+  color:#171614;
+}
+.category-carousel-arrow[data-carousel-dir="1"]{
+  background:#171614;
+  color:#fff;
+}
+.category-carousel-arrow:hover{
+  opacity:1;
+  transform:translateY(-2px) scale(1.04);
+}
+@media(max-width:560px){
+  .category-carousel-arrow{
+    font-size:20px;
+    -webkit-text-stroke:1px currentColor;
+  }
+}
+
 /* Navigation typography and active state tuned to the official Milk & Barley reference. */
 .site-header .primary-nav a,
 .site-header .primary-nav a.nav-menu-link{
