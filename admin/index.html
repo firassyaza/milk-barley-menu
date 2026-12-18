@@ -30,6 +30,7 @@
 .product-state-tag.sold-out{background:#f7e8e3;color:#984a37}
 .product-state-tag.hidden-state{background:#eee;color:#777}
 .product-state-tag.scheduled{background:#f7efd9;color:#806127}
+.admin-new-tag{display:inline-flex;align-items:center;margin-left:4px;padding:3px 6px;border-radius:999px;background:#e9eee4;color:#48633d;font:800 8px Inter,Arial,sans-serif;letter-spacing:.06em;vertical-align:middle}
 .product-list-dates{font-size:9px;color:var(--muted);line-height:1.5;margin-top:4px}
 .item-list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid #eee7dc;border-radius:13px;transition:border-color .15s,background .15s,box-shadow .15s}.item.drag-pending{border-color:#b99b69;background:#fbf7ef}.item.is-dragging{opacity:.62;border-style:dashed;background:#fbf7ef;box-shadow:0 8px 22px rgba(80,32,3,.12)}.item-list.saving-order{pointer-events:none;opacity:.72}.drag-handle{width:38px;min-width:38px;align-self:stretch;border:1px solid var(--line);border-radius:9px;background:#faf7f1;color:var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px;cursor:grab;touch-action:none}.drag-handle:active{cursor:grabbing}.drag-grip{font-size:17px;line-height:1}.order-number{font-size:9px;font-weight:800;letter-spacing:.04em;color:#9a7950}.reorder-help{font-size:10px;line-height:1.5;color:var(--muted);margin:-5px 0 12px}.thumb{height:55px;width:60px;flex:0 0 60px;border-radius:9px;background:#eee4d4;overflow:hidden;display:grid;place-items:center;color:#a38b6d;font-family:Georgia,serif}.thumb img{width:100%;height:100%;object-fit:cover}.item-info{flex:1;min-width:0}.item-info strong{display:block;color:var(--brown);font-family:Georgia,serif;font-size:16px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-info span{display:block;color:#8b7968;font-size:10px;margin-top:4px}.actions{display:flex;gap:5px;flex-wrap:wrap}.text-btn{border:1px solid var(--line);background:transparent;color:var(--brown);border-radius:8px;padding:7px 9px;font-size:10px;cursor:pointer}.text-btn.delete{color:#a34b3e;border-color:#e8cbc4}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
@@ -580,6 +581,10 @@
               <input id="itemMustTry" type="checkbox">
               <span><strong>Tart Showcase</strong><small>Show this tart in the moving slider before Our Customer Say.</small></span>
             </label>
+            <label class="product-feature-option" for="itemNewArrival">
+              <input id="itemNewArrival" type="checkbox">
+              <span><strong>New Arrival</strong><small>Show a NEW badge on this product and include it in the New Arrival filter.</small></span>
+            </label>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="saveBtn" class="btn" type="submit">Save menu item</button><button id="cancelBtn" class="btn light" type="button">Clear</button></div>
         </form>
@@ -843,7 +848,7 @@ function renderItems(){
     return '<div class="item" data-id="'+esc(item.id)+'">'+
       '<button class="drag-handle" data-drag-handle type="button" aria-label="Drag '+esc(item.name)+' to reorder" title="Drag to reorder"><span class="drag-grip" aria-hidden="true">⠿</span><span class="order-number">'+String(index+1).padStart(2,"0")+'</span></button>'+
       '<div class="thumb">'+(item.image_url?'<img src="'+esc(item.image_url)+'" alt="">':'M&B')+'</div>'+
-      '<div class="item-info"><strong>'+esc(item.name)+(item.is_bestseller?' <span class="admin-best-tag">BESTSELLER</span>':'')+(item.is_must_try?' <span class="admin-musttry-tag">TART SLIDER</span>':'')+'</strong>'+
+      '<div class="item-info"><strong>'+esc(item.name)+(item.is_bestseller?' <span class="admin-best-tag">BESTSELLER</span>':'')+(item.is_must_try?' <span class="admin-musttry-tag">TART SLIDER</span>':'')+(item.is_new_arrival?' <span class="admin-new-tag">NEW ARRIVAL</span>':'')+'</strong>'+
       '<span>'+esc(item.category)+' · '+money(item.price)+'</span>'+
       '<span class="product-state-tag '+statusClass+'">'+statusLabel+'</span>'+
       (schedule?'<div class="product-list-dates">'+esc(schedule)+'</div>':'')+
@@ -939,7 +944,7 @@ menuList.addEventListener("keydown",event=>{
 function clearForm(){
   $("menuForm").reset();$("itemId").value="";$("currentImage").value="";
   $("itemStatus").value="available";$("itemSeasonalStart").value="";$("itemSeasonalEnd").value="";
-  $("itemBestseller").checked=false;$("itemMustTry").checked=false;
+  $("itemBestseller").checked=false;$("itemMustTry").checked=false;$("itemNewArrival").checked=false;
   $("formTitle").textContent="Add a menu item";$("saveBtn").textContent="Save menu item";message("",false);
 }
 $("cancelBtn").addEventListener("click",clearForm);
@@ -951,7 +956,7 @@ function editItem(id){
   $("itemStatus").value=getProductStatus(item);
   $("itemSeasonalStart").value=item.seasonal_start_date||"";
   $("itemSeasonalEnd").value=item.seasonal_end_date||"";
-  $("itemBestseller").checked=!!item.is_bestseller;$("itemMustTry").checked=!!item.is_must_try;
+  $("itemBestseller").checked=!!item.is_bestseller;$("itemMustTry").checked=!!item.is_must_try;$("itemNewArrival").checked=!!item.is_new_arrival;
   $("formTitle").textContent="Edit menu item";$("saveBtn").textContent="Update menu item";
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -990,6 +995,7 @@ $("menuForm").addEventListener("submit",async e=>{
       seasonal_end_date,
       is_bestseller:$("itemBestseller").checked,
       is_must_try:$("itemMustTry").checked,
+      is_new_arrival:$("itemNewArrival").checked,
       sort_order:existing?.sort_order??(items.reduce((max,item)=>Math.max(max,Number(item.sort_order)||0),0)+10)
     };
     let result;
