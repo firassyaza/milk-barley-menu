@@ -948,6 +948,37 @@ body.menu-download-only #categoryFilters .category{
   white-space:normal;
 }
 
+
+/* Collection preview: 3 products on desktop, 2 on phones, with a vertical expand button. */
+body.menu-download-only .category-collection-grid>.card:nth-child(n+4){
+  display:none !important;
+}
+body.menu-download-only .category-collection.is-expanded .category-collection-grid>.card{
+  display:block !important;
+}
+body.menu-download-only .category-collection-actions{
+  display:flex;
+  justify-content:center;
+  margin:22px 0 8px;
+}
+body.menu-download-only .category-collection[data-count="3"]:not(.is-expanded) .category-collection-actions{
+  display:none;
+}
+body.menu-download-only .category-collection.is-expanded .category-collection-actions{
+  display:flex;
+}
+@media(max-width:560px){
+  body.menu-download-only .category-collection-grid>.card:nth-child(n+3){
+    display:none !important;
+  }
+  body.menu-download-only .category-collection.is-expanded .category-collection-grid>.card{
+    display:block !important;
+  }
+  body.menu-download-only .category-collection[data-count="3"]:not(.is-expanded) .category-collection-actions{
+    display:flex;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -1411,9 +1442,14 @@ function openAllCollection() {
 }
 function renderCategoryCollection(category, items) {
   const key = String(category || "").trim();
-  return '<section class="category-collection" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
+  const expanded = expandedCollections.has(key);
+  const toggle = items.length > 2
+    ? '<div class="category-collection-actions"><button type="button" class="view-all-collection-btn" data-collection-toggle="' + escapeHtml(key) + '" aria-expanded="' + (expanded ? "true" : "false") + '">' + (expanded ? "SHOW LESS" : "VIEW ALL COLLECTION") + '</button></div>'
+    : "";
+  return '<section class="category-collection' + (expanded ? ' is-expanded' : '') + '" data-count="' + items.length + '" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
     '<div class="category-collection-heading"><h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(key)) + '</h3></div>' +
     '<div class="category-collection-grid" data-category-track="' + escapeHtml(key) + '">' + items.map((item,index) => productCard(item,false,index+1)).join("") + '</div>' +
+    toggle +
     '</section>';
 }
 
