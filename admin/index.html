@@ -22,8 +22,19 @@
 .admin-tab{border:1px solid var(--line);background:var(--white);color:var(--brown);border-radius:999px;padding:10px 16px;font-size:11px;font-weight:800;cursor:pointer}
 .admin-tab.active{background:var(--brown);border-color:var(--brown);color:#fff}
 .settings-layout{display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(300px,.95fr);gap:20px;align-items:start}
-.settings-section-title{font-family:Georgia,serif;color:var(--brown);font-size:23px;font-weight:400;margin:4px 0 14px}
-.settings-divider{border:0;border-top:1px solid var(--line);margin:23px 0}
+.settings-intro{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.6}
+.settings-group{margin:0 0 11px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.settings-group>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;color:var(--brown);font-size:13px;font-weight:800}
+.settings-group>summary::-webkit-details-marker{display:none}
+.settings-group>summary:after{content:"+";font-size:19px;font-weight:500;color:#9a8661}
+.settings-group[open]>summary:after{content:"−"}
+.settings-group>summary small{margin-left:auto;color:var(--muted);font-size:10px;font-weight:500;text-align:right}
+.settings-group-body{padding:0 16px 16px;border-top:1px solid #f0ece5}
+.settings-subheading{margin:17px 0 10px;color:var(--brown);font-family:Georgia,serif;font-size:18px;font-weight:400}
+.settings-actions-final{padding-top:5px}
+.settings-help{font-size:10px;color:var(--muted);line-height:1.55}
+.settings-divider{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:560px){.settings-group>summary{align-items:flex-start;flex-wrap:wrap}.settings-group>summary small{order:3;width:100%;margin-left:0;text-align:left}.settings-group-body{padding:0 12px 12px}}
 .colour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .colour-field{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:9px 10px;border-radius:12px;background:#fff;min-width:0}
 .colour-field label{font-size:11px;color:var(--brown);font-weight:700;flex:1;min-width:0}
@@ -85,11 +96,7 @@
 .hero-button-image-preview{margin-top:8px;min-height:42px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:#faf8f4;display:flex;align-items:center;justify-content:flex-start}
 .hero-button-image-preview img{display:block;max-width:240px;max-height:82px;object-fit:contain}
 
-/* This site now serves Menu + Download App only; keep legacy fields in the form for safe settings compatibility, but hide them from the editor. */
-.legacy-homepage-settings,
-.legacy-footer-settings{
-  display:none !important;
-}
+
 
 
 /* Live preview now reflects the customer Menu + Download App experience, not the retired homepage. */
@@ -517,8 +524,8 @@
     <p class="note">Admin accounts are created and authorised by the project owner. There is no public sign-up on this page.</p>
   </section>
   <section id="adminView" class="hidden">
-    <div class="top"><div><div class="eyebrow">Milk & Barley · Staff workspace</div><h1>Manage Menu</h1><div class="sub">Manage products or customise your customer website.</div></div><button id="reloadBtn" class="btn light" type="button">Refresh list</button></div>
-    <div class="admin-tabs"><button id="menuTab" class="admin-tab active" type="button">Menu Management</button><button id="websiteTab" class="admin-tab" type="button">Website Settings</button></div>
+    <div class="top"><div><div class="eyebrow">Milk & Barley · Staff workspace</div><h1>Manage Menu</h1><div class="sub">Products, customer menu and website appearance.</div></div><button id="reloadBtn" class="btn light" type="button">Refresh products</button></div>
+    <div class="admin-tabs"><button id="menuTab" class="admin-tab active" type="button">Products</button><button id="websiteTab" class="admin-tab" type="button">Website Editor</button></div>
     <div id="menuManagementView" class="admin-section">
     <div class="layout">
       <section class="panel">
@@ -534,14 +541,14 @@
           <div class="field"><label for="itemDescription">Description</label><textarea id="itemDescription" maxlength="250" placeholder="Briefly describe this product..."></textarea></div>
           <div class="field"><label for="itemImage">Product photo</label><input id="itemImage" type="file" accept="image/png,image/jpeg,image/webp"><div class="note">JPG, PNG or WebP · Maximum 5 MB. Suggested size: 1200 × 1500 px (4:5) for Milk Menu and Cheese Crunch; 1200 × 900 px (4:3) for other categories.</div></div>
           <label class="check"><input id="itemAvailable" type="checkbox" checked> Show this item on the customer menu</label>
-          <label class="check"><input id="itemBestseller" type="checkbox"> Mark as Bestseller — feature this product on the homepage</label>
+          <label class="check"><input id="itemBestseller" type="checkbox"> Show this product in the Bestseller category</label>
           <label class="check"><input id="itemMustTry" type="checkbox"> Show in Tart Showcase slider (before Our Customer Say)</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="saveBtn" class="btn" type="submit">Save menu item</button><button id="cancelBtn" class="btn light" type="button">Clear</button></div>
         </form>
         <div id="adminMessage" class="message" aria-live="polite"></div>
       </section>
       <section class="panel">
-        <h2>Current menu items</h2><p id="itemCount" class="sub">Loading...</p><p class="reorder-help">Drag the grip to arrange the order. Number 01 appears first on the customer menu. You can also use the arrow keys.</p><div id="itemList" class="item-list"></div>
+        <h2>Product list</h2><p id="itemCount" class="sub">Loading...</p><p class="reorder-help">Drag the grip to arrange the order. Number 01 appears first on the customer menu. You can also use the arrow keys.</p><div id="itemList" class="item-list"></div>
       </section>
     </div>
     </div>
@@ -551,136 +558,122 @@
       <div class="settings-layout">
         <section class="panel">
           <form id="websiteSettingsForm">
-            <div class="legacy-homepage-settings">
-            <h2 class="settings-section-title">Homepage banner slider</h2>
-            <p class="sub">Upload several finished banner artworks. Each image becomes one slide. Customers can move between slides or let them play automatically.</p>
-            <div class="field">
-              <label for="settingHeroImages">Upload banner images</label>
-              <input id="settingHeroImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-              <div class="file-note">JPG, PNG or WebP · Maximum 5 MB per image. Use wide artwork; every slide is displayed in full without cropping.</div>
-            </div>
-            <div id="selectedSlidesNote" class="file-note">No new slides selected.</div>
-            <div id="selectedSlidesPreview" class="selected-slides-preview"></div>
-            <div class="settings-actions"><button id="uploadSlidesBtn" class="btn light" type="button">Upload selected slides</button></div>
-            <div id="slidesMessage" class="message" aria-live="polite"></div>
-            <div class="file-note" style="margin-top:15px">Published slides</div>
-            <div id="uploadedSlidesList" class="uploaded-slides-list"><div class="sub">Loading slides...</div></div>
-            <hr class="settings-divider">
-            <h2 class="settings-section-title">Homepage banner button</h2>
-            <p class="sub">Add a clickable button over the homepage banner slider. The same button appears on every slide.</p>
-            <div class="field"><label for="settingHeroButtonLabel">Button text</label><input id="settingHeroButtonLabel" type="text" maxlength="40" placeholder="View Our Menu"></div>
-            <div class="field"><label for="settingHeroButtonUrl">Button link</label><input id="settingHeroButtonUrl" type="text" maxlength="500" placeholder="#menuSection or https://example.com"></div>
-            <div class="field">
-              <label for="settingHeroButtonImage">Button image (optional)</label>
-              <input id="settingHeroButtonImage" type="file" accept="image/png,image/jpeg,image/webp">
-              <div class="file-note">Upload a designed button image. Transparent PNG is recommended · Suggested size: 500 × 160 px · Maximum 5 MB.</div>
-              <div id="heroButtonImagePreview" class="hero-button-image-preview" aria-live="polite"><span class="file-note">No custom button image uploaded. The text button will be used.</span></div>
-              <label class="check-row"><input id="settingHeroButtonUseText" type="checkbox"> Remove uploaded image and use text button instead</label>
-            </div>
-            <div class="file-note">The image itself becomes clickable and opens the Button link above.</div>
-            <hr class="settings-divider">
-            </div>
-            <h2 class="settings-section-title">Menu section</h2>
-            <div class="field"><label for="settingMenuEyebrow">Small heading</label><input id="settingMenuEyebrow" type="text" maxlength="90"></div>
-            <div class="field"><label for="settingMenuTitle">Menu title</label><input id="settingMenuTitle" type="text" maxlength="80"></div>
-            <div class="field"><label for="settingMenuSubtitle">Menu description</label><input id="settingMenuSubtitle" type="text" maxlength="180"></div>
-            <div class="legacy-footer-settings">            <div class="field"><label for="settingFooterText">Footer tagline</label><input id="settingFooterText" type="text" maxlength="160"></div></div>
-            <div class="legacy-footer-settings">
-            <hr class="settings-divider">
-            <h2 class="settings-section-title">Footer design</h2>
-            <p class="sub">Create a wide footer banner like the reference design. It appears above the brand, store locator and social links at the bottom of the customer website.</p>
-            <div class="field">
-              <label for="settingFooterBanner">Upload footer banner image</label>
-              <input id="settingFooterBanner" type="file" accept="image/jpeg,image/png,image/webp">
-              <div class="file-note">JPG, PNG or WebP · Maximum 5 MB. Recommended size: 1600 × 500 px (wide landscape). The full image will be shown without cropping.</div>
-            </div>
-            <div id="footerBannerPreview" class="footer-banner-admin-preview" aria-live="polite"><span class="file-note">No footer banner uploaded yet.</span></div>
-            </div>
-            <hr class="settings-divider">
-            <h2 class="settings-section-title">Category display names</h2>
-            <p class="sub">Change the names customers see on category buttons and section headings. This does not change the products' saved categories, so you can rename seasonal sections without moving products.</p>
-            <div class="field"><label for="categoryTitleChristmas">Seasonal Menu Display Name</label><input id="categoryTitleChristmas" type="text" maxlength="90" placeholder="e.g. Christmas Menu, Chinese New Year Menu, Raya Menu"></div>
-            <div class="field"><label for="categoryTitleSignature">Signature Tart Menu display name</label><input id="categoryTitleSignature" type="text" maxlength="90"></div>
-            <div class="field"><label for="categoryTitlePremium">Premium Menu display name</label><input id="categoryTitlePremium" type="text" maxlength="90"></div>
-            <div class="field"><label for="categoryTitleMochi">Mochi Menu display name</label><input id="categoryTitleMochi" type="text" maxlength="90"></div>
-            <div class="field"><label for="categoryTitleCheese">Cheese Crunch display name</label><input id="categoryTitleCheese" type="text" maxlength="90"></div>
-            <div class="field"><label for="categoryTitleMilk">Milk Menu display name</label><input id="categoryTitleMilk" type="text" maxlength="90"></div>
-            <div class="file-note">Example: change “Christmas Menu” to “Chinese New Year Menu” for the festive season. Product records remain under their original category.</div>
-            <hr class="settings-divider">
-            <h2 class="settings-section-title">Brand identity</h2>
-            <div class="field"><label for="settingBrandName">Brand name</label><input id="settingBrandName" type="text" maxlength="60"></div>
-            <div class="field"><label for="settingNavTagline">Header tagline</label><input id="settingNavTagline" type="text" maxlength="90"></div>
-            <div class="field"><label for="settingLogoImage">Upload brand logo</label><input id="settingLogoImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="file-note">Transparent PNG or WebP recommended · Maximum 5 MB.</div></div>
-            <div class="field"><label for="settingLogoWidth">Logo width</label><div class="range-row"><input id="settingLogoWidth" type="range" min="80" max="240" step="2"><span id="settingLogoWidthValue" class="range-value">138 px</span></div></div>
-            <hr class="settings-divider">
-            <h2 class="settings-section-title">Download App visual</h2>
-            <p class="sub">Upload a finished image to replace the entire phone mockup. When no image is uploaded, the default phone design will follow the Brand Colours below.</p>
-            <div class="field">
-              <label for="settingAppDownloadVisual">Upload Download App image</label>
-              <input id="settingAppDownloadVisual" type="file" accept="image/jpeg,image/png,image/webp">
-              <div class="file-note">JPG, PNG or WebP · Maximum 5 MB. Recommended: wide landscape artwork, around 1600 × 1000 px.</div>
-              <div id="appDownloadVisualPreview" class="app-download-visual-admin-preview" aria-live="polite"><span class="file-note">No custom image uploaded. The default phone visual will be shown.</span></div>
-              <label class="check-row"><input id="settingAppDownloadVisualUseDefault" type="checkbox"> Remove uploaded image and use the default phone visual</label>
-            </div>
-            <hr class="settings-divider">
-            <h2 class="settings-section-title">App download buttons</h2>
-            <p class="sub">Upload separate image buttons for the App Store and Google Play. Each image remains clickable and opens its existing app store link.</p>
-            <div class="field">
-              <label for="settingAppStoreButtonImage">Upload App Store button image</label>
-              <input id="settingAppStoreButtonImage" type="file" accept="image/jpeg,image/png,image/webp">
-              <div class="file-note">JPG, PNG or WebP · Maximum 5 MB. Use a wide button artwork with a transparent or matching background.</div>
-              <div id="appStoreButtonImagePreview" class="app-button-image-admin-preview" aria-live="polite"><span>Default App Store button</span></div>
-              <label class="check-row"><input id="settingAppStoreButtonUseDefault" type="checkbox"> Use the default App Store button</label>
-            </div>
-            <div class="field">
-              <label for="settingGooglePlayButtonImage">Upload Google Play button image</label>
-              <input id="settingGooglePlayButtonImage" type="file" accept="image/jpeg,image/png,image/webp">
-              <div class="file-note">JPG, PNG or WebP · Maximum 5 MB. Use a wide button artwork with a transparent or matching background.</div>
-              <div id="googlePlayButtonImagePreview" class="app-button-image-admin-preview" aria-live="polite"><span>Default Google Play button</span></div>
-              <label class="check-row"><input id="settingGooglePlayButtonUseDefault" type="checkbox"> Use the default Google Play button</label>
-            </div>
-            <hr class="settings-divider">
-            <h2 class="settings-section-title">Moving brand marquee</h2>
-            <p class="sub">Upload your Milk &amp; Barley logo to repeat across the moving black strip between Menu and Download App.</p>
-            <div class="field">
-              <label for="settingMarqueeLogoImage">Upload marquee logo</label>
-              <input id="settingMarqueeLogoImage" type="file" accept="image/jpeg,image/png,image/webp">
-              <div class="file-note">Transparent PNG or WebP recommended · Maximum 5 MB. A white logo works best on the black strip.</div>
-              <div id="marqueeLogoPreview" class="marquee-logo-admin-preview" aria-live="polite"><span>Milk &amp; Barley text will be used until a logo is uploaded.</span></div>
-              <label class="check-row"><input id="settingMarqueeLogoUseText" type="checkbox"> Use the text wordmark instead of an uploaded logo</label>
-            </div>
-            <hr class="settings-divider">
-            <h2 class="settings-section-title">Our Customer Say</h2>
-            <p class="sub">Add up to 12 genuine customer reviews. Empty reviews will stay hidden on the customer website.</p>
-            <div id="testimonialEditorList" class="testimonial-editor-list"></div>
-            <div class="testimonial-editor-actions">
-              <button id="addTestimonialBtn" class="btn light" type="button">+ Add another review</button>
-              <span id="testimonialEditorCount" class="file-note">0 of 12 reviews added</span>
-            </div>
+            <p class="settings-intro">Update the customer menu, featured reviews, app artwork and brand appearance. Open a section only when you need to edit it.</p>
 
-            <div class="field"><label for="settingFontFamily">Heading font</label><select id="settingFontFamily"><option value="Georgia, serif">Georgia — elegant serif</option><option value="Arial, sans-serif">Arial — clean sans serif</option><option value="Trebuchet MS, sans-serif">Trebuchet — modern</option><option value="Times New Roman, serif">Times New Roman — classic</option></select></div>
-            <div class="field"><label for="settingButtonRadius">Button roundness</label><div class="range-row"><input id="settingButtonRadius" type="range" min="0" max="999" step="1"><span id="settingButtonRadiusValue" class="range-value">999</span></div></div>
-            <hr class="settings-divider">
-            <h2 class="settings-section-title">Brand colours</h2>
-            <div class="colour-grid">
-              <div class="colour-field"><label for="settingColorBackground">Page background</label><div class="colour-control"><input id="settingColorBackground" type="color" aria-label="Choose page background"><input id="settingColorBackgroundHex" class="colour-hex" type="text" value="#F1F1EB" maxlength="7" aria-label="Page background HEX code"></div></div>
-              <div class="colour-field"><label for="settingColorSurface">Card background</label><div class="colour-control"><input id="settingColorSurface" type="color" aria-label="Choose card background"><input id="settingColorSurfaceHex" class="colour-hex" type="text" value="#FFFEFA" maxlength="7" aria-label="Card background HEX code"></div></div>
-              <div class="colour-field"><label for="settingColorPrimary">Primary / button</label><div class="colour-control"><input id="settingColorPrimary" type="color" aria-label="Choose primary colour"><input id="settingColorPrimaryHex" class="colour-hex" type="text" value="#502003" maxlength="7" aria-label="Primary HEX code"></div></div>
-              <div class="colour-field"><label for="settingColorSecondary">Barley</label><div class="colour-control"><input id="settingColorSecondary" type="color" aria-label="Choose barley colour"><input id="settingColorSecondaryHex" class="colour-hex" type="text" value="#E0D5C1" maxlength="7" aria-label="Barley HEX code"></div></div>
-              <div class="colour-field"><label for="settingColorAccent">Gold / accent</label><div class="colour-control"><input id="settingColorAccent" type="color" aria-label="Choose accent colour"><input id="settingColorAccentHex" class="colour-hex" type="text" value="#E8CD88" maxlength="7" aria-label="Accent HEX code"></div></div>
-              <div class="colour-field"><label for="settingColorText">Main text</label><div class="colour-control"><input id="settingColorText" type="color" aria-label="Choose main text colour"><input id="settingColorTextHex" class="colour-hex" type="text" value="#2E1B12" maxlength="7" aria-label="Main text HEX code"></div></div>
-              <div class="colour-field"><label for="settingColorMuted">Secondary text</label><div class="colour-control"><input id="settingColorMuted" type="color" aria-label="Choose secondary text colour"><input id="settingColorMutedHex" class="colour-hex" type="text" value="#806D5E" maxlength="7" aria-label="Secondary text HEX code"></div></div>
+            <details class="settings-group" open>
+              <summary><span>Menu content</span><small>Headings and category names</small></summary>
+              <div class="settings-group-body">
+                <h3 class="settings-subheading">Menu section</h3>
+                <div class="field"><label for="settingMenuEyebrow">Small heading</label><input id="settingMenuEyebrow" type="text" maxlength="90"></div>
+                <div class="field"><label for="settingMenuTitle">Menu title</label><input id="settingMenuTitle" type="text" maxlength="80"></div>
+                <div class="field"><label for="settingMenuSubtitle">Menu description</label><input id="settingMenuSubtitle" type="text" maxlength="180"></div>
+                <hr class="settings-divider">
+                <h3 class="settings-subheading">Category display names</h3>
+                <p class="sub">Rename the labels customers see without changing the products' saved categories.</p>
+                <div class="field"><label for="categoryTitleChristmas">Seasonal menu</label><input id="categoryTitleChristmas" type="text" maxlength="90" placeholder="e.g. Christmas Menu, Chinese New Year Menu, Raya Menu"></div>
+                <div class="field"><label for="categoryTitleSignature">Signature Tart Menu</label><input id="categoryTitleSignature" type="text" maxlength="90"></div>
+                <div class="field"><label for="categoryTitlePremium">Premium Menu</label><input id="categoryTitlePremium" type="text" maxlength="90"></div>
+                <div class="field"><label for="categoryTitleMochi">Mochi Menu</label><input id="categoryTitleMochi" type="text" maxlength="90"></div>
+                <div class="field"><label for="categoryTitleCheese">Cheese Crunch</label><input id="categoryTitleCheese" type="text" maxlength="90"></div>
+                <div class="field"><label for="categoryTitleMilk">Milk Menu</label><input id="categoryTitleMilk" type="text" maxlength="90"></div>
+              </div>
+            </details>
+
+            <details class="settings-group">
+              <summary><span>Brand logo & moving strip</span><small>Logo and marquee artwork</small></summary>
+              <div class="settings-group-body">
+                <h3 class="settings-subheading">Website logo</h3>
+                <div class="field"><label for="settingLogoImage">Upload brand logo</label><input id="settingLogoImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="file-note">Transparent PNG or WebP recommended · Maximum 5 MB.</div></div>
+                <div class="field"><label for="settingLogoWidth">Logo width</label><div class="range-row"><input id="settingLogoWidth" type="range" min="80" max="240" step="2"><span id="settingLogoWidthValue" class="range-value">138 px</span></div></div>
+                <hr class="settings-divider">
+                <h3 class="settings-subheading">Moving brand marquee</h3>
+                <p class="sub">Upload the white Milk &amp; Barley logo used on the moving black strip.</p>
+                <div class="field">
+                  <label for="settingMarqueeLogoImage">Upload marquee logo</label>
+                  <input id="settingMarqueeLogoImage" type="file" accept="image/jpeg,image/png,image/webp">
+                  <div class="file-note">Transparent PNG or WebP recommended · Maximum 5 MB.</div>
+                  <div id="marqueeLogoPreview" class="marquee-logo-admin-preview" aria-live="polite"><span>Milk &amp; Barley text will be used until a logo is uploaded.</span></div>
+                  <label class="check-row"><input id="settingMarqueeLogoUseText" type="checkbox"> Use text instead of an uploaded logo</label>
+                </div>
+              </div>
+            </details>
+
+            <details class="settings-group">
+              <summary><span>Download App</span><small>Phone artwork and store buttons</small></summary>
+              <div class="settings-group-body">
+                <h3 class="settings-subheading">Phone visual</h3>
+                <p class="sub">Upload a finished image to replace the default phone mockup.</p>
+                <div class="field">
+                  <label for="settingAppDownloadVisual">Upload Download App image</label>
+                  <input id="settingAppDownloadVisual" type="file" accept="image/jpeg,image/png,image/webp">
+                  <div class="file-note">JPG, PNG or WebP · Maximum 5 MB. Recommended: 1600 × 1000 px.</div>
+                  <div id="appDownloadVisualPreview" class="app-download-visual-admin-preview" aria-live="polite"><span class="file-note">Default phone mockup will be shown.</span></div>
+                  <label class="check-row"><input id="settingAppDownloadVisualUseDefault" type="checkbox"> Use the default phone mockup</label>
+                </div>
+                <hr class="settings-divider">
+                <h3 class="settings-subheading">App Store button</h3>
+                <div class="field">
+                  <label for="settingAppStoreButtonImage">Upload App Store button image</label>
+                  <input id="settingAppStoreButtonImage" type="file" accept="image/jpeg,image/png,image/webp">
+                  <div class="file-note">JPG, PNG or WebP · Maximum 5 MB.</div>
+                  <div id="appStoreButtonImagePreview" class="app-button-image-admin-preview" aria-live="polite"><span>Default App Store button</span></div>
+                  <label class="check-row"><input id="settingAppStoreButtonUseDefault" type="checkbox"> Use the default App Store button</label>
+                </div>
+                <h3 class="settings-subheading">Google Play button</h3>
+                <div class="field">
+                  <label for="settingGooglePlayButtonImage">Upload Google Play button image</label>
+                  <input id="settingGooglePlayButtonImage" type="file" accept="image/jpeg,image/png,image/webp">
+                  <div class="file-note">JPG, PNG or WebP · Maximum 5 MB.</div>
+                  <div id="googlePlayButtonImagePreview" class="app-button-image-admin-preview" aria-live="polite"><span>Default Google Play button</span></div>
+                  <label class="check-row"><input id="settingGooglePlayButtonUseDefault" type="checkbox"> Use the default Google Play button</label>
+                </div>
+              </div>
+            </details>
+
+            <details class="settings-group">
+              <summary><span>Our Customer Say</span><small>Manage customer testimonials</small></summary>
+              <div class="settings-group-body">
+                <p class="sub">Add up to 12 genuine customer reviews. Empty entries stay hidden on the website.</p>
+                <div id="testimonialEditorList" class="testimonial-editor-list"></div>
+                <div class="testimonial-editor-actions">
+                  <button id="addTestimonialBtn" class="btn light" type="button">+ Add another review</button>
+                  <span id="testimonialEditorCount" class="file-note">0 of 12 reviews added</span>
+                </div>
+              </div>
+            </details>
+
+            <details class="settings-group" open>
+              <summary><span>Appearance</span><small>Fonts, button shape and brand colours</small></summary>
+              <div class="settings-group-body">
+                <div class="field"><label for="settingFontFamily">Heading font</label><select id="settingFontFamily"><option value="Georgia, serif">Georgia — elegant serif</option><option value="Arial, sans-serif">Arial — clean sans serif</option><option value="Trebuchet MS, sans-serif">Trebuchet — modern</option><option value="Times New Roman, serif">Times New Roman — classic</option></select></div>
+                <div class="field"><label for="settingButtonRadius">Button roundness</label><div class="range-row"><input id="settingButtonRadius" type="range" min="0" max="999" step="1"><span id="settingButtonRadiusValue" class="range-value">999</span></div></div>
+                <hr class="settings-divider">
+                <h3 class="settings-subheading">Brand colours</h3>
+                <div class="colour-grid">
+                  <div class="colour-field"><label for="settingColorBackground">Page background</label><div class="colour-control"><input id="settingColorBackground" type="color" aria-label="Choose page background"><input id="settingColorBackgroundHex" class="colour-hex" type="text" value="#F1F1EB" maxlength="7" aria-label="Page background HEX code"></div></div>
+                  <div class="colour-field"><label for="settingColorSurface">Card background</label><div class="colour-control"><input id="settingColorSurface" type="color" aria-label="Choose card background"><input id="settingColorSurfaceHex" class="colour-hex" type="text" value="#FFFEFA" maxlength="7" aria-label="Card background HEX code"></div></div>
+                  <div class="colour-field"><label for="settingColorPrimary">Primary / button</label><div class="colour-control"><input id="settingColorPrimary" type="color" aria-label="Choose primary colour"><input id="settingColorPrimaryHex" class="colour-hex" type="text" value="#502003" maxlength="7" aria-label="Primary HEX code"></div></div>
+                  <div class="colour-field"><label for="settingColorSecondary">Barley</label><div class="colour-control"><input id="settingColorSecondary" type="color" aria-label="Choose barley colour"><input id="settingColorSecondaryHex" class="colour-hex" type="text" value="#E0D5C1" maxlength="7" aria-label="Barley HEX code"></div></div>
+                  <div class="colour-field"><label for="settingColorAccent">Gold / accent</label><div class="colour-control"><input id="settingColorAccent" type="color" aria-label="Choose accent colour"><input id="settingColorAccentHex" class="colour-hex" type="text" value="#E8CD88" maxlength="7" aria-label="Accent HEX code"></div></div>
+                  <div class="colour-field"><label for="settingColorText">Main text</label><div class="colour-control"><input id="settingColorText" type="color" aria-label="Choose main text colour"><input id="settingColorTextHex" class="colour-hex" type="text" value="#2E1B12" maxlength="7" aria-label="Main text HEX code"></div></div>
+                  <div class="colour-field"><label for="settingColorMuted">Secondary text</label><div class="colour-control"><input id="settingColorMuted" type="color" aria-label="Choose secondary text colour"><input id="settingColorMutedHex" class="colour-hex" type="text" value="#806D5E" maxlength="7" aria-label="Secondary text HEX code"></div></div>
+                </div>
+              </div>
+            </details>
+
+            <div class="settings-actions settings-actions-final">
+              <button id="saveWebsiteSettingsBtn" class="btn" type="submit">Save &amp; publish</button>
+              <button id="resetWebsitePreviewBtn" class="btn light" type="button">Reset preview</button>
             </div>
-            <div class="settings-actions"><button id="saveWebsiteSettingsBtn" class="btn" type="submit">Save & publish</button><button id="resetWebsitePreviewBtn" class="btn light" type="button">Reset preview</button></div>
             <div id="settingsMessage" class="message" aria-live="polite"></div>
-            <p class="settings-help">Saved settings are shared with every customer. Changes appear after the customer page is refreshed.</p>
+            <p class="settings-help">Changes are shared with every customer after they refresh the website.</p>
           </form>
         </section>
         <section class="panel">
           <h2>Live preview</h2>
           <p class="sub">Preview the customer-facing Menu page and Download App section.</p>
           <div id="sitePreview" class="site-preview menu-page-preview">
-            <div class="preview-nav"><img id="previewLogo" class="preview-logo" alt="Brand logo"><span class="preview-nav-note">MENU&nbsp;&nbsp; · &nbsp;&nbsp;DOWNLOAD APP</span><span id="previewNavTagline" class="hidden" aria-hidden="true"></span></div>
+            <div class="preview-nav"><img id="previewLogo" class="preview-logo" alt="Brand logo"><span class="preview-nav-note">MENU&nbsp;&nbsp; · &nbsp;&nbsp;DOWNLOAD APP</span></div>
             <div class="preview-menu">
               <div id="previewMenuEyebrow" class="preview-eyebrow"></div>
               <h3 id="previewMenuTitle"></h3>
@@ -720,11 +713,6 @@
                 </div>
               </div>
               <div class="preview-swatches"><span id="previewSwatch1"></span><span id="previewSwatch2"></span><span id="previewSwatch3"></span><span id="previewSwatch4"></span></div>
-            </div>
-            <div id="previewBannerWrap" class="preview-banner-wrap hidden" aria-hidden="true">
-              <div id="previewBannerGallery" class="preview-banner-gallery">
-                <div class="preview-banner-placeholder">Homepage banners are not used on the Menu page.</div>
-              </div>
             </div>
           </div>
         </section>
@@ -927,20 +915,14 @@ async function deleteItem(id){
 
 let websiteSettings = null;
 let previewLogoObjectUrl = null;
-let previewHeroObjectUrl = null;
 let appDownloadVisualObjectUrl = null;
 let marqueeLogoObjectUrl = null;
 let appStoreButtonObjectUrl = null;
 let googlePlayButtonObjectUrl = null;
-let homepageSlides = [];
-let selectedSlideObjectUrls = [];
 const websiteDefaults = {
-  brand_name:"Milk & Barley",nav_tagline:"Fresh Never Overnight",logo_url:null,
-  hero_eyebrow:"A little moment of delight",
-  hero_title:"Made fresh.\nMade to delight.",
-  hero_description:"Discover our selection of freshly prepared tarts and milk. Explore the menu and find your next favourite treat.",
-  hero_image_url:null,hero_stamp:"FRESH\nNEVER\nOVERNIGHT",
-  menu_eyebrow:"Explore our selection",menu_title:"Our Menu",
+  logo_url:null,
+  menu_eyebrow:"Explore our selection",
+  menu_title:"Our Menu",
   menu_subtitle:"A fresh little something for every day.",
   category_titles:{
     "Christmas Menu":"Christmas Menu",
@@ -950,11 +932,21 @@ const websiteDefaults = {
     "Cheese Crunch":"Cheese Crunch",
     "Milk Menu":"Milk Menu"
   },
-  footer_text:"FRESH NEVER OVERNIGHT · MADE WITH CARE",footer_banner_url:null,cta_label:"Explore Menu",
-  hero_button_label:"View Our Menu",hero_button_url:"#menuSection",hero_button_image_url:null,
-  color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
-  color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",
-  color_muted:"#806d5e",font_family:"Georgia, serif",app_download_image_url:null,app_store_button_image_url:null,google_play_button_image_url:null,marquee_logo_url:null,customer_testimonials:[],logo_width:138,button_radius:999
+  color_background:"#f1f1eb",
+  color_surface:"#fffefa",
+  color_primary:"#502003",
+  color_secondary:"#e0d5c1",
+  color_accent:"#e8cd88",
+  color_text:"#2e1b12",
+  color_muted:"#806d5e",
+  font_family:"Georgia, serif",
+  app_download_image_url:null,
+  app_store_button_image_url:null,
+  google_play_button_image_url:null,
+  marquee_logo_url:null,
+  customer_testimonials:[],
+  logo_width:138,
+  button_radius:999
 };
 function settingsMessage(text,isError){
   $("settingsMessage").textContent=text||"";
@@ -1078,12 +1070,9 @@ function bindBrandColourControls(){
 }
 function readWebsiteSettingsForm(){
   return {
-    brand_name:$("settingBrandName").value.trim(),nav_tagline:$("settingNavTagline").value.trim(),
     menu_eyebrow:$("settingMenuEyebrow").value.trim(),
     menu_title:$("settingMenuTitle").value.trim(),
     menu_subtitle:$("settingMenuSubtitle").value.trim(),
-    hero_button_label:$("settingHeroButtonLabel").value.trim(),
-    hero_button_url:$("settingHeroButtonUrl").value.trim() || "#menuSection",
     category_titles:{
       "Christmas Menu":$("categoryTitleChristmas").value.trim() || "Christmas Menu",
       "Signature Tart Menu":$("categoryTitleSignature").value.trim() || "Signature Tart Menu",
@@ -1093,7 +1082,6 @@ function readWebsiteSettingsForm(){
       "Milk Menu":$("categoryTitleMilk").value.trim() || "Milk Menu"
     },
     customer_testimonials:readCustomerTestimonialsForm(),
-    footer_text:$("settingFooterText").value.trim(),
     color_background:$("settingColorBackground").value,
     color_surface:$("settingColorSurface").value,
     color_primary:$("settingColorPrimary").value,
@@ -1106,50 +1094,18 @@ function readWebsiteSettingsForm(){
     button_radius:Number($("settingButtonRadius").value)
   };
 }
-function renderHeroButtonImagePreview(url){
-  const target=$("heroButtonImagePreview");
-  target.innerHTML="";
-  if(!url){
-    const note=document.createElement("span");
-    note.className="file-note";
-    note.textContent="No custom button image uploaded. The text button will be used.";
-    target.append(note);
-    return;
-  }
-  const img=document.createElement("img");
-  img.src=url;
-  img.alt="Homepage banner button preview";
-  target.append(img);
-}
-function renderFooterBannerPreview(url){
-  const target=$("footerBannerPreview");
-  target.innerHTML="";
-  if(!url){
-    const note=document.createElement("span");
-    note.className="file-note";
-    note.textContent="No footer banner uploaded yet.";
-    target.append(note);
-    return;
-  }
-  const img=document.createElement("img");
-  img.src=url;
-  img.alt="Current footer banner";
-  target.append(img);
-}
 function fillWebsiteSettingsForm(settings){
   const s={...websiteDefaults,...(settings||{})};
   const values={
-    settingBrandName:s.brand_name,settingNavTagline:s.nav_tagline,settingMenuEyebrow:s.menu_eyebrow,
+    settingMenuEyebrow:s.menu_eyebrow,
     settingMenuTitle:s.menu_title,settingMenuSubtitle:s.menu_subtitle,
-    settingHeroButtonLabel:s.hero_button_label || "View Our Menu",
-    settingHeroButtonUrl:s.hero_button_url || "#menuSection",
     categoryTitleChristmas:s.category_titles?.["Christmas Menu"] || "Christmas Menu",
     categoryTitleSignature:s.category_titles?.["Signature Tart Menu"] || "Signature Tart Menu",
     categoryTitlePremium:s.category_titles?.["Premium Menu"] || "Premium Menu",
     categoryTitleMochi:s.category_titles?.["Mochi Menu"] || "Mochi Menu",
     categoryTitleCheese:s.category_titles?.["Cheese Crunch"] || "Cheese Crunch",
     categoryTitleMilk:s.category_titles?.["Milk Menu"] || "Milk Menu",
-    settingFooterText:s.footer_text,settingColorBackground:s.color_background,
+    settingColorBackground:s.color_background,
     settingColorSurface:s.color_surface,settingColorPrimary:s.color_primary,
     settingColorSecondary:s.color_secondary,settingColorAccent:s.color_accent,
     settingColorText:s.color_text,settingColorMuted:s.color_muted,
@@ -1159,8 +1115,6 @@ function fillWebsiteSettingsForm(settings){
   Object.entries(values).forEach(([id,value])=>{$(id).value=value;});
   syncBrandColourHexValues();
   renderTestimonialEditor(Array.isArray(s.customer_testimonials)?s.customer_testimonials:[]);
-  $("settingHeroImages").value="";
-  renderSelectedSlidePreviews();
   $("settingAppDownloadVisual").value="";
   $("settingAppDownloadVisualUseDefault").checked=!s.app_download_image_url;
   renderAppDownloadVisualPreview(s.app_download_image_url);
@@ -1174,11 +1128,6 @@ function fillWebsiteSettingsForm(settings){
   $("settingMarqueeLogoUseText").checked=!s.marquee_logo_url;
   renderMarqueeLogoPreview(s.marquee_logo_url);
   $("settingLogoImage").value="";
-  $("settingFooterBanner").value="";
-  renderFooterBannerPreview(s.footer_banner_url);
-  $("settingHeroButtonImage").value="";
-  $("settingHeroButtonUseText").checked=!s.hero_button_image_url;
-  renderHeroButtonImagePreview(s.hero_button_image_url);
   updateWebsitePreview();
 }
 function renderCustomerTestimonialsPreview(testimonials){
@@ -1325,8 +1274,6 @@ function updateWebsitePreview(){
   preview.style.setProperty("--p-accent",s.color_accent);
   preview.style.setProperty("--p-font",s.font_family);
   preview.style.setProperty("--p-button-radius",s.button_radius+"px");
-  const previewNavTagline=$("previewNavTagline");
-  if(previewNavTagline) previewNavTagline.textContent=s.nav_tagline;
   $("previewMenuEyebrow").textContent=s.menu_eyebrow;
   $("previewMenuTitle").textContent=s.menu_title;
   $("previewMenuSubtitle").textContent=s.menu_subtitle;
@@ -1345,7 +1292,6 @@ function updateWebsitePreview(){
   const currentLogo=document.querySelector(".logo").src;
   $("previewLogo").src=logoFile?previewLogoObjectUrl:(websiteSettings?.logo_url||currentLogo);
   $("previewLogo").style.width=Number(s.logo_width)+"px";
-  renderSelectedSlidePreviews();
   $("settingLogoWidthValue").textContent=s.logo_width+" px";
   $("settingButtonRadiusValue").textContent=s.button_radius;
 }
@@ -1360,7 +1306,6 @@ async function loadWebsiteSettings(){
   }
   websiteSettings=data||null;
   fillWebsiteSettingsForm(websiteSettings||websiteDefaults);
-  await loadHomepageSlides();
   settingsMessage(data?"Published website settings loaded.":"Run the Website Editor SQL migration to enable publishing.",!data);
 }
 async function uploadBrandAsset(file,kind){
@@ -1385,8 +1330,6 @@ async function saveWebsiteSettings(event){
   try{
     const logoFile=$("settingLogoImage").files[0];
     const logo_url=logoFile?await uploadBrandAsset(logoFile,"brand-logo"):(websiteSettings.logo_url||null);
-    const footerBannerFile=$("settingFooterBanner").files[0];
-    const footer_banner_url=footerBannerFile?await uploadBrandAsset(footerBannerFile,"footer-banner"):(websiteSettings.footer_banner_url||null);
     const appDownloadVisualFile=$("settingAppDownloadVisual").files[0];
     let app_download_image_url=websiteSettings.app_download_image_url||null;
     if(appDownloadVisualFile){
@@ -1415,134 +1358,19 @@ async function saveWebsiteSettings(event){
     }else if($("settingMarqueeLogoUseText").checked){
       marquee_logo_url=null;
     }
-    const heroButtonImageFile=$("settingHeroButtonImage").files[0];
-    let hero_button_image_url=websiteSettings.hero_button_image_url||null;
-    if(heroButtonImageFile){
-      hero_button_image_url=await uploadBrandAsset(heroButtonImageFile,"homepage-button");
-    }else if($("settingHeroButtonUseText").checked){
-      hero_button_image_url=null;
-    }
-    const payload={...readWebsiteSettingsForm(),logo_url,footer_banner_url,hero_button_image_url,app_download_image_url,app_store_button_image_url,google_play_button_image_url,marquee_logo_url};
+    const payload={...readWebsiteSettingsForm(),logo_url,app_download_image_url,app_store_button_image_url,google_play_button_image_url,marquee_logo_url};
     const {error}=await supabase.from("website_settings").update(payload).eq("id",1);
     if(error)throw error;
     const {data,error:reloadError}=await supabase.from("website_settings").select("*").eq("id",1).single();
     if(reloadError)throw reloadError;
     websiteSettings=data;
     fillWebsiteSettingsForm(websiteSettings);
-    await loadHomepageSlides();
-    settingsMessage("Brand settings published. Banner slides are managed separately above.",false);
+    settingsMessage("Website settings published successfully.",false);
   }catch(error){
     settingsMessage(error.message||"Could not publish website settings.",true);
   }finally{
     button.disabled=false;
   }
-}
-
-function renderSelectedSlidePreviews(){
-  const files=[...($("settingHeroImages")?.files||[])];
-  selectedSlideObjectUrls.forEach(url=>URL.revokeObjectURL(url));
-  selectedSlideObjectUrls=[];
-  $("selectedSlidesPreview").innerHTML="";
-  $("selectedSlidesNote").textContent=files.length
-    ? files.length+" new banner image(s) selected."
-    : "No new slides selected.";
-  files.forEach((file,index)=>{
-    const url=URL.createObjectURL(file);
-    selectedSlideObjectUrls.push(url);
-    const card=document.createElement("div");
-    card.className="preview-slide-card";
-    const img=document.createElement("img");
-    img.src=url;img.alt="Selected banner slide "+(index+1);
-    const caption=document.createElement("span");
-    caption.textContent="New slide "+(index+1);
-    card.append(img,caption);
-    $("selectedSlidesPreview").append(card);
-  });
-  renderBannerPreviewGallery();
-}
-function renderBannerPreviewGallery(){
-  const gallery=$("previewBannerGallery");
-  gallery.innerHTML="";
-  const items=[
-    ...homepageSlides.map((slide,index)=>({url:slide.image_url,label:"Published slide "+(index+1)})),
-    ...[...($("settingHeroImages")?.files||[])].map((file,index)=>({url:selectedSlideObjectUrls[index],label:"New slide "+(index+1)}))
-  ];
-  if(!items.length){
-    const placeholder=document.createElement("div");
-    placeholder.className="preview-banner-placeholder";
-    placeholder.textContent="Upload one or more homepage banner images to preview the slider.";
-    gallery.append(placeholder);
-    return;
-  }
-  items.forEach(item=>{
-    const card=document.createElement("div");
-    card.className="preview-slide-card";
-    const img=document.createElement("img");img.src=item.url;img.alt=item.label;
-    const caption=document.createElement("span");caption.textContent=item.label;
-    card.append(img,caption);gallery.append(card);
-  });
-}
-async function loadHomepageSlides(){
-  const {data,error}=await supabase.from("homepage_slides")
-    .select("id,image_url,sort_order,is_active,created_at")
-    .order("sort_order",{ascending:true}).order("created_at",{ascending:true});
-  if(error){
-    homepageSlides=[];
-    $("uploadedSlidesList").innerHTML='<div class="sub">Run supabase/homepage_slides.sql in Supabase SQL Editor to enable the banner slider. '+esc(error.message)+'</div>';
-    renderBannerPreviewGallery();
-    return;
-  }
-  homepageSlides=data||[];
-  $("uploadedSlidesList").innerHTML="";
-  if(!homepageSlides.length){
-    $("uploadedSlidesList").innerHTML='<div class="sub">No banner slides uploaded yet.</div>';
-  }else{
-    homepageSlides.forEach((slide,index)=>{
-      const row=document.createElement("div");row.className="uploaded-slide-row";
-      const img=document.createElement("img");img.className="uploaded-slide-thumb";img.src=slide.image_url;img.alt="Banner slide "+(index+1);
-      const info=document.createElement("div");info.className="uploaded-slide-info";
-      const name=document.createElement("strong");name.textContent="Slide "+(index+1);
-      const status=document.createElement("span");status.textContent=slide.is_active?"Visible to customers":"Hidden from customers";
-      info.append(name,status);
-      const remove=document.createElement("button");remove.type="button";remove.className="remove-slide-btn";remove.textContent="Remove";
-      remove.addEventListener("click",()=>deleteHomepageSlide(slide));
-      row.append(img,info,remove);$("uploadedSlidesList").append(row);
-    });
-  }
-  renderBannerPreviewGallery();
-}
-async function uploadSelectedHomepageSlides(){
-  const files=[...$("settingHeroImages").files];
-  if(!files.length){$("slidesMessage").textContent="Choose one or more images first.";return;}
-  if(!websiteSettings||!websiteSettings.id){
-    $("slidesMessage").textContent="Website settings database is not ready. Run website_settings.sql first.";return;
-  }
-  const button=$("uploadSlidesBtn");button.disabled=true;
-  $("slidesMessage").textContent="Uploading "+files.length+" banner image(s)...";
-  try{
-    const uploaded=[];
-    let nextOrder=homepageSlides.reduce((max,slide)=>Math.max(max,Number(slide.sort_order)||0),-1)+1;
-    for(const file of files){
-      const image_url=await uploadBrandAsset(file,"homepage-slide");
-      uploaded.push({image_url,sort_order:nextOrder++,is_active:true});
-    }
-    const {error}=await supabase.from("homepage_slides").insert(uploaded);
-    if(error)throw error;
-    $("settingHeroImages").value="";
-    renderSelectedSlidePreviews();
-    await loadHomepageSlides();
-    $("slidesMessage").textContent=uploaded.length+" banner slide(s) published successfully.";
-  }catch(error){
-    $("slidesMessage").textContent=error.message||"Could not upload banner slides.";
-  }finally{button.disabled=false;}
-}
-async function deleteHomepageSlide(slide){
-  if(!confirm("Remove this homepage banner slide?"))return;
-  $("slidesMessage").textContent="Removing slide...";
-  const {error}=await supabase.from("homepage_slides").delete().eq("id",slide.id);
-  if(error){$("slidesMessage").textContent=error.message;return;}
-  await loadHomepageSlides();
-  $("slidesMessage").textContent="Banner slide removed.";
 }
 
 function showAdminSection(section){
@@ -1627,31 +1455,6 @@ $("settingMarqueeLogoUseText").addEventListener("change",()=>{
     renderMarqueeLogoPreview(websiteSettings.marquee_logo_url);
   }
 });
-$("settingHeroImages").addEventListener("change",renderSelectedSlidePreviews);
-$("settingFooterBanner").addEventListener("change",()=>{
-  const file=$("settingFooterBanner").files[0];
-  if(!file){renderFooterBannerPreview(websiteSettings?.footer_banner_url||null);return;}
-  const previewUrl=URL.createObjectURL(file);
-  renderFooterBannerPreview(previewUrl);
-});
-$("settingHeroButtonImage").addEventListener("change",()=>{
-  const file=$("settingHeroButtonImage").files[0];
-  if(!file){
-    renderHeroButtonImagePreview(websiteSettings?.hero_button_image_url||null);
-    return;
-  }
-  $("settingHeroButtonUseText").checked=false;
-  renderHeroButtonImagePreview(URL.createObjectURL(file));
-});
-$("settingHeroButtonUseText").addEventListener("change",()=>{
-  if($("settingHeroButtonUseText").checked){
-    $("settingHeroButtonImage").value="";
-    renderHeroButtonImagePreview(null);
-  }else if(websiteSettings?.hero_button_image_url){
-    renderHeroButtonImagePreview(websiteSettings.hero_button_image_url);
-  }
-});
-$("uploadSlidesBtn").addEventListener("click",uploadSelectedHomepageSlides);
 $("websiteSettingsForm").querySelectorAll("input,textarea,select").forEach(field=>{
   field.addEventListener("input",updateWebsitePreview);
   field.addEventListener("change",updateWebsitePreview);
