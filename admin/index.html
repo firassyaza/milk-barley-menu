@@ -797,12 +797,17 @@ function getProductStatus(item){
   return item.availability_status || (item.available===false?"hidden":"available");
 }
 function getSeasonalScheduleLabel(item){
-  const start=item.seasonal_start_date||"";
-  const end=item.seasonal_end_date||"";
+  const start=String(item.seasonal_start_date||"").slice(0,10);
+  const end=String(item.seasonal_end_date||"").slice(0,10);
   if(!start&&!end)return "";
-  if(start&&end)return "Season: "+start+" → "+end;
-  if(start)return "Starts: "+start;
-  return "Until: "+end;
+  const parts=new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Asia/Kuala_Lumpur",year:"numeric",month:"2-digit",day:"2-digit"
+  }).formatToParts(new Date());
+  const dateParts=Object.fromEntries(parts.filter(part=>part.type!=="literal").map(part=>[part.type,part.value]));
+  const today=dateParts.year+"-"+dateParts.month+"-"+dateParts.day;
+  if(start&&today<start)return "Scheduled · Starts "+start+(end?" · Ends "+end:"");
+  if(end&&today>end)return "Schedule ended · "+end;
+  return "Seasonal · "+(start||"Any start")+" → "+(end||"No end date");
 }
 function renderItems(){
   if(!items.length){$("itemList").innerHTML='<div class="sub">No menu items yet. Add your first product using the form.</div>';return;}
