@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f1f1eb"><title>Milk & Barley | Admin</title>
 <style>
-:root{--cream:#f1f1eb;--barley:#e0d5c1;--gold:#e8cd88;--brown:#502003;--ink:#2e1b12;--muted:#806d5e;--line:#e8dfd2;--white:#fffefa;--shadow:0 18px 45px rgba(80,32,3,.07)}
+:root{--cream:#ffffff;--barley:#f5f5f3;--gold:#d8d8d5;--brown:#000000;--ink:#111111;--muted:#777777;--line:#e5e5e5;--white:#ffffff;--shadow:0 18px 45px rgba(0,0,0,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,textarea{font:inherit}
 .header{background:rgba(241,241,235,.95);border-bottom:1px solid var(--line)}.nav{max-width:1180px;margin:auto;padding:9px 26px;min-height:82px;display:flex;justify-content:space-between;align-items:center;gap:15px}.logo{width:125px;max-height:84px;object-fit:contain}.nav-right{display:flex;gap:10px;align-items:center}.nav-label{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
 .btn{border:1px solid var(--brown);background:var(--brown);color:white;padding:11px 17px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer}.btn.light{background:transparent;color:var(--brown)}.btn.danger{border-color:#a34b3e;background:#a34b3e}
@@ -523,6 +523,17 @@
 .testimonial-remove-btn{padding:7px 11px;font-size:11px}
 .testimonial-editor-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 4px}
 
+
+.theme-preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.theme-preset-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s}
+.theme-preset-card:hover{border-color:#999;transform:translateY(-1px)}
+.theme-preset-card[aria-pressed="true"]{border:2px solid var(--brown);padding:11px;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.theme-preset-card strong{font-size:11px;line-height:1.35;color:var(--ink)}
+.theme-preset-card small{font-size:10px;line-height:1.4;color:var(--muted)}
+.theme-preset-swatches{display:flex;width:100%;height:25px;gap:4px}
+.theme-preset-swatches i{display:block;flex:1;border:1px solid rgba(0,0,0,.08);border-radius:5px}
+.theme-preset-card:focus-visible{outline:3px solid #999;outline-offset:2px}
+@media(max-width:560px){.theme-preset-grid{grid-template-columns:1fr}.theme-preset-card{display:grid;grid-template-columns:100px 1fr;column-gap:12px;align-items:center}.theme-preset-swatches{grid-row:1/3}}
 </style>
 </head>
 <body>
@@ -688,16 +699,34 @@
             <details class="settings-group" open>
               <summary><span>Appearance</span><small>Fonts, button shape and brand colours</small></summary>
               <div class="settings-group-body">
+                <p class="settings-intro">Choose a ready-made colour theme first, then customise individual colours below. The preview updates automatically. Nothing goes live until you press <strong>Save &amp; publish</strong>.</p>
+                <h3 class="settings-subheading">Choose a colour theme</h3>
+                <div class="theme-preset-grid" role="group" aria-label="Website colour themes">
+                  <button class="theme-preset-card" type="button" data-theme-preset="official" aria-pressed="false">
+                    <span class="theme-preset-swatches"><i style="background:#FFFFFF"></i><i style="background:#000000"></i><i style="background:#F5F5F3"></i><i style="background:#D8D8D5"></i></span>
+                    <strong>Official Black &amp; White</strong><small>Clean, bold and minimal</small>
+                  </button>
+                  <button class="theme-preset-card" type="button" data-theme-preset="barley" aria-pressed="false">
+                    <span class="theme-preset-swatches"><i style="background:#F1F1EB"></i><i style="background:#502003"></i><i style="background:#E0D5C1"></i><i style="background:#E8CD88"></i></span>
+                    <strong>Classic Barley</strong><small>Warm cream, brown and gold</small>
+                  </button>
+                  <button class="theme-preset-card" type="button" data-theme-preset="soft" aria-pressed="false">
+                    <span class="theme-preset-swatches"><i style="background:#F7F7F5"></i><i style="background:#333333"></i><i style="background:#E8E8E5"></i><i style="background:#B8B8B2"></i></span>
+                    <strong>Soft Neutral</strong><small>Subtle grey with soft contrast</small>
+                  </button>
+                </div>
                 <div class="field"><label for="settingFontFamily">Heading font</label><select id="settingFontFamily"><option value="Georgia, serif">Georgia — elegant serif</option><option value="Arial, sans-serif">Arial — clean sans serif</option><option value="Trebuchet MS, sans-serif">Trebuchet — modern</option><option value="Times New Roman, serif">Times New Roman — classic</option></select></div>
                 <div class="field"><label for="settingButtonRadius">Button roundness</label><div class="range-row"><input id="settingButtonRadius" type="range" min="0" max="999" step="1"><span id="settingButtonRadiusValue" class="range-value">999</span></div></div>
                 <hr class="settings-divider">
-                <h3 class="settings-subheading">Brand colours</h3>
+                <hr class="settings-divider">
+                <h3 class="settings-subheading">Customise colours</h3>
+                <p class="settings-help">Select the colour square to choose a shade, or enter its HEX code. You can use the preset again at any time.</p>
                 <div class="colour-grid">
                   <div class="colour-field"><label for="settingColorBackground">Page background</label><div class="colour-control"><input id="settingColorBackground" type="color" aria-label="Choose page background"><input id="settingColorBackgroundHex" class="colour-hex" type="text" value="#F1F1EB" maxlength="7" aria-label="Page background HEX code"></div></div>
                   <div class="colour-field"><label for="settingColorSurface">Card background</label><div class="colour-control"><input id="settingColorSurface" type="color" aria-label="Choose card background"><input id="settingColorSurfaceHex" class="colour-hex" type="text" value="#FFFEFA" maxlength="7" aria-label="Card background HEX code"></div></div>
                   <div class="colour-field"><label for="settingColorPrimary">Primary / button</label><div class="colour-control"><input id="settingColorPrimary" type="color" aria-label="Choose primary colour"><input id="settingColorPrimaryHex" class="colour-hex" type="text" value="#502003" maxlength="7" aria-label="Primary HEX code"></div></div>
-                  <div class="colour-field"><label for="settingColorSecondary">Barley</label><div class="colour-control"><input id="settingColorSecondary" type="color" aria-label="Choose barley colour"><input id="settingColorSecondaryHex" class="colour-hex" type="text" value="#E0D5C1" maxlength="7" aria-label="Barley HEX code"></div></div>
-                  <div class="colour-field"><label for="settingColorAccent">Gold / accent</label><div class="colour-control"><input id="settingColorAccent" type="color" aria-label="Choose accent colour"><input id="settingColorAccentHex" class="colour-hex" type="text" value="#E8CD88" maxlength="7" aria-label="Accent HEX code"></div></div>
+                  <div class="colour-field"><label for="settingColorSecondary">Secondary background</label><div class="colour-control"><input id="settingColorSecondary" type="color" aria-label="Choose barley colour"><input id="settingColorSecondaryHex" class="colour-hex" type="text" value="#E0D5C1" maxlength="7" aria-label="Barley HEX code"></div></div>
+                  <div class="colour-field"><label for="settingColorAccent">Accent / highlight</label><div class="colour-control"><input id="settingColorAccent" type="color" aria-label="Choose accent colour"><input id="settingColorAccentHex" class="colour-hex" type="text" value="#E8CD88" maxlength="7" aria-label="Accent HEX code"></div></div>
                   <div class="colour-field"><label for="settingColorText">Main text</label><div class="colour-control"><input id="settingColorText" type="color" aria-label="Choose main text colour"><input id="settingColorTextHex" class="colour-hex" type="text" value="#2E1B12" maxlength="7" aria-label="Main text HEX code"></div></div>
                   <div class="colour-field"><label for="settingColorMuted">Secondary text</label><div class="colour-control"><input id="settingColorMuted" type="color" aria-label="Choose secondary text colour"><input id="settingColorMutedHex" class="colour-hex" type="text" value="#806D5E" maxlength="7" aria-label="Secondary text HEX code"></div></div>
                 </div>
@@ -1050,13 +1079,13 @@ const websiteDefaults = {
     "Cheese Crunch":"Cheese Crunch",
     "Milk Menu":"Milk Menu"
   },
-  color_background:"#f1f1eb",
-  color_surface:"#fffefa",
-  color_primary:"#502003",
-  color_secondary:"#e0d5c1",
-  color_accent:"#e8cd88",
-  color_text:"#2e1b12",
-  color_muted:"#806d5e",
+  color_background:"#ffffff",
+  color_surface:"#ffffff",
+  color_primary:"#000000",
+  color_secondary:"#f5f5f3",
+  color_accent:"#d8d8d5",
+  color_text:"#111111",
+  color_muted:"#777777",
   font_family:"Georgia, serif",
   app_download_image_url:null,
   app_store_button_image_url:null,
@@ -1151,6 +1180,52 @@ const brandColourPairs=[
   ["settingColorText","settingColorTextHex"],
   ["settingColorMuted","settingColorMutedHex"]
 ];
+const websiteThemePresets={
+  official:{
+    name:"Official Black & White",
+    color_background:"#ffffff",color_surface:"#ffffff",color_primary:"#000000",
+    color_secondary:"#f5f5f3",color_accent:"#d8d8d5",color_text:"#111111",color_muted:"#777777"
+  },
+  barley:{
+    name:"Classic Barley",
+    color_background:"#f1f1eb",color_surface:"#fffefa",color_primary:"#502003",
+    color_secondary:"#e0d5c1",color_accent:"#e8cd88",color_text:"#2e1b12",color_muted:"#806d5e"
+  },
+  soft:{
+    name:"Soft Neutral",
+    color_background:"#f7f7f5",color_surface:"#ffffff",color_primary:"#333333",
+    color_secondary:"#e8e8e5",color_accent:"#b8b8b2",color_text:"#222222",color_muted:"#777777"
+  }
+};
+const websiteColourInputIds={
+  color_background:"settingColorBackground",
+  color_surface:"settingColorSurface",
+  color_primary:"settingColorPrimary",
+  color_secondary:"settingColorSecondary",
+  color_accent:"settingColorAccent",
+  color_text:"settingColorText",
+  color_muted:"settingColorMuted"
+};
+function syncThemePresetSelection(){
+  const current=readWebsiteSettingsForm();
+  document.querySelectorAll("[data-theme-preset]").forEach(button=>{
+    const preset=websiteThemePresets[button.dataset.themePreset];
+    const matches=!!preset&&Object.keys(websiteColourInputIds).every(key=>String(current[key]).toLowerCase()===preset[key]);
+    button.setAttribute("aria-pressed",matches?"true":"false");
+  });
+}
+function applyWebsiteThemePreset(key){
+  const preset=websiteThemePresets[key];
+  if(!preset)return;
+  Object.entries(websiteColourInputIds).forEach(([settingKey,inputId])=>{
+    const picker=$(inputId);
+    const hex=$(inputId+"Hex");
+    picker.value=preset[settingKey];
+    hex.value=preset[settingKey].toUpperCase();
+  });
+  updateWebsitePreview();
+  settingsMessage(preset.name+" selected. Review the preview, then choose Save & publish to make it live.",false);
+}
 function syncBrandColourHexValues(){
   brandColourPairs.forEach(([pickerId,hexId])=>{
     const picker=$(pickerId),hex=$(hexId);
@@ -1412,6 +1487,7 @@ function updateWebsitePreview(){
   $("previewLogo").style.width=Number(s.logo_width)+"px";
   $("settingLogoWidthValue").textContent=s.logo_width+" px";
   $("settingButtonRadiusValue").textContent=s.button_radius;
+  syncThemePresetSelection();
 }
 async function loadWebsiteSettings(){
   settingsMessage("Loading website settings...",false);
@@ -1578,6 +1654,9 @@ $("websiteSettingsForm").querySelectorAll("input,textarea,select").forEach(field
   field.addEventListener("change",updateWebsitePreview);
 });
 bindBrandColourControls();
+document.querySelectorAll("[data-theme-preset]").forEach(button=>{
+  button.addEventListener("click",()=>applyWebsiteThemePreset(button.dataset.themePreset));
+});
 $("addTestimonialBtn").addEventListener("click",()=>{
   const items=readCustomerTestimonialsDraft();
   if(items.length>=12)return;
