@@ -534,6 +534,9 @@
 .theme-preset-swatches i{display:block;flex:1;border:1px solid rgba(0,0,0,.08);border-radius:5px}
 .theme-preset-card:focus-visible{outline:3px solid #999;outline-offset:2px}
 @media(max-width:560px){.theme-preset-grid{grid-template-columns:1fr}.theme-preset-card{display:grid;grid-template-columns:100px 1fr;column-gap:12px;align-items:center}.theme-preset-swatches{grid-row:1/3}}
+
+/* Blend a black logo supplied on white artwork into the live preview background. */
+.preview-logo{mix-blend-mode:multiply;background:transparent}
 </style>
 </head>
 <body>
@@ -637,7 +640,7 @@
               <summary><span>Brand logo & moving strip</span><small>Logo and marquee artwork</small></summary>
               <div class="settings-group-body">
                 <h3 class="settings-subheading">Website logo</h3>
-                <div class="field"><label for="settingLogoImage">Upload brand logo</label><input id="settingLogoImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="file-note">Transparent PNG or WebP recommended · Maximum 5 MB.</div></div>
+                <div class="field"><label for="settingLogoImage">Upload brand logo</label><input id="settingLogoImage" type="file" accept="image/jpeg,image/png,image/webp"><div class="file-note">For a logo without a white box, upload a PNG exported with a transparent background (alpha). A PNG with a white background will still show a white square. Maximum 5 MB.</div></div>
                 <div class="field"><label for="settingLogoWidth">Logo width</label><div class="range-row"><input id="settingLogoWidth" type="range" min="80" max="240" step="2"><span id="settingLogoWidthValue" class="range-value">138 px</span></div></div>
                 <hr class="settings-divider">
                 <h3 class="settings-subheading">Moving brand marquee</h3>
@@ -735,10 +738,10 @@
 
             <div class="settings-actions settings-actions-final">
               <button id="saveWebsiteSettingsBtn" class="btn" type="submit">Save &amp; publish</button>
-              <button id="resetWebsitePreviewBtn" class="btn light" type="button">Reset preview</button>
+              <button id="resetWebsitePreviewBtn" class="btn light" type="button" title="Discard unpublished edits and restore the last saved version">Undo changes</button>
             </div>
             <div id="settingsMessage" class="message" aria-live="polite"></div>
-            <p class="settings-help">Changes are shared with every customer after they refresh the website.</p>
+            <p class="settings-help">Use <strong>Undo changes</strong> to discard unpublished edits and restore the last saved version. Your updates go live only after <strong>Save &amp; publish</strong>.</p>
           </form>
         </section>
         <section class="panel">
@@ -1676,7 +1679,7 @@ $("testimonialEditorList").addEventListener("input",updateWebsitePreview);
 $("testimonialEditorList").addEventListener("change",updateWebsitePreview);
 $("resetWebsitePreviewBtn").addEventListener("click",()=>{
   fillWebsiteSettingsForm(websiteSettings||websiteDefaults);
-  settingsMessage("Preview reset to last published settings.",false);
+  settingsMessage("Changes undone. The last published settings have been restored.",false);
 });
 
 $("reloadBtn").addEventListener("click",loadItems);
