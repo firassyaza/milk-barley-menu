@@ -13,6 +13,14 @@
 .field{margin:14px 0}.field label{display:block;font-size:11px;font-weight:800;color:var(--brown);margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#fff;padding:12px 13px;border-radius:10px;outline:none;color:var(--ink)}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#b99b69}
 .note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:12px}.message{font-size:12px;line-height:1.5;margin-top:12px;color:var(--brown);min-height:18px}.hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.layout{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}.panel{background:var(--white);padding:22px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);margin:15px 0}
+.seasonal-schedule-panel{margin:14px 0 17px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fbf8f2}
+.seasonal-schedule-panel>strong{display:block;color:var(--brown);font-size:11px}
+.seasonal-schedule-panel .note{margin:6px 0 2px}
+.product-state-tag{display:inline-flex;align-items:center;margin:4px 5px 0 0;padding:4px 7px;border-radius:999px;background:#e9e4da;color:#65584a;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.product-state-tag.sold-out{background:#f7e8e3;color:#984a37}
+.product-state-tag.hidden-state{background:#eee;color:#777}
+.product-state-tag.scheduled{background:#f7efd9;color:#806127}
+.product-list-dates{font-size:9px;color:var(--muted);line-height:1.5;margin-top:4px}
 .item-list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid #eee7dc;border-radius:13px;transition:border-color .15s,background .15s,box-shadow .15s}.item.drag-pending{border-color:#b99b69;background:#fbf7ef}.item.is-dragging{opacity:.62;border-style:dashed;background:#fbf7ef;box-shadow:0 8px 22px rgba(80,32,3,.12)}.item-list.saving-order{pointer-events:none;opacity:.72}.drag-handle{width:38px;min-width:38px;align-self:stretch;border:1px solid var(--line);border-radius:9px;background:#faf7f1;color:var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px;cursor:grab;touch-action:none}.drag-handle:active{cursor:grabbing}.drag-grip{font-size:17px;line-height:1}.order-number{font-size:9px;font-weight:800;letter-spacing:.04em;color:#9a7950}.reorder-help{font-size:10px;line-height:1.5;color:var(--muted);margin:-5px 0 12px}.thumb{height:55px;width:60px;flex:0 0 60px;border-radius:9px;background:#eee4d4;overflow:hidden;display:grid;place-items:center;color:#a38b6d;font-family:Georgia,serif}.thumb img{width:100%;height:100%;object-fit:cover}.item-info{flex:1;min-width:0}.item-info strong{display:block;color:var(--brown);font-family:Georgia,serif;font-size:16px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-info span{display:block;color:#8b7968;font-size:10px;margin-top:4px}.actions{display:flex;gap:5px;flex-wrap:wrap}.text-btn{border:1px solid var(--line);background:transparent;color:var(--brown);border-radius:8px;padding:7px 9px;font-size:10px;cursor:pointer}.text-btn.delete{color:#a34b3e;border-color:#e8cbc4}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.nav{padding:8px 14px;min-height:68px}.logo{width:100px}.nav-label{font-size:8px}.wrap{padding:28px 15px 55px}.panel,.login-card{padding:18px}.top h1{font-size:35px}.item{align-items:flex-start}.actions{flex-direction:column}.form-row{grid-template-columns:1fr}}
@@ -540,7 +548,15 @@
           </div>
           <div class="field"><label for="itemDescription">Description</label><textarea id="itemDescription" maxlength="250" placeholder="Briefly describe this product..."></textarea></div>
           <div class="field"><label for="itemImage">Product photo</label><input id="itemImage" type="file" accept="image/png,image/jpeg,image/webp"><div class="note">JPG, PNG or WebP · Maximum 5 MB. Suggested size: 1200 × 1500 px (4:5) for Milk Menu and Cheese Crunch; 1200 × 900 px (4:3) for other categories.</div></div>
-          <label class="check"><input id="itemAvailable" type="checkbox" checked> Show this item on the customer menu</label>
+          <div class="field"><label for="itemStatus">Product status *</label><select id="itemStatus" required><option value="available">Available — show normally</option><option value="sold_out">Sold Out — show with a Sold Out label</option><option value="hidden">Hidden — do not show to customers</option></select></div>
+          <div class="seasonal-schedule-panel">
+            <strong>Seasonal schedule (optional)</strong>
+            <p class="note">Set dates for festive or limited-time products. The product appears automatically from the start date and is hidden after the end date. Leave both blank for a regular menu item.</p>
+            <div class="form-row">
+              <div class="field"><label for="itemSeasonalStart">Display from</label><input id="itemSeasonalStart" type="date"></div>
+              <div class="field"><label for="itemSeasonalEnd">Display until</label><input id="itemSeasonalEnd" type="date"></div>
+            </div>
+          </div>
           <label class="check"><input id="itemBestseller" type="checkbox"> Show this product in the Bestseller category</label>
           <label class="check"><input id="itemMustTry" type="checkbox"> Show in Tart Showcase slider (before Our Customer Say)</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="saveBtn" class="btn" type="submit">Save menu item</button><button id="cancelBtn" class="btn light" type="button">Clear</button></div>
@@ -777,11 +793,43 @@ async function loadItems(){
     + extraCategories.map(category=>'<option value="'+esc(category)+'">'+esc(category)+'</option>').join("");
   renderItems();message("",false);
 }
+function getProductStatus(item){
+  return item.availability_status || (item.available===false?"hidden":"available");
+}
+function getSeasonalScheduleLabel(item){
+  const start=item.seasonal_start_date||"";
+  const end=item.seasonal_end_date||"";
+  if(!start&&!end)return "";
+  if(start&&end)return "Season: "+start+" → "+end;
+  if(start)return "Starts: "+start;
+  return "Until: "+end;
+}
 function renderItems(){
   if(!items.length){$("itemList").innerHTML='<div class="sub">No menu items yet. Add your first product using the form.</div>';return;}
-  $("itemList").innerHTML=items.map((item,index)=>'<div class="item" data-id="'+esc(item.id)+'"><button class="drag-handle" data-drag-handle type="button" aria-label="Drag '+esc(item.name)+' to reorder" title="Drag to reorder"><span class="drag-grip" aria-hidden="true">⠿</span><span class="order-number">'+String(index+1).padStart(2,"0")+'</span></button><div class="thumb">'+(item.image_url?'<img src="'+esc(item.image_url)+'" alt="">':'M&B')+'</div><div class="item-info"><strong>'+esc(item.name)+(item.is_bestseller?' <span class="admin-best-tag">BESTSELLER</span>':'')+(item.is_must_try?' <span class="admin-musttry-tag">TART SLIDER</span>':'')+'</strong><span>'+esc(item.category)+' · '+money(item.price)+' · '+(item.available?"Visible":"Hidden")+'</span></div><div class="actions"><button class="text-btn" data-edit="'+esc(item.id)+'" type="button">Edit</button><button class="text-btn" data-toggle="'+esc(item.id)+'" type="button">'+(item.available?"Hide":"Show")+'</button><button class="text-btn delete" data-delete="'+esc(item.id)+'" type="button">Delete</button></div></div>').join("");
+  $("itemList").innerHTML=items.map((item,index)=>{
+    const status=getProductStatus(item);
+    const statusLabel=status==="sold_out"?"Sold Out":status==="hidden"?"Hidden":"Available";
+    const statusClass=status==="sold_out"?"sold-out":status==="hidden"?"hidden-state":"";
+    const schedule=getSeasonalScheduleLabel(item);
+    const toggleLabel=status==="hidden"?"Show":"Hide";
+    const soldOutLabel=status==="sold_out"?"Mark available":"Sold Out";
+    return '<div class="item" data-id="'+esc(item.id)+'">'+
+      '<button class="drag-handle" data-drag-handle type="button" aria-label="Drag '+esc(item.name)+' to reorder" title="Drag to reorder"><span class="drag-grip" aria-hidden="true">⠿</span><span class="order-number">'+String(index+1).padStart(2,"0")+'</span></button>'+
+      '<div class="thumb">'+(item.image_url?'<img src="'+esc(item.image_url)+'" alt="">':'M&B')+'</div>'+
+      '<div class="item-info"><strong>'+esc(item.name)+(item.is_bestseller?' <span class="admin-best-tag">BESTSELLER</span>':'')+(item.is_must_try?' <span class="admin-musttry-tag">TART SLIDER</span>':'')+'</strong>'+
+      '<span>'+esc(item.category)+' · '+money(item.price)+'</span>'+
+      '<span class="product-state-tag '+statusClass+'">'+statusLabel+'</span>'+
+      (schedule?'<div class="product-list-dates">'+esc(schedule)+'</div>':'')+
+      '</div><div class="actions">'+
+      '<button class="text-btn" data-edit="'+esc(item.id)+'" type="button">Edit</button>'+
+      '<button class="text-btn" data-soldout="'+esc(item.id)+'" type="button">'+soldOutLabel+'</button>'+
+      '<button class="text-btn" data-toggle="'+esc(item.id)+'" type="button">'+toggleLabel+'</button>'+
+      '<button class="text-btn delete" data-delete="'+esc(item.id)+'" type="button">Delete</button>'+
+      '</div></div>';
+  }).join("");
   $("itemList").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editItem(b.dataset.edit)));
-  $("itemList").querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>toggleItem(b.dataset.toggle)));
+  $("itemList").querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>toggleItem(b.dataset.id||b.dataset.toggle)));
+  $("itemList").querySelectorAll("[data-soldout]").forEach(b=>b.addEventListener("click",()=>toggleSoldOut(b.dataset.soldout)));
   $("itemList").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteItem(b.dataset.delete)));
 }
 
@@ -862,7 +910,9 @@ menuList.addEventListener("keydown",event=>{
   saveMenuOrder([...menuList.querySelectorAll(".item[data-id]")].map(item=>item.dataset.id));
 });
 function clearForm(){
-  $("menuForm").reset();$("itemId").value="";$("currentImage").value="";$("itemAvailable").checked=true;$("itemBestseller").checked=false;$("itemMustTry").checked=false;
+  $("menuForm").reset();$("itemId").value="";$("currentImage").value="";
+  $("itemStatus").value="available";$("itemSeasonalStart").value="";$("itemSeasonalEnd").value="";
+  $("itemBestseller").checked=false;$("itemMustTry").checked=false;
   $("formTitle").textContent="Add a menu item";$("saveBtn").textContent="Save menu item";message("",false);
 }
 $("cancelBtn").addEventListener("click",clearForm);
@@ -870,7 +920,11 @@ function editItem(id){
   const item=items.find(x=>x.id===id);if(!item)return;
   $("itemId").value=item.id;$("itemName").value=item.name;$("itemCategory").value=item.category;
   $("itemPrice").value=item.price;$("itemDescription").value=item.description||"";
-  $("currentImage").value=item.image_url||"";$("itemAvailable").checked=!!item.available;$("itemBestseller").checked=!!item.is_bestseller;$("itemMustTry").checked=!!item.is_must_try;
+  $("currentImage").value=item.image_url||"";
+  $("itemStatus").value=getProductStatus(item);
+  $("itemSeasonalStart").value=item.seasonal_start_date||"";
+  $("itemSeasonalEnd").value=item.seasonal_end_date||"";
+  $("itemBestseller").checked=!!item.is_bestseller;$("itemMustTry").checked=!!item.is_must_try;
   $("formTitle").textContent="Edit menu item";$("saveBtn").textContent="Update menu item";
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -891,7 +945,26 @@ $("menuForm").addEventListener("submit",async e=>{
     const file=$("itemImage").files[0];
     const image_url=await uploadImage(file);
     const existing=items.find(x=>x.id===id);
-    const row={name:$("itemName").value.trim(),category:$("itemCategory").value.trim(),price:Number($("itemPrice").value),description:$("itemDescription").value.trim(),image_url,available:$("itemAvailable").checked,is_bestseller:$("itemBestseller").checked,is_must_try:$("itemMustTry").checked,sort_order:existing?.sort_order??(items.reduce((max,item)=>Math.max(max,Number(item.sort_order)||0),0)+10)};
+    const availability_status=$("itemStatus").value;
+    const seasonal_start_date=$("itemSeasonalStart").value||null;
+    const seasonal_end_date=$("itemSeasonalEnd").value||null;
+    if(seasonal_start_date&&seasonal_end_date&&seasonal_end_date<seasonal_start_date){
+      throw new Error("Season end date must be the same as or later than the start date.");
+    }
+    const row={
+      name:$("itemName").value.trim(),
+      category:$("itemCategory").value.trim(),
+      price:Number($("itemPrice").value),
+      description:$("itemDescription").value.trim(),
+      image_url,
+      available:availability_status!=="hidden",
+      availability_status,
+      seasonal_start_date,
+      seasonal_end_date,
+      is_bestseller:$("itemBestseller").checked,
+      is_must_try:$("itemMustTry").checked,
+      sort_order:existing?.sort_order??(items.reduce((max,item)=>Math.max(max,Number(item.sort_order)||0),0)+10)
+    };
     let result;
     if(id)result=await supabase.from("menu_items").update(row).eq("id",id);
     else result=await supabase.from("menu_items").insert(row);
@@ -900,10 +973,22 @@ $("menuForm").addEventListener("submit",async e=>{
   }catch(err){message(err.message||"Could not save this menu item.",true);}
   finally{$("saveBtn").disabled=false;}
 });
+async function updateProductStatus(id,status,successMessage){
+  const {error}=await supabase.from("menu_items")
+    .update({availability_status:status,available:status!=="hidden"})
+    .eq("id",id);
+  if(error){message(error.message,true);return;}
+  await loadItems();message(successMessage,false);
+}
 async function toggleItem(id){
   const item=items.find(x=>x.id===id);if(!item)return;
-  const {error}=await supabase.from("menu_items").update({available:!item.available}).eq("id",id);
-  if(error){message(error.message,true);return;}await loadItems();message("Menu visibility updated.",false);
+  const nextStatus=getProductStatus(item)==="hidden"?"available":"hidden";
+  await updateProductStatus(id,nextStatus,nextStatus==="hidden"?"Product hidden from customers.":"Product visible to customers.");
+}
+async function toggleSoldOut(id){
+  const item=items.find(x=>x.id===id);if(!item)return;
+  const nextStatus=getProductStatus(item)==="sold_out"?"available":"sold_out";
+  await updateProductStatus(id,nextStatus,nextStatus==="sold_out"?"Product marked as Sold Out.":"Product marked as Available.");
 }
 async function deleteItem(id){
   const item=items.find(x=>x.id===id);if(!item)return;
