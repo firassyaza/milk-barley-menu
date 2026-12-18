@@ -1596,6 +1596,38 @@ body.menu-download-only .google-play-button{
   color:#fff;
 }
 
+
+/* Mobile Download App order: promotional artwork first, store buttons immediately below it. */
+@media(max-width:560px){
+  .download-app-inner{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    row-gap:18px;
+  }
+  .download-app-copy{
+    display:contents;
+  }
+  .download-app-visual{
+    order:1;
+    width:100%;
+    margin:0;
+  }
+  .app-download-buttons{
+    order:2;
+    display:grid;
+    grid-template-columns:1fr;
+    width:100%;
+    gap:10px;
+    margin:0;
+  }
+  .app-store-button,
+  .google-play-button{
+    box-sizing:border-box;
+    width:100%;
+    justify-content:center;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
