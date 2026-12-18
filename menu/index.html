@@ -67,8 +67,11 @@ h2{font-family:var(--heading-font);font-weight:400;font-size:42px;color:var(--br
 .btn{border:1px solid var(--brown);background:var(--brown);color:white;padding:11px 17px;border-radius:var(--button-radius);font-size:11px;font-weight:800;letter-spacing:.04em;cursor:pointer}
 .btn.outline{background:transparent;color:var(--brown)}
 .category-heading{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:24px 0 10px}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 24px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:thin}
-.category{border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--brown);padding:11px 17px;font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.categories{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 18px;overflow-x:auto;padding:4px 1px 10px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.category{border:1px solid rgba(80,32,3,.10);border-radius:999px;background:var(--white);color:var(--brown);padding:13px 22px;font-size:12px;letter-spacing:0;text-transform:none;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;box-shadow:0 3px 12px rgba(80,32,3,.035)}
+.category:hover{border-color:var(--gold);background:var(--barley);transform:translateY(-1px)}
+.category.active{background:var(--brown);border-color:var(--brown);color:#fff}
 .category:hover{border-color:var(--gold);background:var(--barley)}
 .category.active{background:var(--brown);border-color:var(--brown);color:#fff}
 .category-count{display:inline-block;min-width:17px;margin-left:6px;padding:2px 5px;border-radius:999px;background:rgba(128,109,94,.12);font-size:9px;text-align:center}
@@ -214,11 +217,12 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
 /* Distinct category heading for Cheese Crunch in the All Menu product grid. */
 .all-menu-group-heading{grid-column:1/-1;margin:22px 0 2px;padding:0 0 10px;border-bottom:1px solid rgba(80,32,3,.12);font-family:var(--heading-font,Georgia,serif);font-size:26px;font-weight:500;line-height:1.2;color:var(--brown)}
 .category-collection{grid-column:1/-1;display:block;min-width:0;margin-bottom:24px}
-.category-carousel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
-.category-collection .all-menu-group-heading{flex:1;min-width:0;margin:0}
-.category-carousel-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.category-carousel-arrow{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--brown);color:#fff;font-size:19px;line-height:1;cursor:pointer;transition:opacity .18s ease,transform .18s ease}
-.category-carousel-arrow:hover{opacity:.84;transform:translateY(-1px)}
+.category-carousel-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:22px 0 26px;min-height:116px}
+.category-collection .all-menu-group-heading{flex:1;min-width:0;margin:0;padding:0;border:0;font-family:Arial,Helvetica,sans-serif;font-size:clamp(32px,4.2vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.045em;color:var(--brown)}
+.category-carousel-controls{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.category-carousel-arrow{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--white);color:var(--brown);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(80,32,3,.07);transition:opacity .18s ease,transform .18s ease,background .18s ease}
+.category-carousel-arrow[data-carousel-dir="1"]{background:var(--brown);color:#fff}
+.category-carousel-arrow:hover{opacity:.86;transform:translateY(-2px)}
 .category-carousel-arrow:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .category-collection-grid{display:flex;align-items:stretch;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:2px 1px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .category-collection-grid::-webkit-scrollbar{display:none}
@@ -228,12 +232,20 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
   .category-collection-grid{gap:14px}
   .category-collection-grid>.card{flex-basis:calc((100% - 14px)/2)}
 }
+@media(max-width:800px){
+  .category-carousel-heading{min-height:92px;margin:18px 0 20px}
+  .category-collection .all-menu-group-heading{font-size:clamp(30px,5.5vw,42px)}
+  .category-carousel-arrow{width:42px;height:42px}
+}
 @media(max-width:560px){
+  .categories{flex-wrap:nowrap;gap:8px;margin-right:-18px;padding-right:18px}
+  .category{padding:11px 16px;font-size:11px}
   .all-menu-group-heading{font-size:22px;margin-top:0;padding-bottom:8px}
   .category-collection{margin-bottom:20px}
-  .category-carousel-heading{gap:10px;margin-bottom:10px}
-  .category-carousel-controls{gap:6px}
-  .category-carousel-arrow{width:31px;height:31px;font-size:17px}
+  .category-carousel-heading{gap:10px;margin:18px 0 16px;min-height:74px;align-items:center}
+  .category-collection .all-menu-group-heading{font-size:clamp(27px,7vw,34px);line-height:1.1}
+  .category-carousel-controls{gap:7px}
+  .category-carousel-arrow{width:36px;height:36px;font-size:18px}
   .category-collection-grid{gap:11px;padding-bottom:9px;scroll-snap-type:x mandatory}
   .category-collection-grid>.card{flex-basis:83%;scroll-snap-align:center}
 }
