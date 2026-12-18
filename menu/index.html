@@ -467,6 +467,82 @@ footer#siteFooter:before{content:"";display:block;height:22px;margin:-34px 0 30p
 @media(max-width:800px){.outlet-directory-heading{align-items:flex-start;flex-direction:column;gap:14px}.outlet-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.download-app-inner{grid-template-columns:1fr;gap:30px}.download-app-visual{min-height:350px}}
 @media(max-width:560px){.outlet-directory-section{padding:42px 18px 48px}.outlet-directory-heading h2{font-size:34px}.outlet-quick-grid{grid-template-columns:1fr;gap:11px}.outlet-quick-card{min-height:0;padding:20px}.outlet-directory-bottom{align-items:flex-start;flex-direction:column}.download-app-section{padding:46px 18px}.download-app-copy h2{font-size:36px}.download-app-visual{min-height:330px}.app-phone{transform:scale(.92) rotate(-5deg)}.app-floating-note{right:5%;bottom:14%;font-size:13px}.app-download-buttons{display:grid;grid-template-columns:1fr}.app-store-button,.google-play-button{width:100%}}
 
+
+/* Official Milk & Barley inspired palette: ivory, soft beige and near-black. */
+:root{
+  --cream:#fffefa;
+  --barley:#eee9df;
+  --gold:#d8cdb7;
+  --brown:#171614;
+  --ink:#211f1b;
+  --muted:#777168;
+  --line:#e9e4da;
+  --white:#ffffff;
+  --shadow:0 16px 40px rgba(31,27,21,.055);
+  --radius:20px;
+}
+body{background:#fffefa;color:#211f1b}
+.site-header{background:rgba(255,255,255,.97);border-bottom:1px solid #eeeae3}
+.primary-nav{background:#fff;border-color:#eeeae3}
+.primary-nav a{color:#171614}
+.primary-nav a.nav-home-link,
+.primary-nav a.nav-download-link{background:#171614;color:#fff}
+.primary-nav a.nav-home-link:hover,
+.primary-nav a.nav-download-link:hover{background:#39352f;color:#fff}
+.social-link{background:#eee9df;color:#171614}
+.hero-banner-cta{background:rgba(23,22,20,.94);color:#fff}
+.hero-banner-cta:hover{background:#39352f}
+.category{background:#fff;border-color:#e8e3d9;color:#27231e}
+.category:hover{background:#f2eee6;border-color:#d8cdb7}
+.category.active{background:#171614;border-color:#171614;color:#fff}
+.view-all-collection-btn{background:#171614;border-color:#171614;color:#fff}
+.view-all-collection-btn:hover{background:#fff;color:#171614}
+.category-carousel-arrow{background:#f0ece4;color:#171614}
+.category-carousel-arrow[data-carousel-dir="1"]{background:#171614;color:#fff}
+.card,.bestseller-grid .card,.category-collection-grid>.card{background:#fff;border-color:#ebe6de;box-shadow:0 10px 28px rgba(31,27,21,.045)}
+.product-card-meta{background:#f1eee8;color:#716b61}
+.product-image{background:#eee8dc}
+.product-name,.product-price{color:#211f1b}
+.product-desc{color:#777168}
+.product-bestseller-badge{background:#171614;color:#fff}
+
+/* Keep the outlet finder light and refined, matching the official site. */
+.outlet-directory-section{background:#f0ece4;color:#211f1b}
+.outlet-directory-heading h2{color:#171614}
+.outlet-directory-heading .eyebrow{color:#998765}
+.outlet-directory-heading p{color:#716b61}
+.outlet-quick-card{background:#fff;border:1px solid #e5dfd4}
+.outlet-quick-index{color:#9a8661}
+.outlet-quick-card h3{color:#211f1b}
+.outlet-quick-card p{color:#777168}
+.outlet-quick-card a{color:#211f1b}
+.outlet-directory-bottom{color:#716b61}
+.outlet-directory-bottom a{background:#171614;color:#fff}
+
+/* App download section and store badges use the same quiet neutral palette. */
+.download-app-section{background:#fffefa}
+.download-app-copy h2{color:#171614}
+.download-app-copy .eyebrow{color:#998765}
+.download-app-copy>p,.app-benefit-list>div{color:#716b61}
+.app-benefit-list>div>span:first-child{background:#eee9df;color:#171614}
+.download-app-visual{background:linear-gradient(145deg,#f0ece4,#fffefa 64%,#e7e0d3)}
+.app-phone{border-color:#282622;background:#171614}
+.app-phone-speaker{background:#282622}
+.app-phone-screen{background:#fffefa}
+.app-phone-screen>strong{color:#211f1b}
+.app-phone-product{background:radial-gradient(circle at 50% 40%,#fffefa,#e7e0d3 70%);color:#211f1b}
+.app-phone-member{background:#171614}
+.app-floating-note{background:#fff;color:#211f1b}
+.app-store-button,.google-play-button{background:#171614;color:#fff}
+
+/* Neutral footer background with a soft beige checker accent. */
+footer#siteFooter{background:#fffefa}
+footer#siteFooter:before{
+  background-color:#fffefa;
+  background-image:conic-gradient(#e9e3d8 25%,transparent 0 50%,#e9e3d8 0 75%,transparent 0);
+}
+.footer-socials a{background:#eee9df;color:#171614}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
