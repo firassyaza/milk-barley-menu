@@ -88,6 +88,163 @@
   display:none !important;
 }
 
+
+/* Live preview now reflects the customer Menu + Download App experience, not the retired homepage. */
+.menu-page-preview .preview-banner-wrap{
+  display:none !important;
+}
+.menu-page-preview .preview-nav{
+  align-items:center;
+  padding:5px 3px 12px;
+}
+.menu-page-preview .preview-nav-note{
+  color:var(--p-primary);
+  font-size:8px;
+  font-weight:800;
+}
+.menu-page-preview .preview-menu{
+  margin-top:12px;
+  padding:16px 13px;
+  background:var(--p-bg);
+  border:1px solid rgba(80,32,3,.07);
+}
+.menu-page-preview .preview-menu h3{
+  color:var(--p-primary);
+  font-family:var(--p-font,Arial,sans-serif);
+  font-size:clamp(24px,3vw,32px);
+  font-weight:800;
+  letter-spacing:-.04em;
+  line-height:1.08;
+  margin:7px 0;
+}
+.menu-page-preview .preview-menu p{
+  color:var(--p-muted);
+  font-size:9px;
+  line-height:1.5;
+}
+.preview-search{
+  margin:14px 0 9px;
+  padding:9px 12px;
+  border:1px solid rgba(80,32,3,.13);
+  border-radius:999px;
+  background:var(--p-surface);
+  color:var(--p-muted);
+  font-size:9px;
+}
+.preview-category-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-bottom:12px;
+}
+.preview-category-chips span{
+  padding:6px 9px;
+  border:1px solid rgba(80,32,3,.12);
+  border-radius:999px;
+  background:var(--p-surface);
+  color:var(--p-text);
+  font-size:7px;
+  font-weight:700;
+}
+.preview-category-chips span:first-child{
+  background:var(--p-primary);
+  border-color:var(--p-primary);
+  color:#fff;
+}
+.preview-products{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
+.preview-product-card{
+  min-width:0;
+  overflow:hidden;
+  border:1px solid rgba(80,32,3,.1);
+  border-radius:9px;
+  background:var(--p-surface);
+}
+.preview-product-image{
+  aspect-ratio:4/3;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:var(--p-secondary);
+}
+.preview-product-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.preview-product-image span{
+  color:var(--p-primary);
+  font-family:Georgia,serif;
+  font-size:17px;
+}
+.preview-product-copy{
+  display:flex;
+  justify-content:space-between;
+  gap:4px;
+  padding:7px 6px 3px;
+  color:var(--p-text);
+  font-size:7px;
+  line-height:1.3;
+}
+.preview-product-copy strong{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.preview-product-copy b{
+  flex:0 0 auto;
+  color:var(--p-primary);
+}
+.preview-product-card p{
+  margin:0 !important;
+  padding:2px 6px 8px;
+  color:var(--p-muted) !important;
+  font-size:6px !important;
+  line-height:1.35 !important;
+}
+.preview-product-empty{
+  grid-column:1/-1;
+  padding:22px 10px;
+  border:1px dashed rgba(80,32,3,.2);
+  border-radius:8px;
+  color:var(--p-muted);
+  text-align:center;
+  font-size:9px;
+}
+.preview-download{
+  margin-top:14px;
+  padding:13px 10px;
+  border-radius:10px;
+  background:var(--p-secondary);
+  color:var(--p-text);
+}
+.preview-download strong{
+  display:block;
+  margin:5px 0 9px;
+  color:var(--p-primary);
+  font-family:var(--p-font,Arial,sans-serif);
+  font-size:14px;
+}
+.preview-app-buttons{
+  display:flex;
+  gap:6px;
+}
+.preview-app-buttons span{
+  padding:6px 9px;
+  border-radius:5px;
+  background:#171512;
+  color:#fff;
+  font-size:7px;
+  font-weight:700;
+}
+@media(max-width:560px){
+  .preview-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -223,15 +380,28 @@
         </section>
         <section class="panel">
           <h2>Live preview</h2>
-          <p class="sub">This is an approximate preview of the customer homepage.</p>
-          <div id="sitePreview" class="site-preview">
-            <div class="preview-nav"><img id="previewLogo" class="preview-logo" alt="Brand logo"><span id="previewNavTagline" class="preview-nav-note">Fresh Never Overnight</span></div>
-            <div id="previewBannerWrap" class="preview-banner-wrap">
+          <p class="sub">Preview the customer-facing Menu page and Download App section.</p>
+          <div id="sitePreview" class="site-preview menu-page-preview">
+            <div class="preview-nav"><img id="previewLogo" class="preview-logo" alt="Brand logo"><span class="preview-nav-note">MENU&nbsp;&nbsp; · &nbsp;&nbsp;DOWNLOAD APP</span></div>
+            <div class="preview-menu">
+              <div id="previewMenuEyebrow" class="preview-eyebrow"></div>
+              <h3 id="previewMenuTitle"></h3>
+              <p id="previewMenuSubtitle"></p>
+              <div class="preview-search">⌕&nbsp;&nbsp; Search Milk &amp; Barley...</div>
+              <div class="preview-category-chips"><span>All Menu</span><span>Signature Tart</span><span>Premium</span><span>Mochi</span></div>
+              <div id="previewProducts" class="preview-products" aria-live="polite"></div>
+              <div class="preview-download">
+                <div class="preview-eyebrow">MORE REWARDS IN YOUR POCKET</div>
+                <strong>Download the Milk &amp; Barley App</strong>
+                <div class="preview-app-buttons"><span>App Store</span><span>Google Play</span></div>
+              </div>
+              <div class="preview-swatches"><span id="previewSwatch1"></span><span id="previewSwatch2"></span><span id="previewSwatch3"></span><span id="previewSwatch4"></span></div>
+            </div>
+            <div id="previewBannerWrap" class="preview-banner-wrap hidden" aria-hidden="true">
               <div id="previewBannerGallery" class="preview-banner-gallery">
-                <div class="preview-banner-placeholder">Your uploaded banner slides will appear here.</div>
+                <div class="preview-banner-placeholder">Homepage banners are not used on the Menu page.</div>
               </div>
             </div>
-            <div class="preview-menu"><div id="previewMenuEyebrow" class="preview-eyebrow"></div><h3 id="previewMenuTitle"></h3><p id="previewMenuSubtitle"></p><div class="preview-swatches"><span id="previewSwatch1"></span><span id="previewSwatch2"></span><span id="previewSwatch3"></span><span id="previewSwatch4"></span></div></div>
           </div>
         </section>
       </div>
@@ -552,6 +722,24 @@ function fillWebsiteSettingsForm(settings){
   renderHeroButtonImagePreview(s.hero_button_image_url);
   updateWebsitePreview();
 }
+function renderMenuEditorPreviewProducts(){
+  const target=$("previewProducts");
+  if(!target)return;
+  const previewItems=items.filter(item=>item.available!==false).slice(0,3);
+  if(!previewItems.length){
+    target.innerHTML='<div class="preview-product-empty">Your menu products will appear here after they are added in Menu Items.</div>';
+    return;
+  }
+  target.innerHTML=previewItems.map(item=>
+    '<article class="preview-product-card">' +
+      '<div class="preview-product-image">' +
+        (item.image_url?'<img src="'+esc(item.image_url)+'" alt="'+esc(item.name)+'">':'<span>M&amp;B</span>') +
+      '</div>' +
+      '<div class="preview-product-copy"><strong>'+esc(item.name)+'</strong><b>'+money(item.price)+'</b></div>' +
+      '<p>'+esc(item.description||"")+'</p>' +
+    '</article>'
+  ).join("");
+}
 function updateWebsitePreview(){
   const s={...websiteDefaults,...(websiteSettings||{}),...readWebsiteSettingsForm()};
   const preview=$("sitePreview");
@@ -568,6 +756,7 @@ function updateWebsitePreview(){
   $("previewMenuEyebrow").textContent=s.menu_eyebrow;
   $("previewMenuTitle").textContent=s.menu_title;
   $("previewMenuSubtitle").textContent=s.menu_subtitle;
+  renderMenuEditorPreviewProducts();
   $("previewSwatch1").style.background=s.color_background;
   $("previewSwatch2").style.background=s.color_primary;
   $("previewSwatch3").style.background=s.color_secondary;
