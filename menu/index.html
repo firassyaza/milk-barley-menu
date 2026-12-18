@@ -213,15 +213,29 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
 
 /* Distinct category heading for Cheese Crunch in the All Menu product grid. */
 .all-menu-group-heading{grid-column:1/-1;margin:22px 0 2px;padding:0 0 10px;border-bottom:1px solid rgba(80,32,3,.12);font-family:var(--heading-font,Georgia,serif);font-size:26px;font-weight:500;line-height:1.2;color:var(--brown)}
-.category-collection{grid-column:1/-1;display:block;min-width:0;margin-bottom:16px}
-.category-collection .all-menu-group-heading{margin-top:0}
-.category-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.category-collection-actions{display:flex;justify-content:center;margin-top:22px}
-@media(max-width:800px){.category-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.category-collection{grid-column:1/-1;display:block;min-width:0;margin-bottom:24px}
+.category-carousel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.category-collection .all-menu-group-heading{flex:1;min-width:0;margin:0}
+.category-carousel-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.category-carousel-arrow{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--brown);color:#fff;font-size:19px;line-height:1;cursor:pointer;transition:opacity .18s ease,transform .18s ease}
+.category-carousel-arrow:hover{opacity:.84;transform:translateY(-1px)}
+.category-carousel-arrow:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.category-collection-grid{display:flex;align-items:stretch;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:2px 1px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.category-collection-grid::-webkit-scrollbar{display:none}
+.category-collection-grid>.card{flex:0 0 calc((100% - 40px)/3);min-width:0;scroll-snap-align:start}
+.category-collection-actions{display:flex;justify-content:center;margin-top:16px}
+@media(max-width:800px){
+  .category-collection-grid{gap:14px}
+  .category-collection-grid>.card{flex-basis:calc((100% - 14px)/2)}
+}
 @media(max-width:560px){
-  .all-menu-group-heading{font-size:22px;margin-top:17px;padding-bottom:8px}
-  .category-collection-grid{gap:11px}
-  .category-collection{margin-bottom:10px}
+  .all-menu-group-heading{font-size:22px;margin-top:0;padding-bottom:8px}
+  .category-collection{margin-bottom:20px}
+  .category-carousel-heading{gap:10px;margin-bottom:10px}
+  .category-carousel-controls{gap:6px}
+  .category-carousel-arrow{width:31px;height:31px;font-size:17px}
+  .category-collection-grid{gap:11px;padding-bottom:9px;scroll-snap-type:x mandatory}
+  .category-collection-grid>.card{flex-basis:83%;scroll-snap-align:center}
 }
 
 .hero-banner-cta{position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(22px,3vw,30px);z-index:4;display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:1px solid rgba(255,255,255,.72);border-radius:var(--button-radius);background:rgba(80,32,3,.94);color:#fff;text-decoration:none;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;white-space:nowrap;box-shadow:0 5px 18px rgba(0,0,0,.16);backdrop-filter:blur(6px);transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
@@ -716,12 +730,16 @@ function renderCategoryCollection(category, items) {
   const previewLimit = ["christmas menu", "premium menu", "mochi menu", "milk menu"].includes(normalizedKey) ? 3 : 6;
   const expanded = expandedCollections.has(key);
   const visibleItems = expanded ? items : items.slice(0, previewLimit);
+  const showArrows = visibleItems.length > 3;
   const toggle = items.length > previewLimit
     ? '<div class="category-collection-actions"><button type="button" class="view-all-collection-btn" data-collection-toggle="' + escapeHtml(key) + '" aria-expanded="' + (expanded ? "true" : "false") + '">' + (expanded ? "SHOW LESS" : "VIEW ALL COLLECTION") + '</button></div>'
     : "";
+  const controls = showArrows
+    ? '<div class="category-carousel-controls"><button class="category-carousel-arrow" type="button" data-carousel-category="' + escapeHtml(key) + '" data-carousel-dir="-1" aria-label="Previous ' + escapeHtml(categoryDisplayName(key)) + ' products">&#8592;</button><button class="category-carousel-arrow" type="button" data-carousel-category="' + escapeHtml(key) + '" data-carousel-dir="1" aria-label="Next ' + escapeHtml(categoryDisplayName(key)) + ' products">&#8594;</button></div>'
+    : "";
   return '<section class="category-collection" aria-label="' + escapeHtml(categoryDisplayName(key)) + '">' +
-    '<h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(key)) + '</h3>' +
-    '<div class="category-collection-grid">' + visibleItems.map((item,index) => productCard(item,false,index+1)).join("") + '</div>' +
+    '<div class="category-carousel-heading"><h3 class="all-menu-group-heading">' + escapeHtml(categoryDisplayName(key)) + '</h3>' + controls + '</div>' +
+    '<div class="category-collection-grid" data-category-track="' + escapeHtml(key) + '">' + visibleItems.map((item,index) => productCard(item,false,index+1)).join("") + '</div>' +
     toggle +
     '</section>';
 }
@@ -801,6 +819,18 @@ $("searchInput").addEventListener("input", () => {
   renderItems();
 });
 $("productGrid").addEventListener("click", event => {
+  const arrow = event.target.closest("[data-carousel-dir]");
+  if (arrow) {
+    const category = arrow.dataset.carouselCategory;
+    const track = [...$("productGrid").querySelectorAll("[data-category-track]")].find(node => node.dataset.categoryTrack === category);
+    if (track) {
+      const card = track.querySelector(".card");
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+      const step = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+      track.scrollBy({left:Number(arrow.dataset.carouselDir) * step,behavior:"smooth"});
+    }
+    return;
+  }
   const button = event.target.closest("[data-collection-toggle]");
   if (!button) return;
   const category = button.dataset.collectionToggle;
