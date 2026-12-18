@@ -164,3 +164,15 @@ The images use the existing public `menu-images` Storage bucket. No change to th
 7. To restore the text “Milk & Barley” wordmark, tick **Use the text wordmark instead of an uploaded logo** and save.
 
 The logo is stored in the existing public `menu-images` Storage bucket. The original moving animation and responsive layout are retained.
+
+
+## 16. Add the Our Customer Say section
+
+1. Open Supabase Dashboard → SQL Editor.
+2. Open `supabase/customer_testimonials.sql` in this repository, copy the SQL and run it once. This adds the `customer_testimonials` JSONB field to `website_settings`.
+3. Open Admin → Website Editor → **Our Customer Say**.
+4. Enter up to three approved customer reviews, the customer's display name and the rating (1–5 stars).
+5. Click **Save & publish**. The reviews appear directly below the Menu section and above the moving Milk & Barley marquee.
+6. Leave a review or its customer name blank to keep that review hidden from customers.
+
+Only genuine reviews with permission to publish should be entered. The website displays the wording, name and star rating exactly as saved in the editor.
