@@ -94,7 +94,7 @@ h2{font-family:var(--heading-font);font-weight:400;font-size:42px;color:var(--br
 .product-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .product-name{flex:1;min-width:0;font-family:Arial,sans-serif;font-size:16px;line-height:1.25;color:var(--brown);font-weight:750;margin:0 0 7px;text-transform:uppercase;letter-spacing:.015em}
 .product-desc{font-size:12px;line-height:1.5;color:var(--muted);min-height:36px;margin:0}
-.product-price{flex:0 0 auto;color:#211c17;font-size:15px;line-height:1.2;font-weight:800;white-space:nowrap;margin:0;padding:0 0 0 8px}
+.product-price{display:block;flex:0 0 auto;color:#211c17;font-size:15px;line-height:1.2;font-weight:800;white-space:nowrap;margin:2px 0 8px;padding:0}
 .state{padding:48px 20px;text-align:center;border:1px dashed #dddddd;border-radius:18px;color:var(--muted);font-size:13px;line-height:1.7}
 footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;letter-spacing:normal;background:var(--white)}
 .footer-shell{width:min(1200px,calc(100% - 40px));margin:0 auto}
@@ -123,7 +123,7 @@ footer#siteFooter{text-align:left;padding:34px 0 22px;border-top:1px solid var(-
 @media(max-width:560px){footer#siteFooter{padding:24px 0 18px}.footer-shell{width:calc(100% - 30px)}.footer-banner{aspect-ratio:2.4/1;border-radius:12px;margin-bottom:24px}.footer-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding-bottom:24px}.footer-brand-block{grid-column:1/-1}.footer-logo{width:155px;max-height:118px}.footer-info h3{font-size:13px}.footer-info p,.footer-info>a{font-size:11px}.footer-socials{gap:7px}.footer-socials a{width:34px;height:34px}}
 @media(max-width:380px){.footer-content{grid-template-columns:1fr}.footer-brand-block{grid-column:auto}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:190px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.nav{padding:7px 15px;min-height:72px}.brand-logo{width:min(var(--logo-width),105px)}.nav-note{font-size:8px}.hero{padding:35px 18px 26px;gap:20px}main{padding:12px 18px 55px}.menu-head{align-items:flex-start;flex-direction:column}h2{font-size:36px}.tools{width:100%}.search{width:100%;flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-image{aspect-ratio:1/1;height:auto;padding:7px}.product-image.portrait-product-image{aspect-ratio:4/5}.product-copy{padding:11px}.product-card-meta{min-height:27px;padding:6px 8px;font-size:8px}.product-title-row{gap:6px}.product-name{font-size:13px;line-height:1.25;margin:0 0 6px}.product-price{font-size:12px;padding-left:4px}.product-desc{font-size:10px;line-height:1.45;min-height:32px}}
+@media(max-width:560px){.nav{padding:7px 15px;min-height:72px}.brand-logo{width:min(var(--logo-width),105px)}.nav-note{font-size:8px}.hero{padding:35px 18px 26px;gap:20px}main{padding:12px 18px 55px}.menu-head{align-items:flex-start;flex-direction:column}h2{font-size:36px}.tools{width:100%}.search{width:100%;flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-image{aspect-ratio:1/1;height:auto;padding:7px}.product-image.portrait-product-image{aspect-ratio:4/5}.product-copy{padding:11px}.product-card-meta{min-height:27px;padding:6px 8px;font-size:8px}.product-title-row{gap:6px}.product-name{font-size:13px;line-height:1.25;margin:0 0 6px}.product-price{font-size:12px;margin:1px 0 7px;padding:0}.product-desc{font-size:10px;line-height:1.45;min-height:32px}}
 
 .hero.image-only{display:block;padding:34px 28px 38px}
 .hero.image-only #heroCopy{display:none}
@@ -2622,7 +2622,8 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
     (soldOut ? '<span class="product-soldout-badge">SOLD OUT</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
     '</div><div class="product-copy">' +
-    '<div class="product-title-row"><h3 class="product-name">' + escapeHtml(item.name) + '</h3><div class="product-price">' + money(item.price) + '</div></div>' +
+    '<div class="product-title-row"><h3 class="product-name">' + escapeHtml(item.name) + '</h3></div>' +
+    '<div class="product-price">' + money(item.price) + '</div>' +
     '<p class="product-desc">' + escapeHtml(item.description || "") + '</p></div></article>';
 }
 let mustTryAutoTimer = null;
