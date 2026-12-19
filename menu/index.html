@@ -1807,6 +1807,43 @@ h1,h2,h3,
     transform:translateY(-5px) scale(1.08);
   }
 }
+
+/* Trial cut-out treatment for two signature products on mobile only. */
+@media(max-width:560px){
+  body.menu-download-only .menu-card:has(.cutout-product-image){
+    overflow:visible;
+    position:relative;
+    isolation:isolate;
+  }
+  body.menu-download-only .menu-card .cutout-product-image{
+    position:relative;
+    z-index:3;
+    overflow:visible;
+    background:transparent;
+    margin-top:-16px;
+    margin-bottom:-20px;
+    padding:0 8px;
+  }
+  body.menu-download-only .menu-card .cutout-product-image img{
+    position:relative;
+    z-index:4;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transform:translateY(-5px) scale(1.2);
+    transform-origin:center 55%;
+    filter:drop-shadow(0 12px 9px rgba(0,0,0,.14));
+  }
+  body.menu-download-only .menu-card .cutout-product-image .product-bestseller-badge,
+  body.menu-download-only .menu-card .cutout-product-image .product-new-arrival-badge,
+  body.menu-download-only .menu-card .cutout-product-image .product-soldout-badge{
+    z-index:5;
+  }
+  body.menu-download-only .menu-card:has(.cutout-product-image) .product-copy{
+    position:relative;
+    z-index:2;
+  }
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -2554,7 +2591,9 @@ function renderCategories() {
 function productCard(item, showBestsellerBadge=false, itemNumber=1) {
   const portraitCategory = ["milk menu","cheese crunch"].includes(String(item.category || "").trim().toLowerCase());
   const soldOut=isProductSoldOut(item);
-  const imageClass = (portraitCategory ? "product-image portrait-product-image" : "product-image")+(soldOut?" is-sold-out":"");
+  const productNameKey=String(item.name||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ");
+  const cutoutProduct=["18 layer croissant tart","french lava cheese"].some(name=>productNameKey.includes(name));
+  const imageClass = (portraitCategory ? "product-image portrait-product-image" : "product-image")+(cutoutProduct?" cutout-product-image":"")+(soldOut?" is-sold-out":"");
   const itemIndex = String(itemNumber).padStart(2,"0");
   return '<article class="card menu-card">' +
     '<div class="product-card-meta"><span>' + escapeHtml(itemIndex) + '</span><span>' + escapeHtml(categoryDisplayName(item.category).toUpperCase()) + '</span></div>' +
