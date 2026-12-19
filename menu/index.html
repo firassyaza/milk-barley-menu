@@ -1715,6 +1715,32 @@ footer#siteFooter{background:var(--white);border-top-color:var(--line);color:var
     box-sizing:border-box;
   }
 }
+
+/* Category navigation inspired by compact icon tabs in the reference design. */
+.categories .category{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:42px;padding:0 18px;border:1px solid #e9e9e7;border-radius:9px;
+  background:#fff;color:#262626;font-size:12px;font-weight:700;
+  box-shadow:0 2px 8px rgba(0,0,0,.025);transition:background .18s,color .18s,border-color .18s;
+}
+.categories .category-icon{width:16px;height:16px;flex:0 0 16px;display:block}
+.categories .category:hover{background:#f7f7f5;border-color:#dededb;transform:none}
+.categories .category.active{background:#ed741d;border-color:#ed741d;color:#fff;box-shadow:0 4px 12px rgba(237,116,29,.18)}
+@media(max-width:560px){
+  body.menu-download-only #categoryFilters{
+    display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
+    align-items:center!important;gap:9px!important;width:100%!important;
+    margin:8px 0 18px!important;padding:4px 0 10px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    white-space:nowrap!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  body.menu-download-only #categoryFilters::-webkit-scrollbar{display:none}
+  body.menu-download-only #categoryFilters .category{
+    flex:0 0 auto!important;min-height:40px;padding:0 13px!important;
+    font-size:11px!important;white-space:nowrap!important;
+  }
+  body.menu-download-only #categoryFilters .category-icon{width:15px;height:15px;flex-basis:15px}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -2424,6 +2450,21 @@ function categoryDisplayName(category) {
   const key=String(category || "").trim();
   return websiteSettings?.category_titles?.[key] || websiteDefaults.category_titles[key] || key;
 }
+function categoryIcon(name) {
+  const icons = {
+    "All":'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    "Bestseller":'<path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9z"/>',
+    "New Arrival":'<path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+    "Christmas Menu":'<path d="m12 2-5 6h3l-5 6h5l-3 5h10l-3-5h5l-5-6h3z"/><path d="M12 19v3"/>',
+    "Signature Tart Menu":'<path d="M4 15c0-5 3.5-9 8-9s8 4 8 9"/><path d="M3 15h18l-2 5H5z"/><path d="M8 11c1-2 2.5-3 4-3s3 1 4 3"/>',
+    "Premium Menu":'<path d="m12 2 9 10-9 10L3 12z"/><path d="M3 12h18"/>',
+    "Mochi Menu":'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12c1.5-2 5.5-2 7 0"/>',
+    "Cheese Crunch":'<path d="M3 18 19 5l2 14H3z"/><circle cx="13" cy="14" r="1"/><circle cx="17" cy="11" r=".8"/>',
+    "Milk Menu":'<path d="M12 2.5S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/><path d="M9 15c.3 1.5 1.3 2.3 3 2.5"/>'
+  };
+  const svg=icons[name]||icons["All"];
+  return '<svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+svg+'</svg>';
+}
 function renderCategories() {
   const present = new Set(allItems.map(item => item.category).filter(Boolean));
   const ordered = MENU_CATEGORIES; // Keep all six PDF categories visible, even before products are added.
@@ -2434,7 +2475,8 @@ function renderCategories() {
   const total = allItems.filter(item => !isMilkMenuItem(item)).length;
   $("categoryFilters").innerHTML = categories.map(name => {
     const count = name === "All" ? total : name === "Bestseller" ? allItems.filter(item => item.is_bestseller).length : name === "New Arrival" ? allItems.filter(item => item.is_new_arrival).length : (counts[name]||0);
-    return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + escapeHtml(name === "All" ? "All Menu" : categoryDisplayName(name)) + '</button>';
+    const label = name === "All" ? "All Menu" : categoryDisplayName(name);
+    return '<button type="button" class="category ' + (name === activeCategory ? "active" : "") + '" data-category="' + escapeHtml(name) + '">' + categoryIcon(name) + '<span>' + escapeHtml(label) + '</span></button>';
   }).join("");
   $("categoryFilters").querySelectorAll("[data-category]").forEach(button => button.addEventListener("click", () => {
     activeCategory = button.dataset.category;
