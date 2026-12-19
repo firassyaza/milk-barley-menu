@@ -2622,8 +2622,8 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
     (soldOut ? '<span class="product-soldout-badge">SOLD OUT</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
     '</div><div class="product-copy">' +
-    '<div class="product-title-row"><h3 class="product-name">' + escapeHtml(item.name) + '</h3></div>' +
-    '<div class="product-bottom-row"><p class="product-desc">' + escapeHtml(item.description || "") + '</p><div class="product-price">' + money(item.price) + '</div></div></div></article>';
+    '<div class="product-title-row"><h3 class="product-name">' + escapeHtml(item.name) + '</h3><div class="product-price">' + money(item.price) + '</div></div>' +
+    '<p class="product-desc">' + escapeHtml(item.description || "") + '</p></div></article>';
 }
 let mustTryAutoTimer = null;
 let mustTryAutoPaused = false;
@@ -2899,11 +2899,10 @@ loadMenu();
   body.menu-download-only .menu-card .product-image{aspect-ratio:1/1;background:#fff;padding:7px 7px 2px;overflow:hidden}
   body.menu-download-only .menu-card .product-image img{width:100%;height:100%;object-fit:contain;transform:none;filter:none}
   body.menu-download-only .menu-card .product-copy{padding:8px 10px 11px;background:#fff}
-  body.menu-download-only .menu-card .product-title-row{display:block}
-  body.menu-download-only .menu-card .product-name{font-family:Poppins,Arial,sans-serif;font-size:11px;line-height:1.35;font-weight:700;letter-spacing:0;text-transform:none;color:#171717;margin:0 0 7px;min-height:30px}
-  body.menu-download-only .menu-card .product-bottom-row{display:flex;align-items:flex-end;justify-content:space-between;gap:5px}
-  body.menu-download-only .menu-card .product-desc{font-size:9px;line-height:1.3;color:#b1ada8;min-height:0;flex:1;margin:0}
-  body.menu-download-only .menu-card .product-price{font-size:11px;line-height:1.2;font-weight:800;color:#171717;margin:0;padding:0;flex:0 0 auto}
+  body.menu-download-only .menu-card .product-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:0 0 10px}
+  body.menu-download-only .menu-card .product-name{font-family:Poppins,Arial,sans-serif;font-size:11px;line-height:1.35;font-weight:700;letter-spacing:0;text-transform:none;color:#171717;margin:0;min-height:0;flex:1;min-width:0}
+  body.menu-download-only .menu-card .product-price{font-size:11px;line-height:1.2;font-weight:800;color:#171717;margin:0 0 1px;padding:0;flex:0 0 auto;white-space:nowrap}
+  body.menu-download-only .menu-card .product-desc{font-size:9px;line-height:1.4;color:#8e8982;min-height:0;margin:0;padding-top:0}
   body.menu-download-only .menu-card:has(.cutout-product-image){overflow:visible}
   body.menu-download-only .menu-card .cutout-product-image{overflow:visible;background:transparent}
   body.menu-download-only .menu-card .cutout-product-image img{transform:translateY(-5px) scale(1.08);filter:drop-shadow(0 8px 6px rgba(0,0,0,.10))}
