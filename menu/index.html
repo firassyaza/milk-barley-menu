@@ -1769,6 +1769,44 @@ h1,h2,h3,
 }
 .product-name{font-weight:600;letter-spacing:-.02em}
 .product-desc,.subnote{font-weight:400}
+
+/* Mobile-only product cut-out effect: let tart photos lift out of their image panel. */
+@media(max-width:560px){
+  body.menu-download-only .menu-card{
+    overflow:visible;
+    position:relative;
+    isolation:isolate;
+    border-radius:20px;
+  }
+  body.menu-download-only .menu-card .product-card-meta{
+    position:relative;
+    z-index:1;
+    border-radius:20px 20px 0 0;
+  }
+  body.menu-download-only .menu-card .product-image{
+    position:relative;
+    z-index:2;
+    overflow:visible;
+    padding:4px 5px 0;
+    background:transparent;
+  }
+  body.menu-download-only .menu-card .product-image img{
+    position:relative;
+    z-index:2;
+    transform:translateY(-9px) scale(1.12);
+    transform-origin:center 58%;
+    filter:drop-shadow(0 9px 7px rgba(0,0,0,.10));
+  }
+  body.menu-download-only .menu-card .product-copy{
+    position:relative;
+    z-index:1;
+    background:var(--white);
+    border-radius:0 0 20px 20px;
+  }
+  body.menu-download-only .menu-card .product-image.portrait-product-image img{
+    transform:translateY(-5px) scale(1.08);
+  }
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
