@@ -2232,6 +2232,44 @@ body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badg
   padding:0 12px!important;
   background:transparent!important;
 }
+body.menu-download-only .category-collection-grid>.card .new-arrival-row,
+body.menu-download-only #bestsellerGrid>.card .new-arrival-row{
+  margin-top:145px!important;
+}
+body.menu-download-only .category-collection-grid>.card .new-arrival-row .product-new-arrival-badge,
+body.menu-download-only #bestsellerGrid>.card .new-arrival-row .product-new-arrival-badge{
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  max-width:calc(100% - 12px)!important;
+  margin:0!important;
+  padding:9px 15px!important;
+  border-radius:999px!important;
+  background:#D7F2E1!important;
+  color:#315C45!important;
+  font-family:Poppins,Arial,sans-serif!important;
+  font-size:9px!important;
+  line-height:1!important;
+  font-weight:850!important;
+  letter-spacing:.10em!important;
+  box-shadow:0 5px 13px rgba(48,62,41,.18)!important;
+}
+body.menu-download-only .category-collection-grid>.card .new-arrival-row .product-new-arrival-badge:before,
+body.menu-download-only #bestsellerGrid>.card .new-arrival-row .product-new-arrival-badge:before{
+  content:""!important;
+  display:inline-block!important;
+  width:6px!important;height:6px!important;flex:0 0 6px!important;
+  margin-right:7px!important;border-radius:50%!important;
+  background:#6F8065!important;
+}
+body.menu-download-only .category-collection-grid>.card:has(.new-arrival-row):not(.has-bestseller-badge) .product-copy,
+body.menu-download-only #bestsellerGrid>.card:has(.new-arrival-row):not(.has-bestseller-badge) .product-copy{
+  margin-top:0!important;
+}
 body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
 body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
   position:static!important;
@@ -2381,6 +2419,20 @@ body.menu-download-only #bestsellerGrid>.card .product-price{
     min-height:30px!important;
     margin-top:108px!important;
     padding:0 7px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .new-arrival-row,
+  body.menu-download-only #bestsellerGrid>.card .new-arrival-row{
+    flex-basis:30px!important;
+    height:30px!important;
+    min-height:30px!important;
+    margin-top:108px!important;
+    padding:0 7px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .new-arrival-row .product-new-arrival-badge,
+  body.menu-download-only #bestsellerGrid>.card .new-arrival-row .product-new-arrival-badge{
+    padding:7px 11px!important;
+    font-size:8px!important;
+    letter-spacing:.055em!important;
   }
   body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
   body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
@@ -3261,11 +3313,11 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
     '</div>' +
     (showFavouriteBadge ? '<div class="product-badge-row"><span class="product-bestseller-badge">CUSTOMER FAVOURITE</span></div>' : '') +
+    (item.is_new_arrival ? '<div class="product-badge-row new-arrival-row"><span class="product-new-arrival-badge">NEW ARRIVAL</span></div>' : '') +
     '<div class="product-copy">' +
     '<div class="product-title-row"><h3 class="product-name">' + escapeHtml(item.name) + '</h3></div>' +
     '<p class="product-desc">' + escapeHtml(item.description || "") + '</p>' +
     '<div class="product-price">' + money(item.price) + '</div>' +
-    (item.is_new_arrival ? '<span class="product-new-arrival-badge">NEW ARRIVAL</span>' : '') +
     '</div></article>';
 }
 let mustTryAutoTimer = null;
