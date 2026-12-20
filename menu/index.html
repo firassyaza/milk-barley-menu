@@ -2120,53 +2120,6 @@ h1,h2,h3,
 }
 
 
-/* Product-card-only styling: preserve all existing page, header, search and category layouts */
-body.menu-download-only .category-collection-grid>.card,
-body.menu-download-only #bestsellerGrid>.card{
-  position:relative;display:flex;flex-direction:column;min-width:0;
-  overflow:visible!important;border:1px solid rgba(75,58,42,.075)!important;
-  border-radius:22px!important;background:#fff!important;
-  box-shadow:0 3px 8px rgba(42,31,20,.025),0 12px 26px rgba(42,31,20,.055),0 24px 42px rgba(42,31,20,.025)!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image,
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  position:relative;z-index:2;overflow:visible!important;
-  background:transparent!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image img,
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  object-fit:contain!important;object-position:center;
-  transform:translateY(-5px) scale(1.12);
-  filter:drop-shadow(0 12px 10px rgba(50,38,25,.16));
-}
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid>.card .product-copy{
-  position:relative;z-index:3;background:#fff!important;
-  border-radius:0 0 22px 22px;
-}
-body.menu-download-only .category-collection-grid>.card .product-title-row,
-body.menu-download-only #bestsellerGrid>.card .product-title-row{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-}
-body.menu-download-only .category-collection-grid>.card .product-name,
-body.menu-download-only #bestsellerGrid>.card .product-name{
-  flex:1;min-width:0;
-}
-body.menu-download-only .category-collection-grid>.card .product-price,
-body.menu-download-only #bestsellerGrid>.card .product-price{
-  flex:0 0 auto;white-space:nowrap;font-weight:800;
-}
-body.menu-download-only .category-collection-grid>.card .product-desc,
-body.menu-download-only #bestsellerGrid>.card .product-desc{
-  color:#aaa49c;line-height:1.5;
-}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card .product-image img,
-  body.menu-download-only #bestsellerGrid>.card .product-image img{
-    transform:translateY(-4px) scale(1.1);
-  }
-}
-
 /* Desktop/tablet category buttons only — leave phone sizing unchanged */
 @media(min-width:561px){
   body.menu-download-only #categoryFilters{
@@ -2185,1252 +2138,275 @@ body.menu-download-only #bestsellerGrid>.card .product-desc{
 }
 
 
-/* Floating pastry card treatment based on the supplied mobile reference */
+
+/* Unified Milk & Barley product card system — one source of truth */
+body.menu-download-only .category-collection-grid,
+body.menu-download-only #bestsellerGrid{
+  align-items:start!important;
+  row-gap:78px!important;
+  overflow:visible!important;
+}
 body.menu-download-only .category-collection-grid>.card,
 body.menu-download-only #bestsellerGrid>.card{
-  border-radius:24px!important;
-  background:#fff!important;
-  border:1px solid rgba(42,34,24,.07)!important;
-  box-shadow:0 8px 24px rgba(33,26,18,.055),0 18px 34px rgba(33,26,18,.035)!important;
-  overflow:visible!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image,
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  position:relative!important;z-index:2!important;
-  overflow:visible!important;background:transparent!important;
-  padding:8px 12px 0!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image img,
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  object-fit:contain!important;object-position:center!important;
-  transform:translateY(-18px) scale(1.12)!important;
-  transform-origin:center bottom!important;
-  filter:drop-shadow(0 13px 10px rgba(45,34,22,.17))!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid>.card .product-copy{
-  position:relative!important;z-index:3!important;
-  background:#fff!important;border-radius:0 0 24px 24px!important;
-  padding-top:0!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-title-row,
-body.menu-download-only #bestsellerGrid>.card .product-title-row{
-  display:flex!important;align-items:flex-start!important;
-  justify-content:space-between!important;gap:8px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-name,
-body.menu-download-only #bestsellerGrid>.card .product-name{flex:1;min-width:0}
-body.menu-download-only .category-collection-grid>.card .product-price,
-body.menu-download-only #bestsellerGrid>.card .product-price{flex:0 0 auto;white-space:nowrap}
-body.menu-download-only .category-collection-grid>.card .product-desc,
-body.menu-download-only #bestsellerGrid>.card .product-desc{margin-top:8px!important}
-body.menu-download-only .product-image.product-18-layer img{
-  transform:translateY(-22px) scale(1.04)!important;
-}
-body.menu-download-only .product-image.product-french-lava img{
-  transform:translateY(-18px) scale(1.32)!important;
-}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card .product-image,
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    padding:8px 8px 0!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-image img,
-  body.menu-download-only #bestsellerGrid>.card .product-image img{
-    transform:translateY(-14px) scale(1.1)!important;
-  }
-  body.menu-download-only .product-image.product-18-layer img{
-    transform:translateY(-19px) scale(1.02)!important;
-  }
-  body.menu-download-only .product-image.product-french-lava img{
-    transform:translateY(-14px) scale(1.28)!important;
-  }
-}
-
-
-/* Bestseller badge sits below the pastry; add breathing room after the section title */
-body.menu-download-only #bestsellerSection .bestseller-heading{
-  margin-bottom:30px!important;
-}
-body.menu-download-only #bestsellerSection .bestseller-heading h2{
-  margin-bottom:0!important;
-}
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  aspect-ratio:1.22/1!important;
-  height:auto!important;
-  overflow:visible!important;
-  padding:10px 14px 0!important;
-  margin:0!important;
-}
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  width:100%!important;height:100%!important;object-fit:contain!important;
-  transform:translateY(-6px) scale(1.04)!important;
-  filter:drop-shadow(0 12px 9px rgba(45,34,22,.15))!important;
-}
-body.menu-download-only #bestsellerGrid .product-badge-row{
-  display:flex;justify-content:center;align-items:center;
-  position:relative;z-index:4;padding:3px 14px 10px;
-  min-height:36px;background:#fff;
-}
-body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-  position:static!important;left:auto!important;right:auto!important;
-  top:auto!important;bottom:auto!important;transform:none!important;
-  display:inline-flex;align-items:center;justify-content:center;
-  margin:0!important;padding:8px 16px!important;
-  font-size:10px!important;line-height:1!important;
-  white-space:nowrap;max-width:100%;
-}
-body.menu-download-only #bestsellerGrid .product-copy{
-  padding-top:5px!important;
-}
-@media(max-width:800px){
-  body.menu-download-only #bestsellerSection .bestseller-heading{
-    margin-bottom:22px!important;
-  }
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    aspect-ratio:1.12/1!important;padding:8px 8px 0!important;
-  }
-  body.menu-download-only #bestsellerGrid>.card .product-image img{
-    transform:translateY(-4px) scale(1.03)!important;
-  }
-  body.menu-download-only #bestsellerGrid .product-badge-row{
-    min-height:32px;padding:2px 9px 8px;
-  }
-  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:7px 10px!important;font-size:8px!important;letter-spacing:.07em!important;
-  }
-  body.menu-download-only #bestsellerGrid .product-copy{
-    padding-top:4px!important;
-  }
-}
-
-
-/* Bestseller: flow badge beneath image and remove excess image-stage whitespace */
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  aspect-ratio:1.48/1!important;
-  height:auto!important;
-  max-height:340px!important;
-  overflow:visible!important;
-  padding:8px 14px 0!important;
-  margin:0!important;
-}
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  width:100%!important;height:100%!important;
-  object-fit:contain!important;object-position:center bottom!important;
-  transform:translateY(-5px) scale(1.02)!important;
-  filter:drop-shadow(0 11px 9px rgba(45,34,22,.14))!important;
-}
-body.menu-download-only #bestsellerGrid .product-copy{
-  padding-top:0!important;
-}
-body.menu-download-only #bestsellerGrid .product-badge-row{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  position:relative!important;z-index:4!important;
-  width:100%;min-height:34px;height:auto;
-  margin:0 0 12px!important;padding:0 12px!important;
-  background:transparent!important;
-}
-body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-  position:static!important;inset:auto!important;transform:none!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  margin:0!important;padding:8px 16px!important;
-  font-size:9px!important;line-height:1!important;
-  white-space:nowrap!important;
-}
-@media(max-width:800px){
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    aspect-ratio:1.22/1!important;max-height:none!important;
-    padding:7px 8px 0!important;
-  }
-  body.menu-download-only #bestsellerGrid>.card .product-image img{
-    transform:translateY(-4px) scale(1.01)!important;
-  }
-  body.menu-download-only #bestsellerGrid .product-badge-row{
-    min-height:30px;margin-bottom:9px!important;padding:0 8px!important;
-  }
-  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:7px 10px!important;font-size:8px!important;letter-spacing:.07em!important;
-  }
-}
-
-
-/* Bestseller badge/image spacing for BOTH bestseller tab and featured bestseller section */
-body.menu-download-only .category-collection-grid .product-badge-row,
-body.menu-download-only #bestsellerGrid .product-badge-row{
-  display:flex!important;position:relative!important;inset:auto!important;
-  align-items:center!important;justify-content:center!important;
-  width:100%!important;min-height:34px!important;height:auto!important;
-  margin:0!important;padding:2px 12px 10px!important;
-  background:#fff!important;z-index:4!important;
-}
-body.menu-download-only .category-collection-grid .product-badge-row .product-bestseller-badge,
-body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-  position:static!important;inset:auto!important;transform:none!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  margin:0!important;padding:8px 16px!important;
-  font-size:9px!important;line-height:1!important;white-space:nowrap!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image,
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  aspect-ratio:1.42/1!important;height:auto!important;max-height:none!important;
-  padding:8px 12px 0!important;margin:0!important;overflow:visible!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image img,
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  width:100%!important;height:100%!important;object-fit:contain!important;
-  object-position:center bottom!important;
-  transform:translateY(-5px) scale(1.04)!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid>.card .product-copy{
-  padding-top:4px!important;
-}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card .product-image,
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    aspect-ratio:1.18/1!important;padding:7px 8px 0!important;
-  }
-  body.menu-download-only .category-collection-grid .product-badge-row,
-  body.menu-download-only #bestsellerGrid .product-badge-row{
-    min-height:30px!important;padding:1px 8px 8px!important;
-  }
-  body.menu-download-only .category-collection-grid .product-badge-row .product-bestseller-badge,
-  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:7px 10px!important;font-size:8px!important;letter-spacing:.07em!important;
-  }
-}
-
-
-/* Final card polish: identical image-stage height and consistent product scale */
-body.menu-download-only #bestsellerGrid{
-  align-items:stretch!important;
-}
-body.menu-download-only #bestsellerGrid>.card{
-  align-self:stretch!important;
+  box-sizing:border-box!important;
+  position:relative!important;
   display:flex!important;
   flex-direction:column!important;
-  height:100%!important;
-}
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  box-sizing:border-box!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
   width:100%!important;
-  height:290px!important;
-  min-height:290px!important;
-  max-height:290px!important;
-  aspect-ratio:auto!important;
-  flex:0 0 290px!important;
-  display:flex!important;
-  align-items:flex-end!important;
-  justify-content:center!important;
-  padding:12px 22px 8px!important;
-  margin:0!important;
+  max-width:none!important;
+  height:382px!important;
+  min-height:382px!important;
+  max-height:382px!important;
+  margin:62px 0 0!important;
+  padding:0 0 18px!important;
   overflow:visible!important;
-  background:transparent!important;
-}
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  display:block!important;
-  width:100%!important;height:100%!important;
-  object-fit:contain!important;object-position:center bottom!important;
-  transform:scale(1.08)!important;
-  filter:drop-shadow(0 12px 9px rgba(45,34,22,.14))!important;
-}
-body.menu-download-only #bestsellerGrid .product-badge-row{
-  box-sizing:border-box!important;
-  min-height:42px!important;height:42px!important;
-  flex:0 0 42px!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  margin:0!important;padding:0 12px!important;background:#fff!important;
-}
-body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-  position:static!important;transform:none!important;
-  margin:0!important;padding:8px 16px!important;
-}
-body.menu-download-only #bestsellerGrid .product-copy{
-  flex:1 1 auto!important;min-height:0!important;
-  padding:4px 16px 18px!important;
-  display:flex!important;flex-direction:column!important;
-}
-body.menu-download-only #bestsellerGrid .product-title-row{
-  flex:0 0 auto!important;margin:0 0 9px!important;
-}
-body.menu-download-only #bestsellerGrid .product-desc{
-  margin:0!important;min-height:0!important;
-}
-/* Balance the three signature bestseller images inside the shared image stage */
-body.menu-download-only #bestsellerGrid .product-image.product-18-layer img{
-  transform:scale(.88)!important;
-}
-body.menu-download-only #bestsellerGrid .product-image.product-french-lava img{
-  transform:scale(1.18)!important;
-}
-@media(max-width:800px){
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    height:190px!important;min-height:190px!important;max-height:190px!important;
-    flex-basis:190px!important;padding:8px 10px 5px!important;
-  }
-  body.menu-download-only #bestsellerGrid>.card .product-image img{
-    transform:scale(1.08)!important;
-  }
-  body.menu-download-only #bestsellerGrid .product-image.product-18-layer img{
-    transform:scale(.9)!important;
-  }
-  body.menu-download-only #bestsellerGrid .product-image.product-french-lava img{
-    transform:scale(1.16)!important;
-  }
-  body.menu-download-only #bestsellerGrid .product-badge-row{
-    min-height:36px!important;height:36px!important;flex-basis:36px!important;
-  }
-  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:7px 11px!important;font-size:8px!important;
-  }
-  body.menu-download-only #bestsellerGrid .product-copy{
-    padding:3px 12px 14px!important;
-  }
-}
-/* Keep the normal category cards aligned to the same clean image stage */
-body.menu-download-only .category-collection-grid>.card .product-image{
-  box-sizing:border-box!important;
-  height:260px!important;min-height:260px!important;max-height:260px!important;
-  aspect-ratio:auto!important;flex:0 0 260px!important;
-  display:flex!important;align-items:flex-end!important;justify-content:center!important;
-  padding:10px 18px 6px!important;background:transparent!important;overflow:visible!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image img{
-  object-fit:contain!important;object-position:center bottom!important;
-  transform:scale(1.08)!important;
-  filter:drop-shadow(0 12px 9px rgba(45,34,22,.14))!important;
-}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card .product-image{
-    height:180px!important;min-height:180px!important;max-height:180px!important;
-    flex-basis:180px!important;padding:8px 9px 5px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-image img{
-    transform:scale(1.06)!important;
-  }
-}
-
-
-/* Warm floating product cards inspired by the supplied Milk & Barley card reference.
-   Scoped only to product cards; page header, hero, search and category nav stay unchanged. */
-body.menu-download-only .category-collection-grid>.card,
-body.menu-download-only #bestsellerGrid>.card{
-  position:relative!important;
-  display:flex!important;flex-direction:column!important;
-  overflow:visible!important;
-  min-width:0!important;
-  min-height:405px!important;
-  margin-top:62px!important;
-  padding-top:0!important;
-  border:1px solid rgba(91,57,36,.07)!important;
+  isolation:isolate;
+  border:1px solid rgba(85,57,38,.09)!important;
   border-radius:25px!important;
-  background:#fffefa!important;
-  box-shadow:0 12px 28px rgba(48,29,17,.075),0 3px 9px rgba(48,29,17,.035)!important;
+  background:linear-gradient(160deg,#fff 0%,#fffefa 100%)!important;
+  box-shadow:0 5px 12px rgba(49,33,21,.035),0 16px 34px rgba(49,33,21,.075)!important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+@media(hover:hover){
+  body.menu-download-only .category-collection-grid>.card:hover,
+  body.menu-download-only #bestsellerGrid>.card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(156,123,83,.25)!important;
+    box-shadow:0 9px 18px rgba(49,33,21,.05),0 22px 42px rgba(49,33,21,.10)!important;
+  }
 }
 body.menu-download-only .category-collection-grid>.card .product-image,
 body.menu-download-only #bestsellerGrid>.card .product-image{
   position:absolute!important;
-  top:-66px!important;left:5%!important;right:5%!important;
-  width:90%!important;height:230px!important;min-height:230px!important;
-  max-height:230px!important;aspect-ratio:auto!important;flex:none!important;
-  display:flex!important;align-items:flex-end!important;justify-content:center!important;
-  overflow:visible!important;margin:0!important;padding:0 7px 5px!important;
-  background:transparent!important;z-index:3!important;
+  top:-60px!important;
+  left:5%!important;
+  right:5%!important;
+  width:90%!important;
+  height:205px!important;
+  min-height:205px!important;
+  max-height:205px!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:0 7px 4px!important;
+  overflow:visible!important;
+  background:transparent!important;
+  z-index:3!important;
 }
 body.menu-download-only .category-collection-grid>.card .product-image img,
 body.menu-download-only #bestsellerGrid>.card .product-image img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:contain!important;object-position:center bottom!important;
-  transform:scale(1.03)!important;
-  filter:drop-shadow(0 12px 8px rgba(55,35,20,.17))!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  transform:scale(1.20)!important;
+  transform-origin:center bottom!important;
+  filter:drop-shadow(0 12px 9px rgba(53,36,22,.17))!important;
 }
-body.menu-download-only .category-collection-grid>.card .product-badge-row,
-body.menu-download-only #bestsellerGrid>.card .product-badge-row{
-  position:relative!important;z-index:4!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 36px!important;height:36px!important;min-height:36px!important;
-  margin:158px 0 0!important;padding:0 12px!important;
+body.menu-download-only .product-image.product-18-layer img{
+  transform:scale(1.16)!important;
+}
+body.menu-download-only .product-image.product-french-lava img{
+  transform:scale(1.34)!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-new-arrival-badge,
+body.menu-download-only #bestsellerGrid>.card .product-new-arrival-badge{
+  z-index:5!important;
+}
+body.menu-download-only .category-collection-grid>.card.has-bestseller-badge .product-badge-row,
+body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badge-row{
+  position:relative!important;
+  z-index:4!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 38px!important;
+  width:100%!important;
+  height:38px!important;
+  min-height:38px!important;
+  margin:145px 0 0!important;
+  padding:0 12px!important;
   background:transparent!important;
 }
-body.menu-download-only .category-collection-grid>.card .product-badge-row.is-empty,
-body.menu-download-only #bestsellerGrid>.card .product-badge-row.is-empty{
-  visibility:hidden!important;
-}
 body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-body.menu-download-only #bestsellerGrid>.card .product-badge-row .product-bestseller-badge{
-  position:static!important;inset:auto!important;transform:none!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  margin:0!important;padding:8px 17px!important;
-  border-radius:999px!important;background:#111!important;color:#fff!important;
-  border:1px solid rgba(232,205,136,.75)!important;
-  font-family:Poppins,Arial,sans-serif!important;font-size:10px!important;
-  line-height:1!important;font-weight:800!important;letter-spacing:.08em!important;
-  white-space:nowrap!important;box-shadow:0 5px 13px rgba(0,0,0,.17)!important;
+body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:9px 17px!important;
+  border:1px solid rgba(232,205,136,.78)!important;
+  border-radius:999px!important;
+  background:#171310!important;
+  color:#fff!important;
+  font-family:Poppins,Arial,sans-serif!important;
+  font-size:10px!important;
+  line-height:1!important;
+  font-weight:800!important;
+  letter-spacing:.085em!important;
+  white-space:nowrap!important;
+  box-shadow:0 5px 13px rgba(0,0,0,.16)!important;
+}
+body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
+body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
+  margin-top:150px!important;
 }
 body.menu-download-only .category-collection-grid>.card .product-copy,
 body.menu-download-only #bestsellerGrid>.card .product-copy{
-  position:relative!important;z-index:2!important;
-  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
-  align-items:stretch!important;
-  padding:12px 20px 22px!important;
-  text-align:center!important;background:transparent!important;
-  border-radius:0 0 25px 25px!important;
+  position:relative!important;
+  z-index:2!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin-bottom:0!important;
+  padding:13px 20px 0!important;
+  text-align:center!important;
+  background:transparent!important;
 }
 body.menu-download-only .category-collection-grid>.card .product-title-row,
 body.menu-download-only #bestsellerGrid>.card .product-title-row{
-  display:block!important;flex:0 0 auto!important;
-  margin:0 0 8px!important;text-align:center!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+  text-align:center!important;
 }
 body.menu-download-only .category-collection-grid>.card .product-name,
 body.menu-download-only #bestsellerGrid>.card .product-name{
-  display:block!important;min-width:0!important;width:100%!important;
-  margin:0!important;text-align:center!important;
-  color:#211b17!important;font-family:Poppins,Arial,sans-serif!important;
-  font-size:16px!important;line-height:1.3!important;
-  font-weight:750!important;letter-spacing:-.02em!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  color:#211b17!important;
+  font-family:Poppins,Arial,sans-serif!important;
+  font-size:16px!important;
+  line-height:1.34!important;
+  font-weight:800!important;
+  letter-spacing:-.018em!important;
+  text-align:center!important;
   text-transform:uppercase!important;
 }
 body.menu-download-only .category-collection-grid>.card .product-desc,
 body.menu-download-only #bestsellerGrid>.card .product-desc{
-  flex:1 1 auto!important;min-height:0!important;
-  margin:0 auto 15px!important;padding:0!important;
-  max-width:95%!important;text-align:center!important;
-  color:#9a938c!important;font-family:Poppins,Arial,sans-serif!important;
-  font-size:13px!important;line-height:1.45!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-price,
-body.menu-download-only #bestsellerGrid>.card .product-price{
-  display:block!important;flex:0 0 auto!important;
-  width:100%!important;margin:auto 0 0!important;padding:0!important;
-  text-align:center!important;color:#211b17!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0 auto 12px!important;
+  padding:0!important;
+  color:#999189!important;
   font-family:Poppins,Arial,sans-serif!important;
-  font-size:16px!important;line-height:1.2!important;font-weight:850!important;
-}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card,
-  body.menu-download-only #bestsellerGrid>.card{
-    min-height:330px!important;margin-top:48px!important;border-radius:21px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-image,
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    top:-52px!important;height:178px!important;min-height:178px!important;
-    max-height:178px!important;width:92%!important;left:4%!important;right:4%!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-badge-row,
-  body.menu-download-only #bestsellerGrid>.card .product-badge-row{
-    flex-basis:31px!important;height:31px!important;min-height:31px!important;
-    margin-top:120px!important;padding:0 8px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-  body.menu-download-only #bestsellerGrid>.card .product-badge-row .product-bestseller-badge{
-    padding:7px 10px!important;font-size:8px!important;letter-spacing:.06em!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-copy,
-  body.menu-download-only #bestsellerGrid>.card .product-copy{
-    padding:8px 12px 15px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-name,
-  body.menu-download-only #bestsellerGrid>.card .product-name{
-    font-size:11px!important;line-height:1.3!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-desc,
-  body.menu-download-only #bestsellerGrid>.card .product-desc{
-    font-size:9px!important;line-height:1.4!important;
-    margin-bottom:10px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-price,
-  body.menu-download-only #bestsellerGrid>.card .product-price{
-    font-size:12px!important;
-  }
-}
-
-
-/* Compact premium card correction: keep floating pastry, remove dead space */
-body.menu-download-only .category-collection-grid>.card,
-body.menu-download-only #bestsellerGrid>.card{
-  min-height:0!important;height:auto!important;margin-top:58px!important;
-  padding:0 0 18px!important;display:flex!important;flex-direction:column!important;
-  align-self:stretch!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image,
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  top:-66px!important;height:214px!important;min-height:214px!important;
-  max-height:214px!important;width:92%!important;left:4%!important;right:4%!important;
-  padding:0 4px 4px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image img,
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  width:100%!important;height:100%!important;object-fit:contain!important;
-  object-position:center bottom!important;transform:scale(1.24)!important;
-  filter:drop-shadow(0 12px 8px rgba(55,35,20,.17))!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-badge-row,
-body.menu-download-only #bestsellerGrid>.card .product-badge-row{
-  flex:0 0 34px!important;height:34px!important;min-height:34px!important;
-  margin:139px 0 0!important;padding:0 10px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid>.card .product-copy{
-  flex:0 0 auto!important;min-height:0!important;padding:8px 18px 0!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;
+  font-size:12.5px!important;
+  line-height:1.52!important;
   text-align:center!important;
 }
-body.menu-download-only .category-collection-grid>.card .product-title-row,
-body.menu-download-only #bestsellerGrid>.card .product-title-row{
-  display:block!important;flex:0 0 auto!important;width:100%!important;
-  margin:0 0 13px!important;text-align:center!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-name,
-body.menu-download-only #bestsellerGrid>.card .product-name{
-  display:block!important;width:100%!important;margin:0!important;
-  text-align:center!important;font-size:15px!important;line-height:1.3!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-desc,
-body.menu-download-only #bestsellerGrid>.card .product-desc{
-  flex:0 0 auto!important;min-height:0!important;max-height:none!important;
-  width:100%!important;margin:0 auto 14px!important;padding:0!important;
-  text-align:center!important;font-size:12px!important;line-height:1.45!important;
-}
 body.menu-download-only .category-collection-grid>.card .product-price,
 body.menu-download-only #bestsellerGrid>.card .product-price{
-  display:block!important;flex:0 0 auto!important;width:100%!important;
-  margin:0!important;padding:0!important;text-align:center!important;
-  font-size:15px!important;font-weight:850!important;
-}
-body.menu-download-only .product-image.product-18-layer img{transform:scale(1.12)!important}
-body.menu-download-only .product-image.product-french-lava img{transform:scale(1.32)!important}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card,
-  body.menu-download-only #bestsellerGrid>.card{
-    margin-top:48px!important;padding-bottom:15px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-image,
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    top:-54px!important;height:172px!important;min-height:172px!important;max-height:172px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-badge-row,
-  body.menu-download-only #bestsellerGrid>.card .product-badge-row{
-    flex-basis:30px!important;height:30px!important;min-height:30px!important;margin-top:112px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:7px 10px!important;font-size:8px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-copy,
-  body.menu-download-only #bestsellerGrid>.card .product-copy{padding:6px 12px 0!important}
-  body.menu-download-only .category-collection-grid>.card .product-name,
-  body.menu-download-only #bestsellerGrid>.card .product-name{font-size:11px!important}
-  body.menu-download-only .category-collection-grid>.card .product-desc,
-  body.menu-download-only #bestsellerGrid>.card .product-desc{margin-bottom:10px!important;font-size:9px!important}
-  body.menu-download-only .category-collection-grid>.card .product-price,
-  body.menu-download-only #bestsellerGrid>.card .product-price{font-size:12px!important}
-  body.menu-download-only .product-image.product-18-layer img{transform:scale(1.1)!important}
-  body.menu-download-only .product-image.product-french-lava img{transform:scale(1.28)!important}
-}
-
-
-/* Clean, compact premium product cards — no invisible badge spacer */
-body.menu-download-only .category-collection-grid,
-body.menu-download-only #bestsellerGrid{
-  grid-auto-rows:auto!important;
-  align-items:start!important;
-}
-body.menu-download-only .category-collection-grid>.card,
-body.menu-download-only #bestsellerGrid>.card{
-  position:relative!important;
-  display:flex!important;flex-direction:column!important;
-  justify-content:flex-start!important;align-self:start!important;
-  height:auto!important;min-height:0!important;
-  margin-top:56px!important;padding:0 0 18px!important;
-  overflow:visible!important;
-  border-radius:24px!important;background:#fffefa!important;
-  border:1px solid rgba(91,57,36,.07)!important;
-  box-shadow:0 12px 28px rgba(48,29,17,.075),0 3px 9px rgba(48,29,17,.035)!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image,
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  position:absolute!important;top:-62px!important;
-  left:5%!important;right:5%!important;width:90%!important;
-  height:198px!important;min-height:198px!important;max-height:198px!important;
-  aspect-ratio:auto!important;flex:none!important;
-  display:flex!important;align-items:flex-end!important;justify-content:center!important;
-  margin:0!important;padding:0 8px 4px!important;
-  overflow:visible!important;background:transparent!important;z-index:3!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image img,
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:contain!important;object-position:center bottom!important;
-  transform:scale(1.12)!important;
-  filter:drop-shadow(0 11px 8px rgba(55,35,20,.15))!important;
-}
-/* Cards without a bestseller badge start their text directly beneath the floating image. */
-body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
-body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
-  margin-top:138px!important;
-}
-/* Bestseller cards reserve only the badge's actual height. */
-body.menu-download-only .category-collection-grid>.card.has-bestseller-badge .product-badge-row,
-body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badge-row{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 34px!important;height:34px!important;min-height:34px!important;
-  margin:132px 0 0!important;padding:0 10px!important;background:transparent!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-  position:static!important;inset:auto!important;transform:none!important;
-  margin:0!important;padding:8px 15px!important;
-  font-size:9px!important;line-height:1!important;white-space:nowrap!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid>.card .product-copy{
-  position:relative!important;z-index:2!important;
-  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
-  align-items:center!important;justify-content:flex-start!important;
-  width:100%!important;height:auto!important;min-height:0!important;
-  padding:7px 18px 0!important;margin-bottom:0!important;
-  text-align:center!important;background:transparent!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-title-row,
-body.menu-download-only #bestsellerGrid>.card .product-title-row{
-  display:block!important;flex:0 0 auto!important;width:100%!important;
-  margin:0 0 7px!important;text-align:center!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-name,
-body.menu-download-only #bestsellerGrid>.card .product-name{
-  display:block!important;width:100%!important;margin:0!important;
-  text-align:center!important;font-size:15px!important;line-height:1.3!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-desc,
-body.menu-download-only #bestsellerGrid>.card .product-desc{
-  display:block!important;flex:0 0 auto!important;
-  width:100%!important;max-height:none!important;min-height:0!important;
-  margin:0 auto 23px!important;padding:0!important;
-  text-align:center!important;font-size:12px!important;line-height:1.45!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-price,
-body.menu-download-only #bestsellerGrid>.card .product-price{
-  display:block!important;position:static!important;flex:0 0 auto!important;
-  width:100%!important;margin:0!important;padding:0!important;
-  text-align:center!important;font-size:15px!important;font-weight:850!important;
-}
-body.menu-download-only .product-image.product-18-layer img{transform:scale(1.04)!important}
-body.menu-download-only .product-image.product-french-lava img{transform:scale(1.23)!important}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card,
-  body.menu-download-only #bestsellerGrid>.card{
-    margin-top:44px!important;padding-bottom:14px!important;border-radius:21px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-image,
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    top:-49px!important;height:148px!important;min-height:148px!important;max-height:148px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
-  body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
-    margin-top:103px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card.has-bestseller-badge .product-badge-row,
-  body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badge-row{
-    flex-basis:28px!important;height:28px!important;min-height:28px!important;
-    margin-top:96px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:6px 10px!important;font-size:8px!important;letter-spacing:.06em!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-copy,
-  body.menu-download-only #bestsellerGrid>.card .product-copy{padding:6px 12px 0!important}
-  body.menu-download-only .category-collection-grid>.card .product-name,
-  body.menu-download-only #bestsellerGrid>.card .product-name{font-size:11px!important}
-  body.menu-download-only .category-collection-grid>.card .product-desc,
-  body.menu-download-only #bestsellerGrid>.card .product-desc{margin-bottom:15px!important;font-size:9px!important}
-  body.menu-download-only .category-collection-grid>.card .product-price,
-  body.menu-download-only #bestsellerGrid>.card .product-price{font-size:12px!important}
-  body.menu-download-only .product-image.product-18-layer img{transform:scale(1.02)!important}
-  body.menu-download-only .product-image.product-french-lava img{transform:scale(1.18)!important}
-}
-
-
-/* Portrait product cards with a shared size and larger pastry artwork */
-body.menu-download-only .category-collection-grid>.card,
-body.menu-download-only #bestsellerGrid>.card{
-  box-sizing:border-box!important;
+  display:block!important;
+  position:static!important;
+  flex:0 0 auto!important;
   width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  aspect-ratio:.82 / 1!important;
-  align-self:start!important;
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:flex-start!important;
-  padding:0 0 20px!important;
-  margin-top:64px!important;
-  overflow:visible!important;
-  border-radius:24px!important;
-  background:#fffefa!important;
-  border:1px solid rgba(91,57,36,.075)!important;
-  box-shadow:0 12px 28px rgba(48,29,17,.07),0 3px 9px rgba(48,29,17,.035)!important;
+  margin:0!important;
+  padding:0!important;
+  color:#211b17!important;
+  font-family:Poppins,Arial,sans-serif!important;
+  font-size:16px!important;
+  line-height:1.25!important;
+  font-weight:850!important;
+  text-align:center!important;
 }
-body.menu-download-only .category-collection-grid>.card .product-image,
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  position:absolute!important;
-  top:-72px!important;left:4%!important;right:4%!important;
-  width:92%!important;height:245px!important;min-height:245px!important;max-height:245px!important;
-  display:flex!important;align-items:flex-end!important;justify-content:center!important;
-  margin:0!important;padding:0 6px 4px!important;
-  overflow:visible!important;background:transparent!important;z-index:3!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image img,
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:contain!important;object-position:center bottom!important;
-  transform:scale(1.30)!important;
-  filter:drop-shadow(0 12px 9px rgba(55,35,20,.16))!important;
-}
-body.menu-download-only .category-collection-grid>.card.has-bestseller-badge .product-badge-row,
-body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badge-row{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 36px!important;height:36px!important;min-height:36px!important;
-  margin:166px 0 0!important;padding:0 10px!important;background:transparent!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-  position:static!important;inset:auto!important;transform:none!important;
-  margin:0!important;padding:8px 16px!important;font-size:9px!important;
-  line-height:1!important;white-space:nowrap!important;
-}
-body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
-body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
-  margin-top:170px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid>.card .product-copy{
-  box-sizing:border-box!important;position:relative!important;z-index:2!important;
-  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
-  align-items:center!important;justify-content:flex-start!important;
-  min-height:0!important;width:100%!important;height:auto!important;
-  padding:10px 20px 0!important;margin-bottom:0!important;
-  text-align:center!important;background:transparent!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-title-row,
-body.menu-download-only #bestsellerGrid>.card .product-title-row{
-  display:block!important;flex:0 0 auto!important;width:100%!important;
-  margin:0 0 13px!important;text-align:center!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-name,
-body.menu-download-only #bestsellerGrid>.card .product-name{
-  display:block!important;width:100%!important;margin:0!important;
-  text-align:center!important;font-size:15px!important;line-height:1.3!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-desc,
-body.menu-download-only #bestsellerGrid>.card .product-desc{
-  display:block!important;flex:0 0 auto!important;
-  width:100%!important;max-height:none!important;min-height:0!important;
-  margin:0 auto 18px!important;padding:0!important;
-  text-align:center!important;font-size:12px!important;line-height:1.45!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-price,
-body.menu-download-only #bestsellerGrid>.card .product-price{
-  display:block!important;position:static!important;flex:0 0 auto!important;
-  width:100%!important;margin:auto 0 0!important;padding:0!important;
-  text-align:center!important;font-size:15px!important;font-weight:850!important;
-}
-/* Per-product optical scaling: tune based on the visible pastry, not its file canvas */
-body.menu-download-only .product-image.product-18-layer img{transform:scale(1.24)!important}
-body.menu-download-only .product-image.product-french-lava img{transform:scale(1.42)!important}
 @media(max-width:800px){
+  body.menu-download-only .category-collection-grid,
+  body.menu-download-only #bestsellerGrid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:13px!important;
+    row-gap:66px!important;
+    align-items:start!important;
+  }
   body.menu-download-only .category-collection-grid>.card,
   body.menu-download-only #bestsellerGrid>.card{
-    aspect-ratio:.70 / 1!important;
-    margin-top:52px!important;padding-bottom:15px!important;
+    height:316px!important;
+    min-height:316px!important;
+    max-height:316px!important;
+    margin:48px 0 0!important;
+    padding:0 0 14px!important;
     border-radius:21px!important;
   }
   body.menu-download-only .category-collection-grid>.card .product-image,
   body.menu-download-only #bestsellerGrid>.card .product-image{
-    top:-58px!important;height:185px!important;min-height:185px!important;max-height:185px!important;
+    top:-47px!important;
+    height:154px!important;
+    min-height:154px!important;
+    max-height:154px!important;
+    left:4%!important;
+    right:4%!important;
+    width:92%!important;
+    padding:0 4px 3px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-image img,
+  body.menu-download-only #bestsellerGrid>.card .product-image img{
+    transform:scale(1.16)!important;
+  }
+  body.menu-download-only .product-image.product-18-layer img{
+    transform:scale(1.12)!important;
+  }
+  body.menu-download-only .product-image.product-french-lava img{
+    transform:scale(1.27)!important;
   }
   body.menu-download-only .category-collection-grid>.card.has-bestseller-badge .product-badge-row,
   body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badge-row{
-    flex-basis:30px!important;height:30px!important;min-height:30px!important;
-    margin-top:128px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
-  body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
-    margin-top:130px!important;
+    flex-basis:30px!important;
+    height:30px!important;
+    min-height:30px!important;
+    margin-top:108px!important;
+    padding:0 7px!important;
   }
   body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
   body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:7px 10px!important;font-size:8px!important;letter-spacing:.06em!important;
+    padding:7px 10px!important;
+    font-size:8px!important;
+    letter-spacing:.055em!important;
+  }
+  body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
+  body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
+    margin-top:111px!important;
   }
   body.menu-download-only .category-collection-grid>.card .product-copy,
   body.menu-download-only #bestsellerGrid>.card .product-copy{
-    padding:7px 12px 0!important;
+    padding:10px 11px 0!important;
   }
   body.menu-download-only .category-collection-grid>.card .product-title-row,
   body.menu-download-only #bestsellerGrid>.card .product-title-row{
-    margin-bottom:10px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-name,
-  body.menu-download-only #bestsellerGrid>.card .product-name{font-size:11px!important}
-  body.menu-download-only .category-collection-grid>.card .product-desc,
-  body.menu-download-only #bestsellerGrid>.card .product-desc{
-    margin-bottom:14px!important;font-size:9px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-price,
-  body.menu-download-only #bestsellerGrid>.card .product-price{font-size:12px!important}
-  body.menu-download-only .product-image.product-18-layer img{transform:scale(1.18)!important}
-  body.menu-download-only .product-image.product-french-lava img{transform:scale(1.34)!important}
-}
-
-
-/* Force a true portrait card size; fixed height avoids aspect-ratio being overridden by flex sizing */
-body.menu-download-only .category-collection-grid>.card,
-body.menu-download-only #bestsellerGrid>.card{
-  box-sizing:border-box!important;
-  display:flex!important;flex-direction:column!important;
-  width:100%!important;
-  height:460px!important;min-height:460px!important;max-height:460px!important;
-  aspect-ratio:auto!important;align-self:start!important;justify-content:flex-start!important;
-  position:relative!important;overflow:visible!important;
-  margin-top:68px!important;padding:0 0 20px!important;
-  border-radius:24px!important;background:#fffefa!important;
-  border:1px solid rgba(91,57,36,.075)!important;
-  box-shadow:0 12px 28px rgba(48,29,17,.07),0 3px 9px rgba(48,29,17,.035)!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image,
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  position:absolute!important;top:-67px!important;left:4%!important;right:4%!important;
-  width:92%!important;height:225px!important;min-height:225px!important;max-height:225px!important;
-  display:flex!important;align-items:flex-end!important;justify-content:center!important;
-  margin:0!important;padding:0 5px 3px!important;
-  overflow:visible!important;background:transparent!important;z-index:3!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image img,
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:contain!important;object-position:center bottom!important;
-  transform:scale(1.28)!important;
-  filter:drop-shadow(0 12px 9px rgba(55,35,20,.16))!important;
-}
-body.menu-download-only .category-collection-grid>.card.has-bestseller-badge .product-badge-row,
-body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badge-row{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 34px!important;height:34px!important;min-height:34px!important;
-  margin:151px 0 0!important;padding:0 10px!important;background:transparent!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-  position:static!important;inset:auto!important;transform:none!important;
-  margin:0!important;padding:8px 15px!important;font-size:9px!important;line-height:1!important;
-  white-space:nowrap!important;
-}
-body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
-body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
-  margin-top:157px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid>.card .product-copy{
-  box-sizing:border-box!important;position:relative!important;z-index:2!important;
-  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
-  align-items:center!important;justify-content:flex-start!important;
-  width:100%!important;height:auto!important;min-height:0!important;
-  padding:8px 20px 0!important;margin-bottom:0!important;
-  text-align:center!important;background:transparent!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-title-row,
-body.menu-download-only #bestsellerGrid>.card .product-title-row{
-  display:block!important;flex:0 0 auto!important;width:100%!important;
-  margin:0 0 13px!important;text-align:center!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-name,
-body.menu-download-only #bestsellerGrid>.card .product-name{
-  display:block!important;width:100%!important;margin:0!important;
-  text-align:center!important;font-size:15px!important;line-height:1.3!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-desc,
-body.menu-download-only #bestsellerGrid>.card .product-desc{
-  display:block!important;flex:0 0 auto!important;width:100%!important;
-  max-height:none!important;min-height:0!important;
-  margin:0 auto 16px!important;padding:0!important;
-  text-align:center!important;font-size:12px!important;line-height:1.45!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-price,
-body.menu-download-only #bestsellerGrid>.card .product-price{
-  display:block!important;position:static!important;flex:0 0 auto!important;
-  width:100%!important;margin:auto 0 0!important;padding:0!important;
-  text-align:center!important;font-size:15px!important;font-weight:850!important;
-}
-body.menu-download-only .product-image.product-18-layer img{transform:scale(1.22)!important}
-body.menu-download-only .product-image.product-french-lava img{transform:scale(1.42)!important}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card,
-  body.menu-download-only #bestsellerGrid>.card{
-    height:292px!important;min-height:292px!important;max-height:292px!important;
-    aspect-ratio:auto!important;margin-top:49px!important;padding-bottom:14px!important;
-    border-radius:21px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-image,
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    top:-51px!important;height:155px!important;min-height:155px!important;max-height:155px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card.has-bestseller-badge .product-badge-row,
-  body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badge-row{
-    flex-basis:28px!important;height:28px!important;min-height:28px!important;
-    margin-top:105px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
-  body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
-    margin-top:111px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:6px 9px!important;font-size:7px!important;letter-spacing:.05em!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-copy,
-  body.menu-download-only #bestsellerGrid>.card .product-copy{
-    padding:6px 11px 0!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-title-row,
-  body.menu-download-only #bestsellerGrid>.card .product-title-row{margin-bottom:9px!important}
-  body.menu-download-only .category-collection-grid>.card .product-name,
-  body.menu-download-only #bestsellerGrid>.card .product-name{font-size:10px!important}
-  body.menu-download-only .category-collection-grid>.card .product-desc,
-  body.menu-download-only #bestsellerGrid>.card .product-desc{font-size:8.5px!important;margin-bottom:11px!important}
-  body.menu-download-only .category-collection-grid>.card .product-price,
-  body.menu-download-only #bestsellerGrid>.card .product-price{font-size:11px!important}
-  body.menu-download-only .product-image.product-18-layer img{transform:scale(1.18)!important}
-  body.menu-download-only .product-image.product-french-lava img{transform:scale(1.34)!important}
-}
-
-
-/* Rebalanced portrait product cards — preserve the existing page layout */
-@media(min-width:801px){
-  body.menu-download-only .category-collection-grid,
-  body.menu-download-only #bestsellerGrid{
-    display:grid!important;
-    grid-template-columns:repeat(3,minmax(0,340px))!important;
-    justify-content:space-between!important;
-    align-items:start!important;
-    column-gap:28px!important;
-    row-gap:112px!important;
-    overflow:visible!important;
-  }
-}
-body.menu-download-only .category-collection-grid>.card,
-body.menu-download-only #bestsellerGrid>.card{
-  box-sizing:border-box!important;
-  width:100%!important;max-width:340px!important;
-  height:430px!important;min-height:430px!important;max-height:430px!important;
-  aspect-ratio:auto!important;
-  position:relative!important;
-  display:flex!important;flex-direction:column!important;
-  justify-content:flex-start!important;align-self:start!important;
-  margin:64px auto 0!important;padding:0 0 22px!important;
-  overflow:visible!important;
-  border-radius:24px!important;background:#fffefa!important;
-  border:1px solid rgba(91,57,36,.075)!important;
-  box-shadow:0 12px 28px rgba(48,29,17,.07),0 3px 9px rgba(48,29,17,.035)!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image,
-body.menu-download-only #bestsellerGrid>.card .product-image{
-  position:absolute!important;top:-65px!important;
-  left:4%!important;right:4%!important;width:92%!important;
-  height:220px!important;min-height:220px!important;max-height:220px!important;
-  display:flex!important;align-items:flex-end!important;justify-content:center!important;
-  margin:0!important;padding:0 5px 4px!important;
-  overflow:visible!important;background:transparent!important;z-index:3!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-image img,
-body.menu-download-only #bestsellerGrid>.card .product-image img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:contain!important;object-position:center bottom!important;
-  transform:scale(1.38)!important;
-  filter:drop-shadow(0 12px 9px rgba(55,35,20,.16))!important;
-}
-body.menu-download-only .category-collection-grid>.card.has-bestseller-badge .product-badge-row,
-body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badge-row{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 34px!important;height:34px!important;min-height:34px!important;
-  margin:151px 0 0!important;padding:0 10px!important;background:transparent!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-  position:static!important;inset:auto!important;transform:none!important;
-  margin:0!important;padding:8px 15px!important;
-  font-size:9px!important;line-height:1!important;white-space:nowrap!important;
-}
-body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
-body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
-  margin-top:158px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid>.card .product-copy{
-  box-sizing:border-box!important;position:relative!important;z-index:2!important;
-  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
-  align-items:center!important;justify-content:flex-start!important;
-  width:100%!important;height:auto!important;min-height:0!important;
-  padding:9px 18px 0!important;margin-bottom:0!important;
-  text-align:center!important;background:transparent!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-title-row,
-body.menu-download-only #bestsellerGrid>.card .product-title-row{
-  display:block!important;flex:0 0 auto!important;width:100%!important;
-  margin:0 0 14px!important;text-align:center!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-name,
-body.menu-download-only #bestsellerGrid>.card .product-name{
-  display:block!important;width:100%!important;margin:0!important;
-  text-align:center!important;font-size:15px!important;line-height:1.3!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-desc,
-body.menu-download-only #bestsellerGrid>.card .product-desc{
-  display:block!important;flex:0 0 auto!important;width:100%!important;
-  max-height:none!important;min-height:0!important;
-  margin:0 auto 22px!important;padding:0!important;
-  text-align:center!important;font-size:12px!important;line-height:1.45!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-price,
-body.menu-download-only #bestsellerGrid>.card .product-price{
-  display:block!important;position:static!important;flex:0 0 auto!important;
-  width:100%!important;margin:0!important;padding:0!important;
-  text-align:center!important;font-size:15px!important;font-weight:850!important;
-}
-/* Optical scale: keep the tarts visually similar even when their source PNG padding differs */
-body.menu-download-only .product-image.product-18-layer img{transform:scale(1.28)!important}
-body.menu-download-only .product-image.product-french-lava img{transform:scale(1.55)!important}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid,
-  body.menu-download-only #bestsellerGrid{
-    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    justify-content:stretch!important;align-items:start!important;
-    column-gap:13px!important;row-gap:88px!important;overflow:visible!important;
-  }
-  body.menu-download-only .category-collection-grid>.card,
-  body.menu-download-only #bestsellerGrid>.card{
-    width:100%!important;max-width:none!important;
-    height:320px!important;min-height:320px!important;max-height:320px!important;
-    aspect-ratio:auto!important;margin:49px 0 0!important;
-    padding:0 0 15px!important;border-radius:21px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-image,
-  body.menu-download-only #bestsellerGrid>.card .product-image{
-    top:-51px!important;height:160px!important;min-height:160px!important;max-height:160px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card.has-bestseller-badge .product-badge-row,
-  body.menu-download-only #bestsellerGrid>.card.has-bestseller-badge .product-badge-row{
-    flex-basis:28px!important;height:28px!important;min-height:28px!important;
-    margin-top:105px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card:not(.has-bestseller-badge) .product-copy,
-  body.menu-download-only #bestsellerGrid>.card:not(.has-bestseller-badge) .product-copy{
-    margin-top:111px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:6px 9px!important;font-size:7px!important;letter-spacing:.05em!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-copy,
-  body.menu-download-only #bestsellerGrid>.card .product-copy{
-    padding:6px 11px 0!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-title-row,
-  body.menu-download-only #bestsellerGrid>.card .product-title-row{margin-bottom:10px!important}
-  body.menu-download-only .category-collection-grid>.card .product-name,
-  body.menu-download-only #bestsellerGrid>.card .product-name{font-size:10px!important}
-  body.menu-download-only .category-collection-grid>.card .product-desc,
-  body.menu-download-only #bestsellerGrid>.card .product-desc{
-    font-size:8.5px!important;margin-bottom:14px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-price,
-  body.menu-download-only #bestsellerGrid>.card .product-price{font-size:11px!important}
-  body.menu-download-only .product-image.product-18-layer img{transform:scale(1.20)!important}
-  body.menu-download-only .product-image.product-french-lava img{transform:scale(1.4)!important}
-}
-
-
-/* Fine spacing polish: larger favourite badge, lower title, price stays close */
-body.menu-download-only .category-collection-grid>.card .product-badge-row,
-body.menu-download-only #bestsellerGrid .product-badge-row{
-  flex-basis:40px!important;height:40px!important;min-height:40px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-  padding:10px 19px!important;
-  font-size:10px!important;
-  letter-spacing:.075em!important;
-  border-radius:999px!important;
-  box-shadow:0 5px 12px rgba(0,0,0,.14)!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-badge-row,
-body.menu-download-only #bestsellerGrid .product-badge-row{
-  margin-top:151px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid .product-copy{
-  padding-top:17px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-title-row,
-body.menu-download-only #bestsellerGrid .product-title-row{
-  margin-bottom:12px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-desc,
-body.menu-download-only #bestsellerGrid .product-desc{
-  margin-bottom:12px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-price,
-body.menu-download-only #bestsellerGrid .product-price{
-  margin-top:0!important;
-}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card .product-badge-row,
-  body.menu-download-only #bestsellerGrid .product-badge-row{
-    flex-basis:33px!important;height:33px!important;min-height:33px!important;
-    margin-top:105px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
-  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
-    padding:8px 12px!important;font-size:8.5px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-copy,
-  body.menu-download-only #bestsellerGrid .product-copy{
-    padding-top:12px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-title-row,
-  body.menu-download-only #bestsellerGrid .product-title-row{
-    margin-bottom:10px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-desc,
-  body.menu-download-only #bestsellerGrid .product-desc{
     margin-bottom:9px!important;
-  }
-}
-
-
-/* Spacing correction: closer desktop columns and compact product content */
-@media(min-width:801px){
-  body.menu-download-only .category-collection-grid,
-  body.menu-download-only #bestsellerGrid{
-    grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    justify-content:stretch!important;
-    column-gap:24px!important;
-    row-gap:104px!important;
-    width:100%!important;
-  }
-  body.menu-download-only .category-collection-grid>.card,
-  body.menu-download-only #bestsellerGrid>.card{
-    width:100%!important;max-width:none!important;
-    height:390px!important;min-height:390px!important;max-height:390px!important;
-    margin:64px 0 0!important;
-    padding-bottom:20px!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-copy,
-  body.menu-download-only #bestsellerGrid>.card .product-copy{
-    flex:0 0 auto!important;
-  }
-  body.menu-download-only .category-collection-grid>.card .product-price,
-  body.menu-download-only #bestsellerGrid>.card .product-price{
-    margin:16px 0 0!important;
-  }
-}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card .product-price,
-  body.menu-download-only #bestsellerGrid>.card .product-price{
-    margin:9px 0 0!important;
-  }
-}
-
-
-/* Typography and image-to-title spacing refinement */
-body.menu-download-only .category-collection-grid>.card .product-copy,
-body.menu-download-only #bestsellerGrid>.card .product-copy{
-  padding-top:23px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-name,
-body.menu-download-only #bestsellerGrid>.card .product-name{
-  font-size:17px!important;
-  line-height:1.32!important;
-  letter-spacing:-.015em!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-desc,
-body.menu-download-only #bestsellerGrid>.card .product-desc{
-  font-size:13px!important;
-  line-height:1.55!important;
-  margin-bottom:14px!important;
-}
-body.menu-download-only .category-collection-grid>.card .product-price,
-body.menu-download-only #bestsellerGrid>.card .product-price{
-  font-size:16px!important;
-  line-height:1.25!important;
-  margin-top:10px!important;
-}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid>.card .product-copy,
-  body.menu-download-only #bestsellerGrid>.card .product-copy{
-    padding-top:17px!important;
   }
   body.menu-download-only .category-collection-grid>.card .product-name,
   body.menu-download-only #bestsellerGrid>.card .product-name{
-    font-size:11.5px!important;line-height:1.35!important;
+    font-size:11.5px!important;
+    line-height:1.34!important;
   }
   body.menu-download-only .category-collection-grid>.card .product-desc,
   body.menu-download-only #bestsellerGrid>.card .product-desc{
-    font-size:9.5px!important;line-height:1.5!important;margin-bottom:9px!important;
+    margin-bottom:9px!important;
+    font-size:9.5px!important;
+    line-height:1.48!important;
   }
   body.menu-download-only .category-collection-grid>.card .product-price,
   body.menu-download-only #bestsellerGrid>.card .product-price{
-    font-size:12px!important;margin-top:7px!important;
-  }
-}
-
-
-/* Strong, card-scoped typography override */
-body.menu-download-only .category-collection-grid > article.menu-card .product-copy,
-body.menu-download-only #bestsellerGrid > article.menu-card .product-copy{
-  padding-top:30px!important;
-}
-body.menu-download-only .category-collection-grid > article.menu-card .product-name,
-body.menu-download-only #bestsellerGrid > article.menu-card .product-name{
-  font-size:19px!important;
-  line-height:1.3!important;
-  font-weight:800!important;
-  letter-spacing:-.02em!important;
-}
-body.menu-download-only .category-collection-grid > article.menu-card .product-title-row,
-body.menu-download-only #bestsellerGrid > article.menu-card .product-title-row{
-  margin-bottom:15px!important;
-}
-body.menu-download-only .category-collection-grid > article.menu-card .product-desc,
-body.menu-download-only #bestsellerGrid > article.menu-card .product-desc{
-  font-size:14px!important;
-  line-height:1.55!important;
-  margin-bottom:10px!important;
-}
-body.menu-download-only .category-collection-grid > article.menu-card .product-price,
-body.menu-download-only #bestsellerGrid > article.menu-card .product-price{
-  font-size:17px!important;
-  line-height:1.25!important;
-  margin:0!important;
-}
-@media(max-width:800px){
-  body.menu-download-only .category-collection-grid > article.menu-card .product-copy,
-  body.menu-download-only #bestsellerGrid > article.menu-card .product-copy{
-    padding-top:18px!important;
-  }
-  body.menu-download-only .category-collection-grid > article.menu-card .product-name,
-  body.menu-download-only #bestsellerGrid > article.menu-card .product-name{
-    font-size:12.5px!important;line-height:1.35!important;
-  }
-  body.menu-download-only .category-collection-grid > article.menu-card .product-title-row,
-  body.menu-download-only #bestsellerGrid > article.menu-card .product-title-row{
-    margin-bottom:10px!important;
-  }
-  body.menu-download-only .category-collection-grid > article.menu-card .product-desc,
-  body.menu-download-only #bestsellerGrid > article.menu-card .product-desc{
-    font-size:10.5px!important;line-height:1.5!important;margin-bottom:9px!important;
-  }
-  body.menu-download-only .category-collection-grid > article.menu-card .product-price,
-  body.menu-download-only #bestsellerGrid > article.menu-card .product-price{
-    font-size:13px!important;margin:0!important;
+    font-size:12.5px!important;
   }
 }
 
