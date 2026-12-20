@@ -2670,6 +2670,132 @@ body.menu-download-only .category-collection-grid .product-copy>.product-new-arr
   }
 }
 
+
+
+/* Desktop-only refinement for the menu section. Mobile/tablet styles remain untouched. */
+@media (min-width: 801px) {
+  body.menu-download-only main#menuSection {
+    max-width: 1720px;
+    padding: 58px clamp(30px, 5vw, 88px) 88px;
+  }
+
+  body.menu-download-only #menuSection .menu-head {
+    margin: 8px 0 28px;
+  }
+
+  body.menu-download-only #menuSection .menu-head h2 {
+    font-size: clamp(42px, 4vw, 62px);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+  }
+
+  body.menu-download-only #menuSection .menu-discovery {
+    margin-bottom: 22px;
+  }
+
+  body.menu-download-only #menuSection .search-wrap {
+    width: min(100%, 480px);
+  }
+
+  body.menu-download-only #menuSection .search-wrap .search {
+    height: 48px;
+    font-size: 13px;
+  }
+
+  body.menu-download-only #categoryFilters {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 12px;
+    margin: 0 0 30px;
+    padding: 3px 0 8px;
+  }
+
+  body.menu-download-only #categoryFilters .category {
+    min-height: 46px;
+    padding: 0 21px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+
+  body.menu-download-only #menuSection .category-collection {
+    margin-bottom: 42px;
+  }
+
+  body.menu-download-only #menuSection .category-carousel-heading {
+    min-height: 100px;
+    margin: 28px 0 24px;
+  }
+
+  body.menu-download-only #menuSection .category-collection .all-menu-group-heading {
+    font-size: clamp(34px, 3.2vw, 48px);
+  }
+
+  body.menu-download-only #menuSection .category-collection-grid {
+    gap: 24px;
+    padding: 4px 2px 18px;
+  }
+
+  body.menu-download-only #menuSection .category-collection-grid > .card {
+    flex-basis: calc((100% - 24px) / 2);
+    border-radius: 22px;
+  }
+
+  body.menu-download-only #menuSection .menu-card .product-card-meta {
+    min-height: 38px;
+    padding: 10px 17px;
+    font-size: 10px;
+  }
+
+  body.menu-download-only #menuSection .menu-card .product-image {
+    aspect-ratio: 1 / 1;
+    padding: 18px;
+  }
+
+  body.menu-download-only #menuSection .menu-card .product-image img {
+    transform: scale(1.08);
+    transition: transform .25s ease;
+  }
+
+  body.menu-download-only #menuSection .menu-card:hover .product-image img {
+    transform: scale(1.13);
+  }
+
+  body.menu-download-only #menuSection .menu-card .product-copy {
+    padding: 22px 24px 25px;
+  }
+
+  body.menu-download-only #menuSection .menu-card .product-title-row {
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 13px;
+  }
+
+  body.menu-download-only #menuSection .menu-card .product-name {
+    font-size: clamp(17px, 1.35vw, 21px);
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  body.menu-download-only #menuSection .menu-card .product-price {
+    font-size: clamp(16px, 1.2vw, 19px);
+    margin: 1px 0 0;
+  }
+
+  body.menu-download-only #menuSection .menu-card .product-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    min-height: 0;
+  }
+
+  body.menu-download-only #menuSection .category-carousel-controls {
+    gap: 10px;
+  }
+
+  body.menu-download-only #menuSection .category-carousel-arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -3701,129 +3827,3 @@ loadMenu();
 </script>
 </body>
 </html>
-
-
-/* Desktop-only refinement for the menu section. Mobile/tablet styles remain untouched. */
-@media (min-width: 801px) {
-  body.menu-download-only main#menuSection {
-    max-width: 1720px;
-    padding: 58px clamp(30px, 5vw, 88px) 88px;
-  }
-
-  body.menu-download-only #menuSection .menu-head {
-    margin: 8px 0 28px;
-  }
-
-  body.menu-download-only #menuSection .menu-head h2 {
-    font-size: clamp(42px, 4vw, 62px);
-    line-height: 1.04;
-    letter-spacing: -.045em;
-  }
-
-  body.menu-download-only #menuSection .menu-discovery {
-    margin-bottom: 22px;
-  }
-
-  body.menu-download-only #menuSection .search-wrap {
-    width: min(100%, 480px);
-  }
-
-  body.menu-download-only #menuSection .search-wrap .search {
-    height: 48px;
-    font-size: 13px;
-  }
-
-  body.menu-download-only #categoryFilters {
-    flex-wrap: wrap;
-    overflow: visible;
-    gap: 12px;
-    margin: 0 0 30px;
-    padding: 3px 0 8px;
-  }
-
-  body.menu-download-only #categoryFilters .category {
-    min-height: 46px;
-    padding: 0 21px;
-    border-radius: 12px;
-    font-size: 12px;
-  }
-
-  body.menu-download-only #menuSection .category-collection {
-    margin-bottom: 42px;
-  }
-
-  body.menu-download-only #menuSection .category-carousel-heading {
-    min-height: 100px;
-    margin: 28px 0 24px;
-  }
-
-  body.menu-download-only #menuSection .category-collection .all-menu-group-heading {
-    font-size: clamp(34px, 3.2vw, 48px);
-  }
-
-  body.menu-download-only #menuSection .category-collection-grid {
-    gap: 24px;
-    padding: 4px 2px 18px;
-  }
-
-  body.menu-download-only #menuSection .category-collection-grid > .card {
-    flex-basis: calc((100% - 24px) / 2);
-    border-radius: 22px;
-  }
-
-  body.menu-download-only #menuSection .menu-card .product-card-meta {
-    min-height: 38px;
-    padding: 10px 17px;
-    font-size: 10px;
-  }
-
-  body.menu-download-only #menuSection .menu-card .product-image {
-    aspect-ratio: 1 / 1;
-    padding: 18px;
-  }
-
-  body.menu-download-only #menuSection .menu-card .product-image img {
-    transform: scale(1.08);
-    transition: transform .25s ease;
-  }
-
-  body.menu-download-only #menuSection .menu-card:hover .product-image img {
-    transform: scale(1.13);
-  }
-
-  body.menu-download-only #menuSection .menu-card .product-copy {
-    padding: 22px 24px 25px;
-  }
-
-  body.menu-download-only #menuSection .menu-card .product-title-row {
-    align-items: flex-start;
-    gap: 18px;
-    margin-bottom: 13px;
-  }
-
-  body.menu-download-only #menuSection .menu-card .product-name {
-    font-size: clamp(17px, 1.35vw, 21px);
-    line-height: 1.35;
-    margin: 0;
-  }
-
-  body.menu-download-only #menuSection .menu-card .product-price {
-    font-size: clamp(16px, 1.2vw, 19px);
-    margin: 1px 0 0;
-  }
-
-  body.menu-download-only #menuSection .menu-card .product-desc {
-    font-size: 13px;
-    line-height: 1.65;
-    min-height: 0;
-  }
-
-  body.menu-download-only #menuSection .category-carousel-controls {
-    gap: 10px;
-  }
-
-  body.menu-download-only #menuSection .category-carousel-arrow {
-    width: 44px;
-    height: 44px;
-  }
-}
