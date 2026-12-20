@@ -2400,6 +2400,116 @@ body.menu-download-only #bestsellerGrid>.card .product-copy{
   }
 }
 
+
+/* Final card polish: identical image-stage height and consistent product scale */
+body.menu-download-only #bestsellerGrid{
+  align-items:stretch!important;
+}
+body.menu-download-only #bestsellerGrid>.card{
+  align-self:stretch!important;
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+}
+body.menu-download-only #bestsellerGrid>.card .product-image{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:290px!important;
+  min-height:290px!important;
+  max-height:290px!important;
+  aspect-ratio:auto!important;
+  flex:0 0 290px!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  padding:12px 22px 8px!important;
+  margin:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+body.menu-download-only #bestsellerGrid>.card .product-image img{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  transform:scale(1.08)!important;
+  filter:drop-shadow(0 12px 9px rgba(45,34,22,.14))!important;
+}
+body.menu-download-only #bestsellerGrid .product-badge-row{
+  box-sizing:border-box!important;
+  min-height:42px!important;height:42px!important;
+  flex:0 0 42px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0 12px!important;background:#fff!important;
+}
+body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
+  position:static!important;transform:none!important;
+  margin:0!important;padding:8px 16px!important;
+}
+body.menu-download-only #bestsellerGrid .product-copy{
+  flex:1 1 auto!important;min-height:0!important;
+  padding:4px 16px 18px!important;
+  display:flex!important;flex-direction:column!important;
+}
+body.menu-download-only #bestsellerGrid .product-title-row{
+  flex:0 0 auto!important;margin:0 0 9px!important;
+}
+body.menu-download-only #bestsellerGrid .product-desc{
+  margin:0!important;min-height:0!important;
+}
+/* Balance the three signature bestseller images inside the shared image stage */
+body.menu-download-only #bestsellerGrid .product-image.product-18-layer img{
+  transform:scale(.88)!important;
+}
+body.menu-download-only #bestsellerGrid .product-image.product-french-lava img{
+  transform:scale(1.18)!important;
+}
+@media(max-width:800px){
+  body.menu-download-only #bestsellerGrid>.card .product-image{
+    height:190px!important;min-height:190px!important;max-height:190px!important;
+    flex-basis:190px!important;padding:8px 10px 5px!important;
+  }
+  body.menu-download-only #bestsellerGrid>.card .product-image img{
+    transform:scale(1.08)!important;
+  }
+  body.menu-download-only #bestsellerGrid .product-image.product-18-layer img{
+    transform:scale(.9)!important;
+  }
+  body.menu-download-only #bestsellerGrid .product-image.product-french-lava img{
+    transform:scale(1.16)!important;
+  }
+  body.menu-download-only #bestsellerGrid .product-badge-row{
+    min-height:36px!important;height:36px!important;flex-basis:36px!important;
+  }
+  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
+    padding:7px 11px!important;font-size:8px!important;
+  }
+  body.menu-download-only #bestsellerGrid .product-copy{
+    padding:3px 12px 14px!important;
+  }
+}
+/* Keep the normal category cards aligned to the same clean image stage */
+body.menu-download-only .category-collection-grid>.card .product-image{
+  box-sizing:border-box!important;
+  height:260px!important;min-height:260px!important;max-height:260px!important;
+  aspect-ratio:auto!important;flex:0 0 260px!important;
+  display:flex!important;align-items:flex-end!important;justify-content:center!important;
+  padding:10px 18px 6px!important;background:transparent!important;overflow:visible!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-image img{
+  object-fit:contain!important;object-position:center bottom!important;
+  transform:scale(1.08)!important;
+  filter:drop-shadow(0 12px 9px rgba(45,34,22,.14))!important;
+}
+@media(max-width:800px){
+  body.menu-download-only .category-collection-grid>.card .product-image{
+    height:180px!important;min-height:180px!important;max-height:180px!important;
+    flex-basis:180px!important;padding:8px 9px 5px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-image img{
+    transform:scale(1.06)!important;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
