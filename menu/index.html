@@ -2897,7 +2897,7 @@ function renderCategories() {
   const categories = ["All", "Bestseller", "New Arrival", ...ordered, ...additional];
   if (!categories.includes(activeCategory)) activeCategory = "All";
   const counts = allItems.reduce((acc,item)=>{acc[item.category]=(acc[item.category]||0)+1;return acc;},{});
-  const total = allItems.filter(item => !isMilkMenuItem(item)).length;
+  const total = allItems.length;
   $("categoryFilters").innerHTML = categories.map(name => {
     const count = name === "All" ? total : name === "Bestseller" ? allItems.filter(item => item.is_bestseller).length : name === "New Arrival" ? allItems.filter(item => item.is_new_arrival).length : (counts[name]||0);
     const label = name === "All" ? "All Menu" : categoryDisplayName(name);
@@ -3067,7 +3067,7 @@ function renderItems() {
   const query = $("searchInput").value.trim().toLowerCase();
   const shown = allItems.filter(item =>
     (activeCategory === "All"
-      ? !isMilkMenuItem(item)
+      ? true
       : activeCategory === "Bestseller"
         ? !!item.is_bestseller
         : activeCategory === "New Arrival"
@@ -3082,9 +3082,9 @@ function renderItems() {
 
   if (activeCategory === "All") {
     const categoryOrder = [
-      ...MENU_CATEGORIES.filter(name => String(name).trim().toLowerCase() !== "milk menu"),
+      ...MENU_CATEGORIES,
       ...[...new Set(shown.map(item => item.category).filter(Boolean))]
-        .filter(name => !MENU_CATEGORIES.includes(name) && String(name).trim().toLowerCase() !== "classic tart menu" && String(name).trim().toLowerCase() !== "milk menu")
+        .filter(name => !MENU_CATEGORIES.includes(name) && String(name).trim().toLowerCase() !== "classic tart menu")
         .sort((a,b) => a.localeCompare(b))
     ];
     $("productGrid").innerHTML = categoryOrder.map(category => {
