@@ -2334,7 +2334,7 @@ body.menu-download-only #bestsellerGrid>.card .product-price{
   body.menu-download-only #bestsellerGrid{
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
     column-gap:13px!important;
-    row-gap:4px!important;
+    row-gap:66px!important;
     align-items:start!important;
   }
   body.menu-download-only .category-collection-grid>.card,
@@ -2483,14 +2483,15 @@ body.menu-download-only .category-collection-grid .product-copy>.product-new-arr
 }
 @media(max-width:800px){
   body.menu-download-only .category-collection-grid .product-copy>.product-new-arrival-badge{
-    position:relative!important;
-    left:50%!important;
+    position:static!important;
+    left:auto!important;
     right:auto!important;
-    transform:translateX(-50%)!important;
+    transform:none!important;
     display:flex!important;
     width:max-content!important;
     max-width:calc(100% - 12px)!important;
-    margin:10px 0 0!important;
+    align-self:center!important;
+    margin:10px auto 0!important;
     padding:7px 11px!important;
     font-size:8px!important;
   }
