@@ -2510,6 +2510,92 @@ body.menu-download-only .category-collection-grid>.card:has(.product-new-arrival
 }
 
 
+/* Place both product labels together beneath the price for consistent alignment. */
+body.menu-download-only .category-collection-grid>.card .product-copy,
+body.menu-download-only #bestsellerGrid>.card .product-copy{
+  margin-top:150px!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-status-row,
+body.menu-download-only #bestsellerGrid>.card .product-status-row{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  width:100%!important;
+  margin:10px auto 0!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-status-row .product-bestseller-badge,
+body.menu-download-only #bestsellerGrid>.card .product-status-row .product-bestseller-badge{
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:9px 13px!important;
+  border:1px solid rgba(232,205,136,.78)!important;
+  border-radius:999px!important;
+  background:#171310!important;
+  color:#fff!important;
+  font-family:Poppins,Arial,sans-serif!important;
+  font-size:9px!important;
+  line-height:1!important;
+  font-weight:800!important;
+  letter-spacing:.07em!important;
+  white-space:nowrap!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-status-row .product-new-arrival-badge,
+body.menu-download-only #bestsellerGrid>.card .product-status-row .product-new-arrival-badge{
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:9px 13px!important;
+  border-radius:999px!important;
+  background:#D7F2E1!important;
+  color:#315C45!important;
+  font-family:Poppins,Arial,sans-serif!important;
+  font-size:9px!important;
+  line-height:1!important;
+  font-weight:850!important;
+  letter-spacing:.08em!important;
+  box-shadow:0 5px 13px rgba(48,62,41,.18)!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-status-row .product-new-arrival-badge:before,
+body.menu-download-only #bestsellerGrid>.card .product-status-row .product-new-arrival-badge:before{
+  content:""!important;
+  display:inline-block!important;
+  width:6px!important;height:6px!important;flex:0 0 6px!important;
+  margin-right:6px!important;border-radius:50%!important;
+  background:#6F8065!important;
+}
+@media(max-width:800px){
+  body.menu-download-only .category-collection-grid>.card .product-copy,
+  body.menu-download-only #bestsellerGrid>.card .product-copy{
+    margin-top:111px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-status-row,
+  body.menu-download-only #bestsellerGrid>.card .product-status-row{
+    gap:5px!important;
+    margin-top:9px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-status-row .product-bestseller-badge,
+  body.menu-download-only #bestsellerGrid>.card .product-status-row .product-bestseller-badge,
+  body.menu-download-only .category-collection-grid>.card .product-status-row .product-new-arrival-badge,
+  body.menu-download-only #bestsellerGrid>.card .product-status-row .product-new-arrival-badge{
+    padding:7px 9px!important;
+    font-size:7.5px!important;
+    letter-spacing:.045em!important;
+  }
+}
+
 /* New Arrival label sits neatly below price, with soft mint background */
 body.menu-download-only .category-collection-grid .product-copy>.product-new-arrival-badge{
   position:static!important;
@@ -3312,12 +3398,14 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
     (soldOut ? '<span class="product-soldout-badge">SOLD OUT</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
     '</div>' +
-    (showFavouriteBadge ? '<div class="product-badge-row"><span class="product-bestseller-badge">CUSTOMER FAVOURITE</span></div>' : '') +
-    (item.is_new_arrival ? '<div class="product-badge-row new-arrival-row"><span class="product-new-arrival-badge">NEW ARRIVAL</span></div>' : '') +
     '<div class="product-copy">' +
     '<div class="product-title-row"><h3 class="product-name">' + escapeHtml(item.name) + '</h3></div>' +
     '<p class="product-desc">' + escapeHtml(item.description || "") + '</p>' +
     '<div class="product-price">' + money(item.price) + '</div>' +
+    ((showFavouriteBadge || item.is_new_arrival) ? '<div class="product-status-row">' +
+      (showFavouriteBadge ? '<span class="product-bestseller-badge">CUSTOMER FAVOURITE</span>' : '') +
+      (item.is_new_arrival ? '<span class="product-new-arrival-badge">NEW ARRIVAL</span>' : '') +
+    '</div>' : '') +
     '</div></article>';
 }
 let mustTryAutoTimer = null;
