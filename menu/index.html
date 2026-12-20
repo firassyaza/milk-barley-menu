@@ -2247,6 +2247,63 @@ body.menu-download-only .product-image.product-french-lava img{
   }
 }
 
+
+/* Bestseller badge sits below the pastry; add breathing room after the section title */
+body.menu-download-only #bestsellerSection .bestseller-heading{
+  margin-bottom:30px!important;
+}
+body.menu-download-only #bestsellerSection .bestseller-heading h2{
+  margin-bottom:0!important;
+}
+body.menu-download-only #bestsellerGrid>.card .product-image{
+  aspect-ratio:1.22/1!important;
+  height:auto!important;
+  overflow:visible!important;
+  padding:10px 14px 0!important;
+  margin:0!important;
+}
+body.menu-download-only #bestsellerGrid>.card .product-image img{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  transform:translateY(-6px) scale(1.04)!important;
+  filter:drop-shadow(0 12px 9px rgba(45,34,22,.15))!important;
+}
+body.menu-download-only #bestsellerGrid .product-badge-row{
+  display:flex;justify-content:center;align-items:center;
+  position:relative;z-index:4;padding:3px 14px 10px;
+  min-height:36px;background:#fff;
+}
+body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
+  position:static!important;left:auto!important;right:auto!important;
+  top:auto!important;bottom:auto!important;transform:none!important;
+  display:inline-flex;align-items:center;justify-content:center;
+  margin:0!important;padding:8px 16px!important;
+  font-size:10px!important;line-height:1!important;
+  white-space:nowrap;max-width:100%;
+}
+body.menu-download-only #bestsellerGrid .product-copy{
+  padding-top:5px!important;
+}
+@media(max-width:800px){
+  body.menu-download-only #bestsellerSection .bestseller-heading{
+    margin-bottom:22px!important;
+  }
+  body.menu-download-only #bestsellerGrid>.card .product-image{
+    aspect-ratio:1.12/1!important;padding:8px 8px 0!important;
+  }
+  body.menu-download-only #bestsellerGrid>.card .product-image img{
+    transform:translateY(-4px) scale(1.03)!important;
+  }
+  body.menu-download-only #bestsellerGrid .product-badge-row{
+    min-height:32px;padding:2px 9px 8px;
+  }
+  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
+    padding:7px 10px!important;font-size:8px!important;letter-spacing:.07em!important;
+  }
+  body.menu-download-only #bestsellerGrid .product-copy{
+    padding-top:4px!important;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -2999,11 +3056,12 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
   const imageClass = (portraitCategory ? "product-image portrait-product-image" : "product-image")+(cutoutProduct?" cutout-product-image":"")+(productNameKey.includes("18 layer croissant")?" product-18-layer":"")+(productNameKey.includes("french lava")?" product-french-lava":"")+(soldOut?" is-sold-out":"");
   return '<article class="card menu-card">' +
     '<div class="' + imageClass + '">' +
-    (showBestsellerBadge ? '<span class="product-bestseller-badge">CUSTOMER FAVOURITE</span>' : '') +
     (item.is_new_arrival ? '<span class="product-new-arrival-badge">NEW ARRIVAL</span>' : '') +
     (soldOut ? '<span class="product-soldout-badge">SOLD OUT</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
-    '</div><div class="product-copy">' +
+    '</div>' +
+    (showBestsellerBadge ? '<div class="product-badge-row"><span class="product-bestseller-badge">CUSTOMER FAVOURITE</span></div>' : '') +
+    '<div class="product-copy">' +
     '<div class="product-title-row"><h3 class="product-name">' + escapeHtml(item.name) + '</h3><div class="product-price">' + money(item.price) + '</div></div>' +
     '<p class="product-desc">' + escapeHtml(item.description || "") + '</p></div></article>';
 }
