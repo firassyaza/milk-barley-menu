@@ -2997,9 +2997,7 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
   const productNameKey=String(item.name||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ");
   const cutoutProduct=productNameKey.includes("18 layer croissant")||productNameKey.includes("french lava");
   const imageClass = (portraitCategory ? "product-image portrait-product-image" : "product-image")+(cutoutProduct?" cutout-product-image":"")+(productNameKey.includes("18 layer croissant")?" product-18-layer":"")+(productNameKey.includes("french lava")?" product-french-lava":"")+(soldOut?" is-sold-out":"");
-  const itemIndex = String(itemNumber).padStart(2,"0");
   return '<article class="card menu-card">' +
-    '<div class="product-card-meta"><span>' + escapeHtml(itemIndex) + '</span><span>' + escapeHtml(categoryDisplayName(item.category).toUpperCase()) + '</span></div>' +
     '<div class="' + imageClass + '">' +
     (showBestsellerBadge ? '<span class="product-bestseller-badge">CUSTOMER FAVOURITE</span>' : '') +
     (item.is_new_arrival ? '<span class="product-new-arrival-badge">NEW ARRIVAL</span>' : '') +
