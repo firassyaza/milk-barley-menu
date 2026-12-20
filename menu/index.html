@@ -2304,6 +2304,55 @@ body.menu-download-only #bestsellerGrid .product-copy{
   }
 }
 
+
+/* Bestseller: flow badge beneath image and remove excess image-stage whitespace */
+body.menu-download-only #bestsellerGrid>.card .product-image{
+  aspect-ratio:1.48/1!important;
+  height:auto!important;
+  max-height:340px!important;
+  overflow:visible!important;
+  padding:8px 14px 0!important;
+  margin:0!important;
+}
+body.menu-download-only #bestsellerGrid>.card .product-image img{
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  transform:translateY(-5px) scale(1.02)!important;
+  filter:drop-shadow(0 11px 9px rgba(45,34,22,.14))!important;
+}
+body.menu-download-only #bestsellerGrid .product-copy{
+  padding-top:0!important;
+}
+body.menu-download-only #bestsellerGrid .product-badge-row{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;z-index:4!important;
+  width:100%;min-height:34px;height:auto;
+  margin:0 0 12px!important;padding:0 12px!important;
+  background:transparent!important;
+}
+body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
+  position:static!important;inset:auto!important;transform:none!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:8px 16px!important;
+  font-size:9px!important;line-height:1!important;
+  white-space:nowrap!important;
+}
+@media(max-width:800px){
+  body.menu-download-only #bestsellerGrid>.card .product-image{
+    aspect-ratio:1.22/1!important;max-height:none!important;
+    padding:7px 8px 0!important;
+  }
+  body.menu-download-only #bestsellerGrid>.card .product-image img{
+    transform:translateY(-4px) scale(1.01)!important;
+  }
+  body.menu-download-only #bestsellerGrid .product-badge-row{
+    min-height:30px;margin-bottom:9px!important;padding:0 8px!important;
+  }
+  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
+    padding:7px 10px!important;font-size:8px!important;letter-spacing:.07em!important;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -3059,9 +3108,8 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
     (item.is_new_arrival ? '<span class="product-new-arrival-badge">NEW ARRIVAL</span>' : '') +
     (soldOut ? '<span class="product-soldout-badge">SOLD OUT</span>' : '') +
     (item.image_url ? '<img loading="lazy" src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.name) + '">' : '<div class="product-placeholder">M&B</div>') +
-    '</div>' +
+    '</div><div class="product-copy">' +
     (showBestsellerBadge ? '<div class="product-badge-row"><span class="product-bestseller-badge">CUSTOMER FAVOURITE</span></div>' : '') +
-    '<div class="product-copy">' +
     '<div class="product-title-row"><h3 class="product-name">' + escapeHtml(item.name) + '</h3><div class="product-price">' + money(item.price) + '</div></div>' +
     '<p class="product-desc">' + escapeHtml(item.description || "") + '</p></div></article>';
 }
