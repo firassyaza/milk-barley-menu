@@ -3305,6 +3305,40 @@ body.menu-download-only #bestsellerGrid .product-price{
   }
 }
 
+
+/* Spacing correction: closer desktop columns and compact product content */
+@media(min-width:801px){
+  body.menu-download-only .category-collection-grid,
+  body.menu-download-only #bestsellerGrid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    justify-content:stretch!important;
+    column-gap:24px!important;
+    row-gap:104px!important;
+    width:100%!important;
+  }
+  body.menu-download-only .category-collection-grid>.card,
+  body.menu-download-only #bestsellerGrid>.card{
+    width:100%!important;max-width:none!important;
+    height:390px!important;min-height:390px!important;max-height:390px!important;
+    margin:64px 0 0!important;
+    padding-bottom:20px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-copy,
+  body.menu-download-only #bestsellerGrid>.card .product-copy{
+    flex:0 0 auto!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-price,
+  body.menu-download-only #bestsellerGrid>.card .product-price{
+    margin:16px 0 0!important;
+  }
+}
+@media(max-width:800px){
+  body.menu-download-only .category-collection-grid>.card .product-price,
+  body.menu-download-only #bestsellerGrid>.card .product-price{
+    margin:9px 0 0!important;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
