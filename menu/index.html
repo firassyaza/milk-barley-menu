@@ -2139,6 +2139,34 @@ h1,h2,h3,
 
 
 
+/* Desktop-only: enlarge floating tart photography without touching phone layout. */
+@media(min-width:801px){
+  body.menu-download-only .category-collection-grid>.card .product-image,
+  body.menu-download-only #bestsellerGrid>.card .product-image{
+    top:-72px!important;
+    height:232px!important;
+    min-height:232px!important;
+    max-height:232px!important;
+    left:3%!important;
+    right:3%!important;
+    width:94%!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-image img,
+  body.menu-download-only #bestsellerGrid>.card .product-image img{
+    transform:scale(1.30)!important;
+  }
+  body.menu-download-only .product-image.product-18-layer img{
+    transform:scale(1.24)!important;
+  }
+  body.menu-download-only .product-image.product-french-lava img{
+    transform:scale(1.42)!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-copy,
+  body.menu-download-only #bestsellerGrid>.card .product-copy{
+    margin-top:165px!important;
+  }
+}
+
 /* Unified Milk & Barley product card system — one source of truth */
 body.menu-download-only .category-collection-grid,
 body.menu-download-only #bestsellerGrid{
