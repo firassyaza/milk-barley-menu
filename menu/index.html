@@ -2483,7 +2483,16 @@ body.menu-download-only .category-collection-grid .product-copy>.product-new-arr
 }
 @media(max-width:800px){
   body.menu-download-only .category-collection-grid .product-copy>.product-new-arrival-badge{
-    margin-top:10px!important;padding:7px 11px!important;font-size:8px!important;
+    position:relative!important;
+    left:50%!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+    display:flex!important;
+    width:max-content!important;
+    max-width:calc(100% - 12px)!important;
+    margin:10px 0 0!important;
+    padding:7px 11px!important;
+    font-size:8px!important;
   }
 }
 
