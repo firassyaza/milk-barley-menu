@@ -3247,6 +3247,64 @@ body.menu-download-only .product-image.product-french-lava img{transform:scale(1
   body.menu-download-only .product-image.product-french-lava img{transform:scale(1.4)!important}
 }
 
+
+/* Fine spacing polish: larger favourite badge, lower title, price stays close */
+body.menu-download-only .category-collection-grid>.card .product-badge-row,
+body.menu-download-only #bestsellerGrid .product-badge-row{
+  flex-basis:40px!important;height:40px!important;min-height:40px!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
+body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
+  padding:10px 19px!important;
+  font-size:10px!important;
+  letter-spacing:.075em!important;
+  border-radius:999px!important;
+  box-shadow:0 5px 12px rgba(0,0,0,.14)!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-badge-row,
+body.menu-download-only #bestsellerGrid .product-badge-row{
+  margin-top:151px!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-copy,
+body.menu-download-only #bestsellerGrid .product-copy{
+  padding-top:17px!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-title-row,
+body.menu-download-only #bestsellerGrid .product-title-row{
+  margin-bottom:12px!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-desc,
+body.menu-download-only #bestsellerGrid .product-desc{
+  margin-bottom:12px!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-price,
+body.menu-download-only #bestsellerGrid .product-price{
+  margin-top:0!important;
+}
+@media(max-width:800px){
+  body.menu-download-only .category-collection-grid>.card .product-badge-row,
+  body.menu-download-only #bestsellerGrid .product-badge-row{
+    flex-basis:33px!important;height:33px!important;min-height:33px!important;
+    margin-top:105px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-badge-row .product-bestseller-badge,
+  body.menu-download-only #bestsellerGrid .product-badge-row .product-bestseller-badge{
+    padding:8px 12px!important;font-size:8.5px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-copy,
+  body.menu-download-only #bestsellerGrid .product-copy{
+    padding-top:12px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-title-row,
+  body.menu-download-only #bestsellerGrid .product-title-row{
+    margin-bottom:10px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-desc,
+  body.menu-download-only #bestsellerGrid .product-desc{
+    margin-bottom:9px!important;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
