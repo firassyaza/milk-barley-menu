@@ -2410,6 +2410,46 @@ body.menu-download-only #bestsellerGrid>.card .product-price{
   }
 }
 
+
+/* New Arrival cards: prevent the floating pastry from colliding with its badge */
+body.menu-download-only .category-collection-grid>.card:has(.product-new-arrival-badge) .product-image{
+  top:-36px!important;
+  height:185px!important;
+  min-height:185px!important;
+  max-height:185px!important;
+}
+body.menu-download-only .category-collection-grid>.card:has(.product-new-arrival-badge) .product-image img{
+  transform:scale(1.04)!important;
+  transform-origin:center bottom!important;
+}
+body.menu-download-only .category-collection-grid>.card:has(.product-new-arrival-badge) .product-new-arrival-badge{
+  top:-13px!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  padding:8px 13px!important;
+  font-size:9px!important;
+  letter-spacing:.10em!important;
+  z-index:6!important;
+}
+@media(max-width:800px){
+  body.menu-download-only .category-collection-grid>.card:has(.product-new-arrival-badge) .product-image{
+    top:-31px!important;
+    height:150px!important;
+    min-height:150px!important;
+    max-height:150px!important;
+  }
+  body.menu-download-only .category-collection-grid>.card:has(.product-new-arrival-badge) .product-image img{
+    transform:scale(1.03)!important;
+  }
+  body.menu-download-only .category-collection-grid>.card:has(.product-new-arrival-badge) .product-new-arrival-badge{
+    top:-12px!important;
+    padding:7px 10px!important;
+    font-size:8px!important;
+    letter-spacing:.07em!important;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
