@@ -2184,6 +2184,69 @@ body.menu-download-only #bestsellerGrid>.card .product-desc{
   }
 }
 
+
+/* Floating pastry card treatment based on the supplied mobile reference */
+body.menu-download-only .category-collection-grid>.card,
+body.menu-download-only #bestsellerGrid>.card{
+  border-radius:24px!important;
+  background:#fff!important;
+  border:1px solid rgba(42,34,24,.07)!important;
+  box-shadow:0 8px 24px rgba(33,26,18,.055),0 18px 34px rgba(33,26,18,.035)!important;
+  overflow:visible!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-image,
+body.menu-download-only #bestsellerGrid>.card .product-image{
+  position:relative!important;z-index:2!important;
+  overflow:visible!important;background:transparent!important;
+  padding:8px 12px 0!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-image img,
+body.menu-download-only #bestsellerGrid>.card .product-image img{
+  object-fit:contain!important;object-position:center!important;
+  transform:translateY(-18px) scale(1.12)!important;
+  transform-origin:center bottom!important;
+  filter:drop-shadow(0 13px 10px rgba(45,34,22,.17))!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-copy,
+body.menu-download-only #bestsellerGrid>.card .product-copy{
+  position:relative!important;z-index:3!important;
+  background:#fff!important;border-radius:0 0 24px 24px!important;
+  padding-top:0!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-title-row,
+body.menu-download-only #bestsellerGrid>.card .product-title-row{
+  display:flex!important;align-items:flex-start!important;
+  justify-content:space-between!important;gap:8px!important;
+}
+body.menu-download-only .category-collection-grid>.card .product-name,
+body.menu-download-only #bestsellerGrid>.card .product-name{flex:1;min-width:0}
+body.menu-download-only .category-collection-grid>.card .product-price,
+body.menu-download-only #bestsellerGrid>.card .product-price{flex:0 0 auto;white-space:nowrap}
+body.menu-download-only .category-collection-grid>.card .product-desc,
+body.menu-download-only #bestsellerGrid>.card .product-desc{margin-top:8px!important}
+body.menu-download-only .product-image.product-18-layer img{
+  transform:translateY(-22px) scale(1.04)!important;
+}
+body.menu-download-only .product-image.product-french-lava img{
+  transform:translateY(-18px) scale(1.32)!important;
+}
+@media(max-width:800px){
+  body.menu-download-only .category-collection-grid>.card .product-image,
+  body.menu-download-only #bestsellerGrid>.card .product-image{
+    padding:8px 8px 0!important;
+  }
+  body.menu-download-only .category-collection-grid>.card .product-image img,
+  body.menu-download-only #bestsellerGrid>.card .product-image img{
+    transform:translateY(-14px) scale(1.1)!important;
+  }
+  body.menu-download-only .product-image.product-18-layer img{
+    transform:translateY(-19px) scale(1.02)!important;
+  }
+  body.menu-download-only .product-image.product-french-lava img{
+    transform:translateY(-14px) scale(1.28)!important;
+  }
+}
+
 </style>
 <link rel="icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
 <link rel="shortcut icon" type="image/svg+xml" href="https://firassyaza.github.io/milk-barley-menu/menu/favicon.svg?v=2">
@@ -2933,7 +2996,7 @@ function productCard(item, showBestsellerBadge=false, itemNumber=1) {
   const soldOut=isProductSoldOut(item);
   const productNameKey=String(item.name||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ");
   const cutoutProduct=productNameKey.includes("18 layer croissant")||productNameKey.includes("french lava");
-  const imageClass = (portraitCategory ? "product-image portrait-product-image" : "product-image")+(cutoutProduct?" cutout-product-image":"")+(soldOut?" is-sold-out":"");
+  const imageClass = (portraitCategory ? "product-image portrait-product-image" : "product-image")+(cutoutProduct?" cutout-product-image":"")+(productNameKey.includes("18 layer croissant")?" product-18-layer":"")+(productNameKey.includes("french lava")?" product-french-lava":"")+(soldOut?" is-sold-out":"");
   const itemIndex = String(itemNumber).padStart(2,"0");
   return '<article class="card menu-card">' +
     '<div class="product-card-meta"><span>' + escapeHtml(itemIndex) + '</span><span>' + escapeHtml(categoryDisplayName(item.category).toUpperCase()) + '</span></div>' +
