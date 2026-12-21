@@ -3058,10 +3058,27 @@ body.menu-download-only .category-collection-grid .product-copy>.product-new-arr
   </div>
 </footer>
 <script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
+let supabase;
+try {
+  const startupModules = Promise.all([
+    import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"),
+    import("./supabase-config.js")
+  ]);
+  let startupTimer;
+  const timeout = new Promise((_, reject) => {
+    startupTimer = setTimeout(() => reject(new Error("Menu startup timed out while loading its connection modules.")), 12000);
+  });
+  const [supabaseModule, config] = await Promise.race([startupModules, timeout]).finally(() => clearTimeout(startupTimer));
+  supabase = supabaseModule.createClient(config.SUPABASE_URL, config.SUPABASE_PUBLISHABLE_KEY);
+} catch (startupError) {
+  const grid = $("productGrid");
+  if (grid) {
+    grid.innerHTML = '<div class="state" style="grid-column:1/-1">The menu could not start. Please check your internet connection and refresh the page.<br><small>Connection setup did not finish.</small></div>';
+  }
+  console.error("Milk & Barley menu startup failed:", startupError);
+  throw startupError;
+}
 let allItems = [];
 let websiteSettings = null;
 let activeCategory = "All";
@@ -3818,23 +3835,37 @@ function renderAppDownloadSection() {
 }
 
 async function loadMenu() {
-  $("productGrid").innerHTML = '<div class="state" style="grid-column:1/-1">Loading our menu...</div>';
-  const { data, error } = await supabase.from("menu_items")
-    .select("*")
-    .eq("available", true).order("sort_order", {ascending:true}).order("created_at", {ascending:false});
-  if (error) {
-    $("productGrid").innerHTML = '<div class="state" style="grid-column:1/-1">We could not load the menu right now.<br>Please refresh in a moment.</div>';
-    console.error(error);
-    return;
+  const grid = $("productGrid");
+  grid.innerHTML = '<div class="state" style="grid-column:1/-1">Loading our menu...</div>';
+  let requestTimer;
+  try {
+    const controller = new AbortController();
+    requestTimer = setTimeout(() => controller.abort(), 15000);
+    const { data, error } = await supabase.from("menu_items")
+      .select("*")
+      .eq("available", true)
+      .order("sort_order", {ascending:true})
+      .order("created_at", {ascending:false})
+      .abortSignal(controller.signal);
+    if (error) throw error;
+
+    const todayMalaysia=malaysiaToday();
+    allItems = (data || []).filter(item=>isWithinSeasonWindow(item,todayMalaysia));
+    renderAppDownloadSection();
+    renderCategories();
+    renderMustTryProducts();
+    renderTartShowcase();
+    renderBestsellers();
+    renderItems();
+  } catch (menuError) {
+    console.error("Milk & Barley menu data request failed:", menuError);
+    const timedOut = menuError?.name === "AbortError";
+    grid.innerHTML = timedOut
+      ? '<div class="state" style="grid-column:1/-1">The menu is taking too long to load.<br>Please check your connection and refresh.<br><small>Request timed out after 15 seconds.</small></div>'
+      : '<div class="state" style="grid-column:1/-1">We could not load the menu right now.<br>Please check your connection and refresh.<br><small>Menu data could not be retrieved.</small></div>';
+  } finally {
+    clearTimeout(requestTimer);
   }
-  const todayMalaysia=malaysiaToday();
-  allItems = (data || []).filter(item=>isWithinSeasonWindow(item,todayMalaysia));
-  renderAppDownloadSection();
-  renderCategories();
-  renderMustTryProducts();
-  renderTartShowcase();
-  renderBestsellers();
-  renderItems();
 }
 const menuToggle = $("menuToggle");
 const mainNav = $("primaryNav");
